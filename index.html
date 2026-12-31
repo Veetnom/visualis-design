@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visualis — ЕГЭ по информатике 2027 на 85+ баллов</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32' fill='none'%3E%3Crect width='32' height='32' rx='8' fill='%232563EB'/%3E%3Cpath d='M6 8 L11.5 8 L16.29 16.15 L13.69 20.82 L13.25 20.32 Z' fill='%23FFFFFF' fill-opacity='0.56'/%3E%3Cpath d='M20.5 8 L26 8 L16 25 L13.25 20.32 Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@600;700;800&family=Onest:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/layout.css" />
+  <link rel="stylesheet" href="styles/landing.css" />
+  <link rel="stylesheet" href="styles/cabinet.css" />
+  <link rel="stylesheet" href="styles/lesson.css" />
+  <link rel="stylesheet" href="styles/practice.css" />
+  <link rel="stylesheet" href="styles/kege.css" />
+  <link rel="stylesheet" href="styles/cheatsheets.css" />
+  <link rel="stylesheet" href="styles/blitz.css" />
+  <link rel="stylesheet" href="styles/overlays.css" />
+  <link rel="stylesheet" href="styles/theme-dark.css" />
+</head>
+
+<body>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <button type="button" class="brand-btn" data-action="nav-home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 20 20" fill="none">
+              <path d="M1.6 3.2 L6.25 3.2 L10.23 9.98 L8.03 13.94 L7.67 13.54 Z" fill="currentColor"
+                fill-opacity="0.56" />
+              <path d="M13.75 3.2 L18.4 3.2 L10 17.5 L7.67 13.54 Z" fill="currentColor" />
+            </svg>
+          </span>
+          <span>Visualis</span>
+          <span class="brand-year">ЕГЭ 2027</span>
+        </button>
+
+        <nav class="nav-landing-links nav-landing-only" aria-label="Разделы страницы">
+          <button type="button" class="nav-link-btn" data-action="scroll-to" data-target="simulators-anchor">Как
+            устроено</button>
+          <button type="button" class="nav-link-btn" data-action="scroll-to" data-target="program-anchor">5 тем
+            курса</button>
+          <button type="button" class="nav-link-btn" data-action="scroll-to"
+            data-target="pricing-anchor">Тарифы</button>
+          <button type="button" class="nav-link-btn" data-action="scroll-to" data-target="faq-anchor">Вопросы</button>
+        </nav>
+
+        <nav class="nav-strip nav-app-only hidden" aria-label="Разделы платформы">
+          <button type="button" class="nav-btn" data-action="nav" data-tab="cabinet">Обучение</button>
+          <button type="button" class="nav-btn" data-action="nav" data-tab="practice">Нарешивалка</button>
+          <button type="button" class="nav-btn" data-action="nav" data-tab="cheatsheet">Шпаргалки</button>
+        </nav>
+
+        <div class="header-controls">
+          <div class="header-controls-group nav-landing-only">
+            <button type="button" id="header-login-btn" class="btn btn-outline btn-sm" data-action="nav"
+              data-tab="cabinet">
+              Войти
+            </button>
+            <button type="button" id="header-try-btn" class="btn btn-accent btn-sm" data-action="nav" data-tab="lesson">
+              Попробовать №12 бесплатно
+            </button>
+          </div>
+
+          <div class="header-controls-group nav-app-only hidden">
+            <span id="header-score-pill" class="header-score-pill hidden">
+              <span>Баллы: <span id="header-score-val" class="score-num">0</span> / 9</span>
+            </span>
+            <button type="button" id="header-cta-btn" class="btn btn-accent btn-sm" data-action="open-modal"
+              data-modal-tab="buy" data-plan="full">
+              Апгрейд до Pro
+            </button>
+            <span id="header-pro-badge" class="pro-status-pill mono hidden">
+              <span class="dot"></span>
+              <span>Pro до 31.05.27</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mobile-nav-bar nav-landing-only" aria-label="Навигация по странице">
+        <button type="button" class="nav-btn" data-action="scroll-to" data-target="simulators-anchor">Как
+          устроено</button>
+        <button type="button" class="nav-btn" data-action="scroll-to" data-target="program-anchor">5 тем курса</button>
+        <button type="button" class="nav-btn" data-action="scroll-to" data-target="pricing-anchor">Тарифы</button>
+        <button type="button" class="nav-btn" data-action="scroll-to" data-target="faq-anchor">Вопросы</button>
+      </div>
+
+      <div class="mobile-nav-bar nav-app-only hidden" aria-label="Мобильные разделы">
+        <button type="button" class="nav-btn" data-action="nav" data-tab="cabinet">Обучение</button>
+        <button type="button" class="nav-btn" data-action="nav" data-tab="practice">Нарешивалка</button>
+        <button type="button" class="nav-btn" data-action="nav" data-tab="cheatsheet">Шпаргалки</button>
+      </div>
+    </div>
+    <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="main-area">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: ОБЗОР (LANDING PAGE)                                         -->
+    <!-- =================================================================== -->
+    <section id="tab-landing" class="tab-panel section-enter">
+
+      <!-- 00. ASYMMETRIC EDITORIAL HERO -->
+      <div class="hero-band">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <h1 class="hero-title">
+                Пойми сложные задачи ЕГЭ <span class="accent-word">визуально</span> — без зубрёжки шаблонов
+              </h1>
+              <p class="hero-sub">
+                Для тех, кто уже знает базу Python и хочет забрать +9 первичных баллов на самых сложных задачах второй
+                части ЕГЭ-2027 без 2-часовых вебинаров.
+              </p>
+
+              <div class="hero-actions">
+                <button type="button" class="btn btn-accent btn-lg hero-primary-btn" data-action="nav"
+                  data-tab="lesson">
+                  Начать модуль №12 бесплатно →
+                </button>
+                <button type="button" class="btn btn-outline btn-lg" data-action="scroll-to"
+                  data-target="simulators-anchor">
+                  Посмотреть демо ↓
+                </button>
+              </div>
+
+              <div class="hero-facts">
+                <span>Без регистрации</span>
+                <span>Редактор Python 3.12 в браузере</span>
+                <span>По демоверсии ФИПИ 2027</span>
+              </div>
+            </div>
+
+            <!-- Right: Clean 9-Point Exam Roadmap Card -->
+            <div class="hero-board">
+              <div class="hero-board-head">
+                <div>
+                  <div style="font-family: var(--font-display); font-size: 16px; font-weight: 800;">Карта 9 первичных
+                    баллов</div>
+                  <div style="font-size: 12.5px; color: var(--ink-muted); margin-top: 2px;">Нажми на задачу, чтобы
+                    открыть программу модуля ↓</div>
+                </div>
+                <span class="mono" style="font-size: 12px; font-weight: 700; color: var(--ink-muted);">8 уроков</span>
+              </div>
+
+              <div class="hero-mod-list">
+                <button type="button" class="hero-mod-row featured" data-action="hero-open-module" data-module="m12">
+                  <div style="display: flex; align-items: center; gap: 11px; min-width: 0;">
+                    <span class="hero-mod-num">№ 12</span>
+                    <div style="min-width: 0;">
+                      <div style="font-size: 14px; font-weight: 700; color: var(--ink);">Машина Тьюринга</div>
+                      <div class="status-live-line">
+                        <span class="live-dot-wrap" aria-hidden="true">
+                          <span class="live-dot-core"></span>
+                        </span>
+                        <span>Открыт бесплатно, 15 мин</span>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="hero-mod-pts">+1 б.</span>
+                </button>
+
+                <div class="hero-mod-paid-list">
+                  <button type="button" class="hero-mod-row" data-action="hero-open-module" data-module="m19">
+                    <div style="display: flex; align-items: center; gap: 11px; min-width: 0;">
+                      <span class="hero-mod-num">№ 19–21</span>
+                      <div style="min-width: 0;">
+                        <div style="font-size: 14px; font-weight: 700; color: var(--ink);">Теория игр (1 и 2 кучи)</div>
+                        <div style="font-size: 12px; color: var(--ink-muted);">2 урока по 15 мин</div>
+                      </div>
+                    </div>
+                    <span class="hero-mod-pts">+3 б.</span>
+                  </button>
+
+                  <button type="button" class="hero-mod-row" data-action="hero-open-module" data-module="m24">
+                    <div style="display: flex; align-items: center; gap: 11px; min-width: 0;">
+                      <span class="hero-mod-num">№ 24</span>
+                      <div style="min-width: 0;">
+                        <div style="font-size: 14px; font-weight: 700; color: var(--ink);">Строки и выражения (- и *)
+                        </div>
+                        <div style="font-size: 12px; color: var(--ink-muted);">1 урок, 20 мин</div>
+                      </div>
+                    </div>
+                    <span class="hero-mod-pts">+1 б.</span>
+                  </button>
+
+                  <button type="button" class="hero-mod-row" data-action="hero-open-module" data-module="m26">
+                    <div style="display: flex; align-items: center; gap: 11px; min-width: 0;">
+                      <span class="hero-mod-num">№ 26</span>
+                      <div style="min-width: 0;">
+                        <div style="font-size: 14px; font-weight: 700; color: var(--ink);">Буфер сервера и очереди</div>
+                        <div style="font-size: 12px; color: var(--ink-muted);">2 урока по 20 мин</div>
+                      </div>
+                    </div>
+                    <span class="hero-mod-pts">+2 б.</span>
+                  </button>
+
+                  <button type="button" class="hero-mod-row" data-action="hero-open-module" data-module="m27">
+                    <div style="display: flex; align-items: center; gap: 11px; min-width: 0;">
+                      <span class="hero-mod-num">№ 27</span>
+                      <div style="min-width: 0;">
+                        <div style="font-size: 14px; font-weight: 700; color: var(--ink);">Кластеризация и частицы</div>
+                        <div style="font-size: 12px; color: var(--ink-muted);">Файл A и быстрый проход для B</div>
+                      </div>
+                    </div>
+                    <span class="hero-mod-pts">+2 б.</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="hero-board-foot">
+                <span>На вершине шкалы ФИПИ:</span>
+                <strong>78 → 100 баллов</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 01. SIMULATOR №1: МАШИНА ТЬЮРИНГА -->
+      <section class="band band-paper" id="simulators-anchor">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="sec-title">Задание №12: Машина Тьюринга на ленте</h2>
+              <p class="sec-lead mobile-hide-desc">
+                Разберись с Машиной Тьюринга за один вечер. Покликай ленту вручную, чтобы понять, как головка стартует с
+                пустой ячейки <code>λ</code>, а потом закрепи на задачах из ФИПИ.
+              </p>
+            </div>
+          </div>
+
+          <div class="sim-shell">
+            <div class="sim-body stack-lg">
+
+              <div class="grid-12" style="align-items: start;">
+                <div class="col-7 stack-md">
+                  <div class="tm-stage">
+                    <div class="tm-stage-top">
+                      <span>Состояние ленты</span>
+                      <span id="tm-step-badge" class="mono"
+                        style="font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums;">Шаг 0 из
+                        6</span>
+                    </div>
+
+                    <div class="tm-tape-wrapper">
+                      <div id="tm-head-carriage" class="tm-head-carriage" style="transform: translateX(500%);">
+                        <span id="tm-state-pill" class="tm-head-pill">q0</span>
+                        <span id="tm-head-stem" class="tm-head-stem"></span>
+                      </div>
+                      <div id="tm-cells-container" class="tm-cells"></div>
+                    </div>
+
+                    <div id="tm-step-desc" class="tm-note-box">
+                      Старт: головка на пустой ячейке <strong>λ</strong> справа от числа 2027. Команда оставляет λ и
+                      сдвигает головку влево (L). Нажми «Шаг вперед» или «Запустить», чтобы проследить работу алгоритма.
+                    </div>
+                  </div>
+
+                  <div class="tm-controls-row">
+                    <button type="button" id="tm-btn-play" class="btn btn-accent" data-action="tm-play">
+                      <svg class="ico" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="6 4 20 12 6 20 6 4" />
+                      </svg>
+                      <span>Запустить</span>
+                    </button>
+                    <button type="button" id="tm-btn-back" class="btn btn-outline" data-action="tm-back" disabled>
+                      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="19" y1="12" x2="5" y2="12" />
+                        <polyline points="12 19 5 12 12 5" />
+                      </svg>
+                      <span>Шаг назад</span>
+                    </button>
+                    <span class="tm-step-btn-wrap">
+                      <span id="tm-step-tooltip" class="tm-step-tooltip" role="status">Нажми, чтобы сделать шаг ↓</span>
+                      <button type="button" id="tm-btn-step" class="btn btn-outline tm-step-nudge"
+                        data-action="tm-step">
+                        <span>Шаг вперед</span>
+                        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                          stroke-linecap="round" stroke-linejoin="round">
+                          <line x1="5" y1="12" x2="19" y2="12" />
+                          <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                      </button>
+                    </span>
+                    <button type="button" id="tm-btn-reset" class="btn btn-outline" data-action="tm-reset">
+                      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="1 4 1 10 7 10" />
+                        <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+                      </svg>
+                      <span>Сбросить</span>
+                    </button>
+                    <span class="tm-kbd-hint">Клавиши ← и →</span>
+                  </div>
+                </div>
+
+                <div class="col-5 rules-panel stack-sm">
+                  <div class="rules-panel-head">
+                    <span class="rules-panel-title">Таблица правил</span>
+                    <p class="rules-panel-sub">На каждом шаге машина находит строку, совпадающую с режимом головки и
+                      цифрой в ячейке</p>
+                  </div>
+
+                  <div class="rules-table-wrap">
+                    <table class="rules-table">
+                      <thead>
+                        <tr>
+                          <th class="tm-col-cond">Если <span class="tm-th-sub">(режим, символ)</span></th>
+                          <th class="tm-col-arrow" aria-hidden="true">→</th>
+                          <th class="tm-col-write">Пишем</th>
+                          <th class="tm-col-move">Сдвиг</th>
+                          <th class="tm-col-next">Новый режим</th>
+                        </tr>
+                      </thead>
+                      <tbody id="tm-rules-body"></tbody>
+                    </table>
+                  </div>
+
+                  <p style="font-size: 13px; color: var(--ink-secondary); margin-top: 4px;">
+                    <strong>L</strong> — шаг влево, <strong>S</strong> — остановка на месте (символ при остановке тоже
+                    записывается в ячейку).
+                  </p>
+                </div>
+              </div>
+
+              <!-- Тихая проверка понимания под лентой -->
+              <div id="tm-quiz-strip" class="quiz-strip subtle">
+                <div class="quiz-strip-text">
+                  <div class="quiz-strip-q">Сколько единиц останется на ленте после остановки машины?</div>
+                  <div id="tm-quiz-result" class="quiz-strip-res"></div>
+                </div>
+                <div class="quiz-strip-opts">
+                  <button type="button" class="quiz-opt-btn" data-action="tm-quiz" data-val="0">0</button>
+                  <button type="button" class="quiz-opt-btn" data-action="tm-quiz" data-val="1">1</button>
+                  <button type="button" class="quiz-opt-btn" data-action="tm-quiz" data-val="2">2</button>
+                  <button type="button" class="quiz-opt-btn" data-action="tm-quiz" data-val="3">3</button>
+                  <button type="button" id="tm-bridge-btn" class="btn btn-outline btn-sm hidden" data-action="nav"
+                    data-tab="lesson">
+                    Закрепить в модуле №12 →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. SYNCHRONIZED «БАЗА ФИПИ ↔ ЛОВУШКА» LAB -->
+      <section class="band band-surface" id="base-vs-trap-anchor">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="sec-title">Шаблон работает до первой изменённой фразы</h2>
+              <p class="sec-lead mobile-hide-desc">
+                Переключи тумблер и посмотри, как одно уточнение в условии ломает заученный шаблон.
+              </p>
+            </div>
+          </div>
+
+          <div class="bvt-toolbar">
+            <div class="bvt-tabs" id="bvt-tabs" role="tablist" aria-label="Выбор задания"></div>
+
+            <div class="bvt-toggle-wrap">
+              <button type="button" class="bvt-mode-opt is-base active" id="bvt-opt-base" data-action="bvt-mode"
+                data-trap="0">База ФИПИ</button>
+              <button type="button" class="bvt-switch" id="bvt-switch" role="switch" aria-checked="false"
+                aria-label="Переключить режим База ФИПИ или Ловушка" data-action="bvt-toggle"></button>
+              <button type="button" class="bvt-mode-opt is-trap" id="bvt-opt-trap" data-action="bvt-mode"
+                data-trap="1">Ловушка</button>
+            </div>
+          </div>
+
+          <div class="bvt-grid is-base" id="bvt-root">
+            <div class="bvt-left">
+              <div class="bvt-card">
+                <div class="bvt-card-head">
+                  <span class="bvt-card-label">Условие задачи</span>
+                  <span class="bvt-task-label" id="bvt-badge">Задание №24</span>
+                </div>
+                <p class="bvt-cond" id="bvt-cond"></p>
+              </div>
+
+              <div class="bvt-card bvt-viz-card">
+                <div class="bvt-card-head">
+                  <span class="bvt-card-label" id="bvt-viz-title">Данные</span>
+                </div>
+                <div class="bvt-viz" id="bvt-viz"></div>
+              </div>
+            </div>
+
+            <div class="bvt-code-card">
+              <div class="bvt-code-head">
+                <span class="bvt-code-file" id="bvt-file">task_24.py</span>
+                <div class="bvt-code-legend" id="bvt-legend"></div>
+              </div>
+              <div class="bvt-code-body" id="bvt-code"></div>
+              <div class="bvt-code-out" id="bvt-out"></div>
+              <div class="bvt-code-note" id="bvt-note"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. DARK GRAPHITE SECTION: PLATFORM TOOLS SHOWCASE -->
+      <section class="band band-dark" id="xray-anchor">
+        <div class="container">
+          <div class="section-head" style="padding-bottom: 22px; border-bottom: 1px solid var(--ide-line);">
+            <div>
+              <h2 class="sec-title">Инструменты внутри Visualis</h2>
+              <p style="font-size: 15px; color: #A1A1AA; margin-top: 8px; max-width: 600px;">
+                Всё для отработки 5 сложных тем — без установки Python, поиска файлов ФИПИ и PDF-простыней.
+              </p>
+            </div>
+
+            <div class="dark-mode-switch" role="tablist" aria-label="Инструменты платформы">
+              <button type="button" class="dark-mode-btn active" role="tab" aria-selected="true"
+                data-action="showcase-mode" data-smode="ide">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+                <span>Нарешивалка и IDE</span>
+              </button>
+              <button type="button" class="dark-mode-btn" role="tab" aria-selected="false" data-action="showcase-mode"
+                data-smode="blitz">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+                <span>Блиц-тир · 15 сек</span>
+              </button>
+              <button type="button" class="dark-mode-btn" role="tab" aria-selected="false" data-action="showcase-mode"
+                data-smode="cheatsheet">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+                <span>Умные шпаргалки</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="dark-showcase-stage">
+            <!-- TOOL 1: НАРЕШИВАЛКА И IDE PYTHON -->
+            <div id="showcase-panel-ide" class="step-fade">
+              <div class="grid-12 ds-stretch-grid">
+                <div class="col-7 code-box ds-code-flex">
+                  <div class="code-box-head">
+                    <span class="ds-ide-file">
+                      <span class="mono" style="color: #F4F4F5; font-weight: 600;">solution_24.py</span>
+                      <span class="ds-ide-file-badge">24_2027.txt подключён</span>
+                    </span>
+                    <button type="button" id="showcase-ide-run-btn" class="ds-ide-run-btn"
+                      data-action="showcase-ide-run">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <polygon points="6 4 20 12 6 20 6 4" />
+                      </svg>
+                      <span>Запустить</span>
+                    </button>
+                  </div>
+                  <div id="showcase-ide-code" class="blitz-code-lines ds-code-grow"></div>
+                  <div id="showcase-ide-out" class="ds-ide-out">
+                    <span class="ds-ide-out-muted">Нажми «Запустить», чтобы выполнить код на файле 24_2027.txt</span>
+                  </div>
+                  <div class="ds-ide-submit-bar">
+                    <div class="ds-ide-submit-left">
+                      <span class="ds-ide-submit-label">Ответ:</span>
+                      <input type="text" id="showcase-ide-answer" class="ds-ide-submit-input" placeholder="418"
+                        data-input="showcase-ide-answer" aria-label="Поле ответа для проверки" />
+                      <span id="showcase-ide-verdict" class="ds-ide-verdict"></span>
+                    </div>
+                    <button type="button" class="ds-ide-check-btn" data-action="showcase-ide-check">Сдать ответ
+                      →</button>
+                  </div>
+                </div>
+
+                <div class="col-5 ds-side-col">
+                  <div class="dark-note-panel ds-side-panel">
+                    <ul class="ds-feature-list">
+                      <li>
+                        <span class="ds-feature-num">01</span>
+                        <div>
+                          <div class="ds-feature-title">Боевые файлы ФИПИ уже внутри</div>
+                          <div class="ds-feature-desc">Файлы <code>24_2027.txt</code>, <code>26_2027.txt</code> и
+                            <code>27_B.txt</code> открываются прямо в редакторе — без скачивания и настройки Python.
+                          </div>
+                        </div>
+                      </li>
+                      <li>
+                        <span class="ds-feature-num">02</span>
+                        <div>
+                          <div class="ds-feature-title">Режим экзамена на 40 минут</div>
+                          <div class="ds-feature-desc">Скрывает подсказки и шпаргалки, включает таймер обратного отсчёта
+                            и два поля ответа A/B для №26 и №27.</div>
+                        </div>
+                      </li>
+                      <li>
+                        <span class="ds-feature-num">03</span>
+                        <div>
+                          <div class="ds-feature-title">Разбор ловушки при ошибке</div>
+                          <div class="ds-feature-desc">Если ответ не сошёлся, сразу видно, какой граничный случай сломал
+                            решение.</div>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <button type="button" class="btn btn-accent" style="width: 100%;" data-action="nav"
+                    data-tab="practice">
+                    Открыть Нарешивалку →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TOOL 2: БЛИЦ-ТИР · 15 СЕК -->
+            <div id="showcase-panel-blitz" class="hidden step-fade">
+              <div class="grid-12 ds-stretch-grid">
+                <div class="col-7 code-box ds-code-flex">
+                  <div class="ds-blitz-timer-track" aria-hidden="true">
+                    <div class="ds-blitz-timer-fill"></div>
+                  </div>
+                  <div class="code-box-head">
+                    <span style="display: inline-flex; align-items: center; gap: 7px;">
+                      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                      </svg>
+                      <span class="mono" style="color: #F4F4F5; font-weight: 600;">turing_step.py</span>
+                    </span>
+                    <span class="ds-blitz-head-right">
+                      <span class="dark-meta-tag">Задание №12</span>
+                      <span class="ds-blitz-clock">15 с</span>
+                    </span>
+                  </div>
+                  <div id="showcase-blitz-code" class="blitz-code-lines ds-code-grow"></div>
+                  <div class="ds-ide-out">
+                    <span class="ds-ide-out-muted">Найди баг в цикле while — выбери диагноз справа</span>
+                    <span class="ds-ide-out-meta">Цена ошибки: −1 балл</span>
+                  </div>
+                </div>
+
+                <div class="col-5 ds-side-col">
+                  <div class="dark-note-panel ds-side-panel stack-md">
+                    <div
+                      style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                      <span class="dark-meta-tag">Найди ловушку в 1 клик</span>
+                      <span id="showcase-blitz-status" style="font-size: 12px; font-weight: 600; color: #A1A1AA;">Выбери
+                        диагноз</span>
+                    </div>
+
+                    <div id="showcase-blitz-options" class="stack-sm"></div>
+                    <div id="showcase-blitz-feedback" class="hidden"></div>
+                  </div>
+
+                  <button type="button" class="btn btn-accent" style="width: 100%;" data-action="showcase-open-blitz">
+                    Запустить серию из 7 раундов →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- TOOL 3: УМНЫЕ ШПАРГАЛКИ -->
+            <div id="showcase-panel-cheatsheet" class="hidden step-fade">
+              <div class="grid-12 ds-stretch-grid">
+                <div class="col-7 code-box ds-code-flex">
+                  <div class="code-box-head">
+                    <span class="mono" style="color: #F4F4F5; font-weight: 600;">template_12.py</span>
+                    <button type="button" id="showcase-cs-toggle-btn" class="cs-adapt-toggle-btn is-active"
+                      data-action="showcase-cs-toggle" aria-pressed="true">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 20h9" />
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                      </svg>
+                      <span>Что менять (2)</span>
+                    </button>
+                  </div>
+                  <div id="showcase-cs-code" class="blitz-code-lines ds-code-grow"></div>
+                  <div class="ds-cs-steps-bar" aria-label="Наведи на шаг, чтобы подсветить строки кода">
+                    <span class="ds-cs-steps-hint">Наведи на шаг:</span>
+                    <div class="ds-cs-steps-list">
+                      <button type="button" class="ds-cs-step-chip tone-init" data-ds-cs-lines="1,2"
+                        data-ds-cs-tone="init">
+                        <span class="ds-cs-step-num">01</span>
+                        <span>Старт</span>
+                      </button>
+                      <span class="ds-cs-step-arrow" aria-hidden="true">→</span>
+                      <button type="button" class="ds-cs-step-chip tone-lookup" data-ds-cs-lines="3,4"
+                        data-ds-cs-tone="lookup">
+                        <span class="ds-cs-step-num">02</span>
+                        <span>Поиск правила</span>
+                      </button>
+                      <span class="ds-cs-step-arrow" aria-hidden="true">→</span>
+                      <button type="button" class="ds-cs-step-chip tone-mutate" data-ds-cs-lines="5,6"
+                        data-ds-cs-tone="mutate">
+                        <span class="ds-cs-step-num">03</span>
+                        <span>Запись и сдвиг</span>
+                      </button>
+                      <span class="ds-cs-step-arrow" aria-hidden="true">→</span>
+                      <button type="button" class="ds-cs-step-chip tone-stop" data-ds-cs-lines="7"
+                        data-ds-cs-tone="stop">
+                        <span class="ds-cs-step-num">04</span>
+                        <span>Ответ</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-5 ds-side-col">
+                  <div class="dark-note-panel ds-side-panel">
+                    <ul class="ds-feature-list">
+                      <li>
+                        <span class="ds-feature-num">01</span>
+                        <div>
+                          <div class="ds-feature-title">Подсказки прямо на строках кода</div>
+                          <div class="ds-feature-desc">По кнопке «Что менять» под нужными строками шаблона раскрываются
+                            конкретные пометки под условие задачи.</div>
+                        </div>
+                      </li>
+                      <li>
+                        <span class="ds-feature-num">02</span>
+                        <div>
+                          <div class="ds-feature-title">Связь шагов алгоритма с кодом</div>
+                          <div class="ds-feature-desc">Наведение на любой шаг алгоритма сразу подсвечивает
+                            соответствующие строки Python.</div>
+                        </div>
+                      </li>
+                      <li>
+                        <span class="ds-feature-num">03</span>
+                        <div>
+                          <div class="ds-feature-title">База ФИПИ и разбор «гроба»</div>
+                          <div class="ds-feature-desc">1 клик показывает, какие строки кода нужно поменять под
+                            усложнённое условие.</div>
+                        </div>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <button type="button" class="btn btn-accent" style="width: 100%;" data-action="showcase-open-cs">
+                    Открыть шпаргалку по №12 →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROGRAM & 6 LESSON STEPS (CLEAN, NO CALCULATOR OVERLOAD) -->
+      <section class="band band-surface" id="program-anchor">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="sec-title">Программа курса: 5 сложных тем ЕГЭ</h2>
+              <p class="sec-lead">
+                Не нужно переплачивать за простые задания первой части, которые ты и так решаешь на пробниках. Объёмные
+                номера разбиты на два коротких урока, чтобы закрывать тему за вечер без перегруза.
+              </p>
+            </div>
+          </div>
+
+          <div class="syllabus-table">
+            <div class="lesson-row open" data-syllabus-module="m12">
+              <div class="lesson-row-head" role="button" tabindex="0" aria-expanded="true"
+                data-action="toggle-syllabus">
+                <div class="lesson-info-col">
+                  <div class="lesson-title-line">
+                    <span class="tag tag-accent mono" style="font-size: 11.5px; padding: 2px 8px;">№12</span>
+                    <span>Машина Тьюринга на ленте</span>
+                  </div>
+                  <div class="lesson-sub-line">1 урок (15 мин): старт на пустой ячейке λ, порядок записи и сдвига,
+                    перевод таблицы правил в цикл while.</div>
+                </div>
+                <div class="lesson-head-right">
+                  <span class="mono" style="font-size: 12px; color: var(--ink-muted);">+1 балл</span>
+                  <span style="font-size: 12.5px; font-weight: 600; color: var(--ok);">Бесплатно</span>
+                  <span class="lesson-chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                      aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg></span>
+                </div>
+              </div>
+              <div class="lesson-collapse">
+                <div class="lesson-collapse-inner">
+                  <div class="lesson-details">
+                    <div>
+                      <div class="lesson-detail-label">Уроки модуля</div>
+                      <ul class="lesson-sublist">
+                        <li class="lesson-subitem">
+                          <span>Урок 1: лента, старт на пустой ячейке <code>λ</code> и перевод правил в цикл
+                            <code>while</code></span>
+                          <span class="lesson-subitem-time">15 мин</span>
+                        </li>
+                      </ul>
+                    </div>
+                    <div>
+                      <div class="lesson-detail-label">Состав шпаргалки</div>
+                      <div class="lesson-cs-box">
+                        <span class="lesson-cs-head"><svg class="ico" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                          </svg><span>Шаблон Python 3.12 + 4 ловушки ФИПИ</span></span>
+                        <span>Порядок «запись → сдвиг», старт на <code>λ</code> справа от числа, обязательная запись при
+                          команде <code>S</code> и защита от зацикливания.</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lesson-row" data-syllabus-module="m19">
+              <div class="lesson-row-head" role="button" tabindex="0" aria-expanded="false"
+                data-action="toggle-syllabus">
+                <div class="lesson-info-col">
+                  <div class="lesson-title-line">
+                    <span class="tag tag-paper mono" style="font-size: 11.5px; padding: 2px 8px;">№19–21</span>
+                    <span>Теория игр: одна и две кучи</span>
+                  </div>
+                  <div class="lesson-sub-line">2 урока по 15 мин: сначала база на одной куче и рекурсия f(s, m), затем
+                    две кучи, чётность ходов и ловушка any/all.</div>
+                </div>
+                <div class="lesson-head-right">
+                  <span class="mono" style="font-size: 12px; color: var(--ink-muted);">+3 балла</span>
+                  <span class="lesson-chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                      aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg></span>
+                </div>
+              </div>
+              <div class="lesson-collapse">
+                <div class="lesson-collapse-inner">
+                  <div class="lesson-details">
+                    <div>
+                      <div class="lesson-detail-label">Уроки модуля</div>
+                      <ul class="lesson-sublist">
+                        <li class="lesson-subitem">
+                          <span>Урок 1: одна куча, дерево игры и рекурсия <code>f(s, m)</code></span>
+                          <span class="lesson-subitem-time">15 мин</span>
+                        </li>
+                        <li class="lesson-subitem">
+                          <span>Урок 2: две кучи, чётность ходов и разбор ловушки <code>any / all</code></span>
+                          <span class="lesson-subitem-time">15 мин</span>
+                        </li>
+                      </ul>
+                    </div>
+                    <div>
+                      <div class="lesson-detail-label">Состав шпаргалки</div>
+                      <div class="lesson-cs-box">
+                        <span class="lesson-cs-head"><svg class="ico" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                          </svg><span>Шаблон с @lru_cache + 4 ловушки ФИПИ</span></span>
+                        <span>Когда ставить <code>any()</code> при неудачном ходе в №19, исключение ранней победы в №21
+                          и верный порядок проверки <code>m == 0</code>.</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lesson-row" data-syllabus-module="m24">
+              <div class="lesson-row-head" role="button" tabindex="0" aria-expanded="false"
+                data-action="toggle-syllabus">
+                <div class="lesson-info-col">
+                  <div class="lesson-title-line">
+                    <span class="tag tag-paper mono" style="font-size: 11.5px; padding: 2px 8px;">№24</span>
+                    <span>Обработка строк и арифметических выражений</span>
+                  </div>
+                  <div class="lesson-sub-line">1 урок (20 мин): два указателя, запрет ведущих нулей и конструкций -0 /
+                    *0, проверка регулярками.</div>
+                </div>
+                <div class="lesson-head-right">
+                  <span class="mono" style="font-size: 12px; color: var(--ink-muted);">+1 балл</span>
+                  <span class="lesson-chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                      aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg></span>
+                </div>
+              </div>
+              <div class="lesson-collapse">
+                <div class="lesson-collapse-inner">
+                  <div class="lesson-details">
+                    <div>
+                      <div class="lesson-detail-label">Уроки модуля</div>
+                      <ul class="lesson-sublist">
+                        <li class="lesson-subitem">
+                          <span>Урок 1: два указателя, запрет ведущих нулей / <code>-0</code> / <code>*0</code> и
+                            регулярки</span>
+                          <span class="lesson-subitem-time">20 мин</span>
+                        </li>
+                      </ul>
+                    </div>
+                    <div>
+                      <div class="lesson-detail-label">Состав шпаргалки</div>
+                      <div class="lesson-cs-box">
+                        <span class="lesson-cs-head"><svg class="ico" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                          </svg><span>Линейный проход O(N) + 4 ловушки ФИПИ</span></span>
+                        <span>Запрет знака перед нулём, сброс на двух знаках подряд, учёт длины только на цифре и
+                          обязательный <code>.strip()</code> файла.</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lesson-row" data-syllabus-module="m26">
+              <div class="lesson-row-head" role="button" tabindex="0" aria-expanded="false"
+                data-action="toggle-syllabus">
+                <div class="lesson-info-col">
+                  <div class="lesson-title-line">
+                    <span class="tag tag-paper mono" style="font-size: 11.5px; padding: 2px 8px;">№26</span>
+                    <span>Буфер сервера и распределение заявок</span>
+                  </div>
+                  <div class="lesson-sub-line">2 урока по 20 мин: сортировка событий и моделирование буфера, затем
+                    второй вопрос задачи и замена последнего слота.</div>
+                </div>
+                <div class="lesson-head-right">
+                  <span class="mono" style="font-size: 12px; color: var(--ink-muted);">+2 балла</span>
+                  <span class="lesson-chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                      aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg></span>
+                </div>
+              </div>
+              <div class="lesson-collapse">
+                <div class="lesson-collapse-inner">
+                  <div class="lesson-details">
+                    <div>
+                      <div class="lesson-detail-label">Уроки модуля</div>
+                      <ul class="lesson-sublist">
+                        <li class="lesson-subitem">
+                          <span>Урок 1: сортировка событий, перевод времени и жадный выбор</span>
+                          <span class="lesson-subitem-time">20 мин</span>
+                        </li>
+                        <li class="lesson-subitem">
+                          <span>Урок 2: второй вопрос задачи и замена последнего слота</span>
+                          <span class="lesson-subitem-time">20 мин</span>
+                        </li>
+                      </ul>
+                    </div>
+                    <div>
+                      <div class="lesson-detail-label">Состав шпаргалки</div>
+                      <div class="lesson-cs-box">
+                        <span class="lesson-cs-head"><svg class="ico" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                          </svg><span>Шаблон очереди и буфера + 4 ловушки ФИПИ</span></span>
+                        <span>Граничная секунда <code>11:59:59</code> включительно (<code>&lt;=</code>), сортировка
+                          <code>int</code> вместо строк, сброс хвоста буфера после цикла.</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lesson-row" data-syllabus-module="m27">
+              <div class="lesson-row-head" role="button" tabindex="0" aria-expanded="false"
+                data-action="toggle-syllabus">
+                <div class="lesson-info-col">
+                  <div class="lesson-title-line">
+                    <span class="tag tag-paper mono" style="font-size: 11.5px; padding: 2px 8px;">№27</span>
+                    <span>Кластеризация данных и физика частиц</span>
+                  </div>
+                  <div class="lesson-sub-line">2 урока по 20 мин: сначала поиск центроидов для файла A, затем быстрый
+                    алгоритм O(N) для боевого файла B.</div>
+                </div>
+                <div class="lesson-head-right">
+                  <span class="mono" style="font-size: 12px; color: var(--ink-muted);">+2 балла</span>
+                  <span class="lesson-chevron"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"
+                      aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg></span>
+                </div>
+              </div>
+              <div class="lesson-collapse">
+                <div class="lesson-collapse-inner">
+                  <div class="lesson-details">
+                    <div>
+                      <div class="lesson-detail-label">Уроки модуля</div>
+                      <ul class="lesson-sublist">
+                        <li class="lesson-subitem">
+                          <span>Урок 1: геометрия кластеров, центроиды и перебор для файла A</span>
+                          <span class="lesson-subitem-time">20 мин</span>
+                        </li>
+                        <li class="lesson-subitem">
+                          <span>Урок 2: отсеивание выбросов и быстрый алгоритм <code>O(N)</code> для файла B</span>
+                          <span class="lesson-subitem-time">20 мин</span>
+                        </li>
+                      </ul>
+                    </div>
+                    <div>
+                      <div class="lesson-detail-label">Состав шпаргалки</div>
+                      <div class="lesson-cs-box">
+                        <span class="lesson-cs-head"><svg class="ico" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                          </svg><span>Шаблон кластеризации + 4 ловушки ФИПИ</span></span>
+                        <span>Замена запятой на точку до <code>float()</code>, отбрасывание дробной части через
+                          <code>int()</code> вместо <code>round()</code>, фильтр аномалий.</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Как устроен каждый урок: двухколоночный сплит с непрерывной вертикальной линией -->
+          <div class="tacts-block">
+            <div class="timeline-split">
+              <div class="timeline-sticky-col">
+                <h3 class="timeline-heading">Как устроен каждый урок: 6 понятных шагов за 15–20 минут</h3>
+                <p class="timeline-sub">
+                  Один и тот же ритм в каждом модуле: сначала пробуешь сам, потом разбираешь логику и закрепляешь на
+                  задаче ФИПИ.
+                </p>
+                <div class="timeline-fact-badge">
+                  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                  <span>Среднее время на 1 тему — <strong>18 минут</strong> вместо 2-часового вебинара</span>
+                </div>
+              </div>
+
+              <ol class="timeline-grid">
+                <li class="timeline-step">
+                  <span class="timeline-node">1</span>
+                  <div class="timeline-content">
+                    <div class="timeline-step-title">Вход в механику</div>
+                    <p class="timeline-step-desc">Понятная легенда прямо на схеме и короткая задача до теории, чтобы с
+                      нуля увидеть логику и первую ловушку.</p>
+                  </div>
+                </li>
+                <li class="timeline-step">
+                  <span class="timeline-node">2</span>
+                  <div class="timeline-content">
+                    <div class="timeline-step-title">Мост «Симулятор ↔ Код»</div>
+                    <p class="timeline-step-desc">Каждый шаг на схеме синхронно подсвечивает строку Python и живые
+                      значения переменных — без магии и разрыва.</p>
+                  </div>
+                </li>
+                <li class="timeline-step">
+                  <span class="timeline-node">3</span>
+                  <div class="timeline-content">
+                    <div class="timeline-step-title">Сборка кода из условия</div>
+                    <p class="timeline-step-desc">Пошагово переводишь 4 фразы условия в блоки Python (данные, правила,
+                      порядок строк цикла, ответ) и запускаешь скрипт.</p>
+                  </div>
+                </li>
+                <li class="timeline-step">
+                  <span class="timeline-node">4</span>
+                  <div class="timeline-content">
+                    <div class="timeline-step-title">Поиск ловушки ФИПИ</div>
+                    <p class="timeline-step-desc">Находишь и чинишь частую экзаменационную ошибку в уже понятном коде с
+                      покадровой подсветкой поломки.</p>
+                  </div>
+                </li>
+                <li class="timeline-step">
+                  <span class="timeline-node">5</span>
+                  <div class="timeline-content">
+                    <div class="timeline-step-title">Задача формата ФИПИ</div>
+                    <p class="timeline-step-desc">Решаешь боевую задачу с таблицей КИМ в IDE: можешь идти по каркасу из
+                      4 этапов, взять подсказку или писать с чистого листа.</p>
+                  </div>
+                </li>
+                <li class="timeline-step is-final">
+                  <span class="timeline-node" aria-label="Шаг 6">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </span>
+                  <div class="timeline-content">
+                    <div class="timeline-step-title">Карта «Условие → Код»</div>
+                    <p class="timeline-step-desc">Забираешь интерактивную карту соответствий фраз ФИПИ и строк Python
+                      3.12 + 3 правила самопроверки.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPARISON: WEBINARS VS VISUALIS -->
+      <section class="band band-surface compare-band" id="comparison-anchor">
+        <div class="container">
+          <div class="compare-inner">
+            <div class="compare-head">
+              <h2 class="sec-title">Почему визуальный разбор быстрее двухчасового вебинара</h2>
+              <p class="compare-lead">Мы убрали всё, что отнимает время на обычных курсах, и оставили только тренажёр
+                для 5 самых дорогих задач ЕГЭ-2027.</p>
+            </div>
+
+            <div class="compare-matrix-card" role="table" aria-label="Сравнение обычных вебинаров и Visualis">
+              <div class="compare-matrix-head" role="row">
+                <div class="compare-col-head is-old" role="columnheader">Обычные вебинары и курсы</div>
+                <div class="compare-col-head is-new" role="columnheader">Visualis · Тренажёр ЕГЭ</div>
+              </div>
+
+              <div class="compare-matrix-row" role="row">
+                <div class="compare-cell is-old" role="cell">
+                  <span class="compare-mark is-no" aria-hidden="true">✕</span>
+                  <span>2-часовые записи с перемоткой и чатом</span>
+                </div>
+                <div class="compare-cell is-new" role="cell">
+                  <span class="compare-mark is-yes" aria-hidden="true">✓</span>
+                  <span>Микро-уроки по 15–20 минут без воды</span>
+                </div>
+              </div>
+
+              <div class="compare-matrix-row" role="row">
+                <div class="compare-cell is-old" role="cell">
+                  <span class="compare-mark is-no" aria-hidden="true">✕</span>
+                  <span>Оплата за весь курс с простой первой частью</span>
+                </div>
+                <div class="compare-cell is-new" role="cell">
+                  <span class="compare-mark is-yes" aria-hidden="true">✓</span>
+                  <span>Фокус только на 5 сложных темах (9 первичных баллов)</span>
+                </div>
+              </div>
+
+              <div class="compare-matrix-row" role="row">
+                <div class="compare-cell is-old" role="cell">
+                  <span class="compare-mark is-no" aria-hidden="true">✕</span>
+                  <span>Слепая зубрёжка готовых шаблонов кода</span>
+                </div>
+                <div class="compare-cell is-new" role="cell">
+                  <span class="compare-mark is-yes" aria-hidden="true">✓</span>
+                  <span>Понимание через анимацию + ввод строк руками</span>
+                </div>
+              </div>
+
+              <div class="compare-matrix-row" role="row">
+                <div class="compare-cell is-old" role="cell">
+                  <span class="compare-mark is-no" aria-hidden="true">✕</span>
+                  <span>Обычное ДЗ, где легко подсмотреть ответ</span>
+                </div>
+                <div class="compare-cell is-new" role="cell">
+                  <span class="compare-mark is-yes" aria-hidden="true">✓</span>
+                  <span>Поиск багов на контрпримерах и Режим экзамена</span>
+                </div>
+              </div>
+
+              <div class="compare-matrix-row" role="row">
+                <div class="compare-cell is-old" role="cell">
+                  <span class="compare-mark is-no" aria-hidden="true">✕</span>
+                  <span>Долгое ожидание проверки ДЗ куратором</span>
+                </div>
+                <div class="compare-cell is-new" role="cell">
+                  <span class="compare-mark is-yes" aria-hidden="true">✓</span>
+                  <span>Мгновенная автопроверка ответа и подсказки 24/7</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRICING MATRIX -->
+      <section class="band band-paper" id="pricing-anchor">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2 class="sec-title">Разовый доступ до дня экзамена без подписок</h2>
+              <p class="sec-lead">
+                Начни с бесплатного модуля №12, возьми одну проблемную тему отдельно или открой всю программу на 9
+                первичных баллов, чтобы уверенно сдать на 85+.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <!-- Tariff 1: Демо-старт 0 ₽ (2 bullets) -->
+            <div class="offer-card">
+              <div class="stack-md">
+                <div>
+                  <h3 style="font-size: 19px; font-weight: 800;">Демо-старт</h3>
+                  <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 8px;">
+                    <span style="font-family: var(--font-display); font-size: 32px; font-weight: 800;">0 ₽</span>
+                    <span style="font-size: 13px; color: var(--ink-muted);">без регистрации</span>
+                  </div>
+                </div>
+                <ul class="offer-list">
+                  <li><span style="color: var(--ok); font-weight: 700;">✓</span><span><strong>Модуль №12 (Машина
+                        Тьюринга):</strong> все 6 шагов с наглядной лентой и шпаргалкой</span></li>
+                  <li><span style="color: var(--ok); font-weight: 700;">✓</span><span>25+ открытых задач из банка ЕГЭ и
+                      памятка по работе с файлами <code>.txt</code></span></li>
+                </ul>
+              </div>
+              <button type="button" class="btn btn-outline" style="width: 100%;" data-action="nav" data-tab="lesson">
+                Открыть модуль №12
+              </button>
+            </div>
+
+            <!-- Tariff 2: Один модуль на выбор 1 790 ₽ (3 bullets) -->
+            <div class="offer-card">
+              <div class="stack-md">
+                <div>
+                  <h3 style="font-size: 19px; font-weight: 800;">Один модуль на выбор</h3>
+                  <div style="display: flex; align-items: baseline; gap: 8px; margin-top: 8px;">
+                    <span style="font-family: var(--font-display); font-size: 32px; font-weight: 800;">1 790 ₽</span>
+                    <span style="font-size: 13px; color: var(--ink-muted);">разовый платёж</span>
+                  </div>
+                </div>
+                <ul class="offer-list">
+                  <li><span style="color: var(--ok); font-weight: 700;">✓</span><span>Любой платный номер: №19–21, №24,
+                      №26 или №27</span></li>
+                  <li><span style="color: var(--ok); font-weight: 700;">✓</span><span>Все уроки выбранной темы, готовый
+                      шаблон кода на Python, шпаргалка и задачи в Нарешивалке</span></li>
+                  <li><span style="color: var(--ok); font-weight: 700;">✓</span><span>Позже можно доплатить разницу 3
+                      200 ₽ и открыть весь курс</span></li>
+                </ul>
+              </div>
+              <button type="button" class="btn btn-accent" style="width: 100%;" data-action="open-modal"
+                data-modal-tab="buy" data-plan="single">
+                Выбрать модуль за 1 790 ₽
+              </button>
+            </div>
+
+            <!-- Tariff 3: Полный доступ 4 990 ₽ (5 bullets) -->
+            <div class="offer-card flagship">
+              <div class="stack-md">
+                <div>
+                  <span class="tag"
+                    style="background: rgba(0, 82, 255, 0.26); color: #BFDBFE; border: 1px solid rgba(147, 197, 253, 0.35);">Все
+                    9 первичных баллов</span>
+                </div>
+                <div>
+                  <h3 style="font-size: 20px; font-weight: 800;">Полный доступ</h3>
+                  <div style="display: flex; align-items: baseline; gap: 10px; margin-top: 8px;">
+                    <span style="font-family: var(--font-display); font-size: 34px; font-weight: 800; color: #FFFFFF;">4
+                      990 ₽</span>
+                    <span class="price-old">7 160 ₽</span>
+                    <span style="font-size: 12.5px; font-weight: 600; color: #6EE7B7;">до дня ЕГЭ</span>
+                  </div>
+                </div>
+                <ul class="offer-list">
+                  <li><span style="color: #6EE7B7; font-weight: 700;">✓</span><span><strong>Все 5 модулей (10
+                        уроков):</strong> №12, №19–21, №24, №26 и №27</span></li>
+                  <li><span style="color: #6EE7B7; font-weight: 700;">✓</span><span>Вся база Нарешивалки, включая
+                      гробовые задачи с готовыми решениями</span></li>
+                  <li><span style="color: #6EE7B7; font-weight: 700;">✓</span><span><strong>Разбор усложнений:</strong>
+                      сравнение базового решения со сложными типами и вашим кодом</span></li>
+                  <li><span style="color: #6EE7B7; font-weight: 700;">✓</span><span><strong>Блиц-тир на
+                        скорость</strong> + режим ППЭ (таймер 40 мин без подсказок)</span></li>
+                  <li><span style="color: #6EE7B7; font-weight: 700;">✓</span><span>Все 5 шпаргалок с разбором типовых
+                      ошибок ФИПИ</span></li>
+                  <li><span style="color: #6EE7B7; font-weight: 700;">✓</span><span>Доступ до 31 мая 2027 года без
+                      автосписаний и скрытых продлений</span></li>
+                </ul>
+                <div class="pay-chips">
+                  <span class="pay-chip">СБП</span>
+                  <span class="pay-chip">T-Pay</span>
+                  <span class="pay-chip">SberPay</span>
+                  <span class="pay-chip">Карта РФ</span>
+                </div>
+              </div>
+
+              <div class="stack-sm">
+                <button type="button" class="btn btn-accent" style="width: 100%;" data-action="open-modal"
+                  data-modal-tab="buy" data-plan="full">
+                  Открыть полный доступ за 4 990 ₽
+                </button>
+                <button type="button" class="btn btn-sm btn-flagship-ghost" style="width: 100%;"
+                  data-action="open-modal" data-modal-tab="parent">
+                  Показать родителям
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="band band-surface" id="faq-anchor">
+        <div class="container">
+          <div class="grid-12" style="align-items: start;">
+            <div class="col-5 stack-sm">
+              <h2 class="sec-title">Частые вопросы перед стартом</h2>
+              <p style="font-size: 15px; color: var(--ink-secondary); margin-top: 6px;">
+                Если сомневаешься, подойдёт ли формат — сначала пройди бесплатный модуль №12 про Машину Тьюринга.
+                Регистрация не нужна.
+              </p>
+              <div style="padding-top: 10px; display: flex; flex-wrap: wrap; gap: 8px;">
+                <a href="https://t.me/your_telegram" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-outline btn-sm">
+                  Написать в Telegram
+                </a>
+              </div>
+            </div>
+
+            <div class="col-7">
+              <div class="faq-list" id="faq-container"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1B (PRO ROUTE /app): ЛИЧНЫЙ КАБИНЕТ «МОИ МОДУЛИ»                -->
+    <!-- =================================================================== -->
+    <section id="tab-cabinet" class="tab-panel hidden">
+      <div class="container">
+        <div id="cabinet-root" class="cab-container"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: МОДУЛЬ 01 (№12) — ZERO-SCROLL 100VH LESSON WORKSPACE         -->
+    <!-- =================================================================== -->
+    <section id="tab-lesson" class="tab-panel hidden">
+      <div id="lesson-workspace-root"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: НАРЕШИВАЛКА — ZERO-SCROLL 100VH 3-COLUMN WORKSPACE           -->
+    <!-- =================================================================== -->
+    <section id="tab-practice" class="tab-panel hidden">
+      <!-- Blitz-Tir Fullscreen Stage (toggled when user launches Блиц-тир) -->
+      <div id="blitz-view-shell" class="pr-blitz-wrap hidden">
+        <div class="pr-blitz-bar">
+          <button type="button" class="pr-back-btn" data-action="blitz-exit">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+            <span>Назад в Нарешивалку</span>
+          </button>
+          <span class="pr-blitz-bar-title">Блиц-тир · Ловушки ФИПИ</span>
+        </div>
+        <div id="blitz-stage-container" class="pr-blitz-body"></div>
+      </div>
+
+      <!-- Main Zero-Scroll Practice Workspace (Compact 56px Rail + 2-Col + Slide-Out Drawer) -->
+      <div id="practice-standard-body" class="pr-shell">
+        <!-- 0. COMPACT ICON RAIL (56px, rendered by renderPracticeBank()) -->
+        <aside id="pr-rail-slot" class="pr-rail" aria-label="Навигация платформы"></aside>
+
+        <!-- 1. SLIDE-OUT TASK LIST DRAWER (376px, opens on demand like LeetCode) -->
+        <div id="practice-drawer" class="pr-drawer-backdrop" data-action="practice-drawer-backdrop" aria-hidden="true">
+        </div>
+        <aside id="pr-left-drawer" class="pr-left" aria-label="Список задач и фильтры">
+          <div class="pr-left-top">
+            <div class="pr-left-top-row">
+              <h1 class="pr-left-title">Банк задач ЕГЭ-2027</h1>
+              <button type="button" class="pr-sidebar-icon-btn" data-action="practice-close-list"
+                title="Закрыть список задач (Esc)" aria-label="Закрыть список задач">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="pr-left-head">
+              <div class="pr-progress-block">
+                <div class="pr-progress-meta">
+                  <span id="pr-progress-text">Решено: 4 из 60</span>
+                  <span id="pr-progress-pct" class="mono">7%</span>
+                </div>
+                <div class="pr-progress-track" aria-hidden="true">
+                  <div id="pr-progress-fill" class="pr-progress-fill" style="width: 7%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="pr-filters-root" class="pr-filters-block"></div>
+          </div>
+
+          <div id="pr-task-list" class="pr-task-list" role="list" aria-label="Банк задач ЕГЭ-2027"></div>
+
+          <div id="pr-left-bottom" class="pr-left-bottom"></div>
+        </aside>
+
+        <!-- 2. CENTER COLUMN: Spacious Problem Statement, Simulator & Pinned Answer Bar (46%) -->
+        <section class="pr-center section-enter" aria-label="Условие задачи и сдача ответа">
+          <div class="pr-center-main">
+            <div id="practice-problem-card" class="pr-problem-stack"></div>
+          </div>
+
+          <div id="pr-answer-bar" class="pr-answer-bar"></div>
+        </section>
+
+        <!-- 3. RIGHT COLUMN: Professional Python IDE (Remaining width) -->
+        <section class="pr-right section-enter" aria-label="Редактор Python">
+          <div class="pr-ide-topbar">
+            <div class="pr-ide-file">
+              <svg class="pr-ide-file-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+              <span id="pr-ide-filename" class="mono">solution_12.py</span>
+            </div>
+
+            <div class="pr-ide-actions">
+              <button type="button" class="pr-ide-reset-btn" data-action="py-reset" title="Сбросить код к шаблону">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  aria-hidden="true">
+                  <polyline points="1 4 1 10 7 10" />
+                  <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+                </svg>
+                <span>Сбросить</span>
+              </button>
+
+              <button type="button" id="py-run-btn" class="pr-ide-run-btn" data-action="py-run">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <polygon points="6 4 20 12 6 20 6 4" />
+                </svg>
+                <span>Запустить код</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="py-editor-shell" class="pr-ide-editor">
+            <div id="py-line-numbers" class="pr-ide-gutter" aria-hidden="true">1</div>
+            <div class="pr-ide-code-wrap">
+              <pre id="py-code-highlight" class="pr-code-highlight" aria-hidden="true"></pre>
+              <textarea id="py-code-input" class="pr-editor-textarea" spellcheck="false" autocomplete="off"
+                autocorrect="off" autocapitalize="off" aria-label="Код на Python" data-input="py-code"></textarea>
+            </div>
+          </div>
+
+          <div class="pr-ide-console">
+            <div class="pr-ide-console-head">
+              <span class="pr-ide-console-label">Output</span>
+              <div class="pr-ide-console-right">
+                <button type="button" id="py-insert-btn" class="pr-ide-insert-btn hidden"
+                  data-action="py-insert">Вставить в ответ</button>
+                <span id="py-exec-time" class="pr-ide-exec-time mono"></span>
+              </div>
+            </div>
+            <div id="py-console-out" class="pr-ide-console-body">Нажми «Запустить код», чтобы выполнить программу...
+            </div>
+          </div>
+
+          <!-- Lock overlay for unpurchased modules (Free / Single mode) -->
+          <div id="pr-lock-overlay" class="pr-lock-overlay hidden" role="region" aria-label="Доступ к модулю"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: ШПАРГАЛКИ И DIFF-ЛАБОРАТОРИЯ — ZERO-SCROLL 100VH WORKSPACE  -->
+    <!-- =================================================================== -->
+    <section id="tab-cheatsheet" class="tab-panel hidden">
+      <div id="cheatsheet-root"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 5: СТАНЦИЯ КЕГЭ — ИЗОЛИРОВАННЫЙ ЭКЗАМЕН ППЭ                     -->
+    <!-- =================================================================== -->
+    <section id="tab-kege" class="tab-panel hidden">
+      <div id="kege-root"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="stack-sm" style="max-width: 680px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+            <span style="font-family: var(--font-display); font-weight: 800; color: var(--ink);">Visualis, ЕГЭ
+              2027</span>
+            <span class="tag tag-ok" style="font-size: 11.5px;">По официальной демоверсии ФИПИ 2027</span>
+          </div>
+          <div class="footer-meta">
+            [Самозанятый / ИП Фамилия Имя Отчество], ИНН [ваш ИНН]. Связь: <a href="https://t.me/your_telegram"
+              target="_blank" rel="noopener noreferrer"
+              style="color: var(--ink-secondary); text-decoration: underline;">Telegram @[ваш_telegram]</a>, почта <a
+              href="mailto:hello@example.ru"
+              style="color: var(--ink-secondary); text-decoration: underline;">[ваш@email.ru]</a>
+          </div>
+          <div class="footer-meta">
+            Приём платежей через ЮKassa (СБП, T-Pay, SberPay, карты РФ) с автоматической отправкой кассового чека по
+            54-ФЗ.
+          </div>
+        </div>
+        <div class="footer-links">
+          <button type="button" class="footer-link-btn" data-action="legal-info" data-doc="offer">Публичная
+            оферта</button>
+          <button type="button" class="footer-link-btn" data-action="legal-info" data-doc="privacy">Политика
+            конфиденциальности (152-ФЗ)</button>
+          <button type="button" class="footer-link-btn" data-action="legal-info"
+            data-doc="requisites">Реквизиты</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MOBILE STICKY BOTTOM CTA ==================== -->
+  <div id="mobile-sticky-bar" class="mobile-sticky-cta">
+    <button type="button" class="btn btn-outline" data-action="nav" data-tab="lesson">
+      Бесплатный модуль №12
+    </button>
+    <button type="button" class="btn btn-accent" data-action="open-modal" data-modal-tab="buy" data-plan="full">
+      Полный доступ (4 990 ₽)
+    </button>
+  </div>
+
+  <!-- ==================== PYTHON MEMO RIGHT DRAWER ==================== -->
+  <div id="py-memo-drawer" class="py-memo-backdrop" role="dialog" aria-modal="true" aria-hidden="true"
+    aria-label="Памятка Python 3.12" data-action="py-memo-backdrop">
+    <aside class="py-memo-panel" id="py-memo-panel"></aside>
+  </div>
+
+  <!-- ==================== ACCESS MODAL ==================== -->
+  <div id="access-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" data-action="modal-backdrop">
+    <div class="modal-card stack-md modal-enter">
+      <div
+        style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--line);">
+        <span style="font-family: var(--font-display); font-weight: 800; font-size: 15px; color: var(--ink);">Visualis,
+          ЕГЭ 2027</span>
+        <button type="button"
+          style="width: 32px; height: 32px; border-radius: 8px; background: var(--bg-sand); display: grid; place-items: center;"
+          data-action="close-modal" aria-label="Закрыть">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="segment-group" style="width: 100%; display: grid; grid-template-columns: 1fr 1fr;">
+        <button type="button" class="segment-btn active" data-action="modal-tab" data-modal-tab="buy">Оплатить
+          доступ</button>
+        <button type="button" class="segment-btn" data-action="modal-tab" data-modal-tab="parent">Отправить
+          родителям</button>
+      </div>
+
+      <!-- Tab 1: Оплатить доступ -->
+      <div id="modal-view-buy" class="stack-md">
+        <div class="tariff-pick-grid">
+          <button type="button" class="tariff-pick-btn active" data-action="select-tariff" data-plan="full">
+            <div style="font-size: 11px; font-weight: 700; color: var(--accent);">Все 5 модулей (9 баллов)</div>
+            <div style="font-size: 14.5px; font-weight: 800; margin-top: 2px;">Полный доступ</div>
+            <div style="font-size: 13.5px; font-weight: 700; color: var(--ink); margin-top: 2px;">4 990 ₽ <span
+                style="text-decoration: line-through; color: var(--ink-muted); font-weight: 500;">7 160 ₽</span></div>
+          </button>
+          <button type="button" class="tariff-pick-btn" data-action="select-tariff" data-plan="single">
+            <div style="font-size: 11px; font-weight: 700; color: var(--ink-muted);">1 тема на выбор</div>
+            <div style="font-size: 14.5px; font-weight: 800; margin-top: 2px;">Один модуль</div>
+            <div style="font-size: 13.5px; font-weight: 700; color: var(--ink); margin-top: 2px;">1 790 ₽</div>
+          </button>
+        </div>
+
+        <div id="modal-single-module-picker" class="hidden stack-sm">
+          <label for="single-module-select" style="font-size: 13px; font-weight: 700; color: var(--ink-secondary);">
+            Выбери платный модуль:
+          </label>
+          <select id="single-module-select" class="input-field">
+            <option value="Модуль 1 (№12 Машина Тьюринга)">Модуль 1: №12 Машина Тьюринга (1 урок, 1 балл)</option>
+            <option value="Модуль 2 (№19–21 Теория игр)">Модуль 2: №19–21 Теория игр (2 урока, 3 балла)</option>
+            <option value="Модуль 3 (№24 Обработка строк)">Модуль 3: №24 Обработка строк и выражений (1 балл)</option>
+            <option value="Модуль 4 (№26 Буфер сервера)">Модуль 4: №26 Буфер сервера и заявки (2 урока, 2 балла)
+            </option>
+            <option value="Модуль 5 (№27 Кластеризация)">Модуль 5: №27 Кластеризация и частицы (2 урока, 2 балла)
+            </option>
+          </select>
+        </div>
+
+        <div id="modal-plan-summary"
+          style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 16px; border-radius: 12px; background: var(--accent-soft); border: 1px solid var(--accent-border);">
+          <div>
+            <div id="modal-plan-title" style="font-size: 15.5px; font-weight: 800;">Полный доступ до 31 мая 2027</div>
+            <div id="modal-plan-sub" style="font-size: 12.5px; color: var(--ink-secondary); margin-top: 2px;">5 модулей
+              (8 уроков), вся Нарешивалка с гробовыми задачами и режим экзамена</div>
+          </div>
+          <div style="text-align: right; flex-shrink: 0;">
+            <div id="modal-plan-price"
+              style="font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 24px; font-weight: 800; color: var(--accent);">
+              4 990 ₽</div>
+            <div style="font-size: 11px; font-weight: 600; color: var(--ok);">разовый платеж</div>
+          </div>
+        </div>
+
+        <div class="stack-sm">
+          <label for="buy-receipt-email"
+            style="font-size: 13px; font-weight: 700; color: var(--ink-secondary); display: block;">
+            Почта для чека по 54-ФЗ и ссылки на доступ:
+          </label>
+          <input id="buy-receipt-email" type="email" class="input-field" placeholder="student@mail.ru"
+            data-input="receipt-email" />
+        </div>
+
+        <button type="button" id="modal-confirm-buy-btn" class="btn btn-accent" style="width: 100%;"
+          data-action="confirm-buy">
+          Оплатить 4 990 ₽
+        </button>
+      </div>
+
+      <!-- Tab 2: Отправить родителям -->
+      <div id="modal-view-parent" class="hidden stack-md">
+        <div class="parent-args-strip">
+          <div class="parent-arg-chip">
+            <strong>4 990 ₽ vs 30 000+ ₽</strong>
+            <span>Разовый доступ до самого ЕГЭ против 2 месяцев с репетитором</span>
+          </div>
+          <div class="parent-arg-chip">
+            <strong>Демоверсия ФИПИ 2027</strong>
+            <span>Наглядные схемы, Python 3.12 и разбор реальных ловушек</span>
+          </div>
+        </div>
+        <p style="font-size: 13.5px; color: var(--ink-secondary);">
+          Готовое сообщение для пересылки родителям в мессенджер:
+        </p>
+        <div id="parent-message-box"
+          style="background: var(--bg-recess); border: 1px solid var(--line); border-radius: 10px; padding: 15px; font-size: 13.5px; color: var(--ink); line-height: 1.58;">
+          Мам, пап, посмотрите, пожалуйста, этот тренажёр для подготовки к ЕГЭ по информатике. Тут разобраны 5 самых
+          сложных заданий второй части на наглядных схемах по официальной демоверсии ФИПИ 2027 — я уже прошёл бесплатный
+          модуль, объясняют намного понятнее вебинаров. Полный доступ до самого экзамена стоит 4 990 ₽ один раз (без
+          подписок) против 30 000+ ₽ за два месяца с репетитором. Если норм, я бы занимался по нему.</div>
+        <div style="display: grid; grid-template-columns: 1fr; gap: 8px;">
+          <button type="button" class="btn btn-accent" style="width: 100%;" data-action="copy-parent-msg">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span>Скопировать сообщение</span>
+          </button>
+          <button type="button" class="btn btn-tg" style="width: 100%;" data-action="share-parent-tg">
+            <svg class="ico" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M21.9 4.6c.3-1.2-.9-2.2-2-1.7L2.8 9.8c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.3c.3 1 1.6 1.3 2.4.6l2.5-2.2 4.7 3.5c.9.7 2.2.2 2.5-.9L21.9 4.6zM9.3 13.3l8.6-5.4-6.9 6.6-.3 3.2-1.4-4.4z" />
+            </svg>
+            <span>Отправить в Telegram</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LEGAL DOCUMENT MODAL ==================== -->
+  <div id="legal-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" data-action="legal-backdrop">
+    <div class="modal-card stack-md modal-enter" style="max-width: 560px;">
+      <div
+        style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--line);">
+        <span id="legal-modal-title"
+          style="font-family: var(--font-display); font-weight: 800; font-size: 16px; color: var(--ink);">Юридическая
+          информация</span>
+        <button type="button"
+          style="width: 32px; height: 32px; border-radius: 8px; background: var(--bg-sand); display: grid; place-items: center;"
+          data-action="close-legal-modal" aria-label="Закрыть">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div id="legal-modal-body" style="font-size: 14px; color: var(--ink-secondary); line-height: 1.62;"
+        class="stack-sm"></div>
+      <button type="button" class="btn btn-accent btn-sm" style="width: 100%;" data-action="close-legal-modal">Закрыть
+        документ</button>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING TESTER ACCESS DOCK ==================== -->
+  <div class="demo-dock" aria-label="Демо-переключатель режима доступа">
+    <span>Режим:</span>
+    <div class="access-switch-wrap" role="group">
+      <button type="button" class="access-mode-btn active" data-action="set-access-mode" data-mode="free">Free</button>
+      <button type="button" class="access-mode-btn" data-action="set-access-mode" data-mode="single">1 модуль
+        (№26)</button>
+      <button type="button" class="access-mode-btn" data-action="set-access-mode" data-mode="pro">Pro</button>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-box" class="toast hidden" role="status">
+    <span
+      style="width: 18px; height: 18px; border-radius: 50%; background: rgba(14, 135, 92, 0.3); color: #6EE7B7; display: inline-flex; align-items: center; justify-content: center;">
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+        <polyline points="20 6 9 17 4 12" />
+      </svg>
+    </span>
+    <span id="toast-text">Готово</span>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/state.js"></script>
+  <script src="js/core/router.js"></script>
+  <script src="js/data/modules.js"></script>
+  <script src="js/data/lesson12-data.js"></script>
+  <script src="js/data/lesson19-data.js"></script>
+  <script src="js/data/practice-tasks.js"></script>
+  <script src="js/data/diff-cases.js"></script>
+  <script src="js/data/py-memo-data.js"></script>
+  <script src="js/data/blitz-data.js"></script>
+  <script src="js/data/cheatsheets-data.js"></script>
+  <script src="js/features/modals.js"></script>
+  <script src="js/features/landing/turing-sim.js"></script>
+  <script src="js/features/landing/base-vs-trap.js"></script>
+  <script src="js/features/landing/xray-ide.js"></script>
+  <script src="js/features/landing/faq.js"></script>
+  <script src="js/features/cabinet.js"></script>
+  <script src="js/features/lesson12.js"></script>
+  <script src="js/features/lesson19.js"></script>
+  <script src="js/features/practice/python-runner.js"></script>
+  <script src="js/features/practice/diff-lab.js"></script>
+  <script src="js/features/practice/practice-bank.js"></script>
+  <script src="js/features/practice/kege-station.js"></script>
+  <script src="js/features/py-memo.js"></script>
+  <script src="js/features/blitz.js"></script>
+  <script src="js/features/cheatsheets.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

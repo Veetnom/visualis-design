@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Маршрут модуля · Visualis ЕГЭ-2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: "Golos Text", -apple-system, "Segoe UI", sans-serif;
+      background: #F1F5F9;
+      color: #0F172A;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: 0; padding: 0; text-align: inherit; }
+    button:disabled { cursor: default; }
+    .mono, code { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .num { font-variant-numeric: tabular-nums; }
+    svg { flex-shrink: 0; }
+
+    /* ---------- Shell ---------- */
+    .app { display: grid; grid-template-columns: 248px minmax(0, 1fr); height: 100vh; overflow: hidden; }
+
+    /* ---------- Sidebar ---------- */
+    .side {
+      background: #FFFFFF;
+      border-right: 1px solid #E2E8F0;
+      padding: 18px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      overflow-y: auto;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-mark { width: 28px; height: 28px; border-radius: 8px; background: #2563EB; color: #FFFFFF; display: grid; place-items: center; }
+    .brand-sub { color: #64748B; font-weight: 500; }
+    .tracker { margin-top: 16px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 12px; }
+    .tracker-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .tracker-label { font-size: 12.5px; font-weight: 600; color: #475569; }
+    .tracker-val { font-family: "JetBrains Mono", monospace; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .tracker-val .of { color: #94A3B8; font-weight: 600; }
+    .tracker-segs { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; margin-top: 9px; }
+    .tracker-segs span { height: 5px; border-radius: 2px; background: #E2E8F0; }
+    .tracker-segs span.on { background: #059669; }
+    .tracker-foot { display: flex; justify-content: space-between; margin-top: 9px; font-size: 12px; color: #64748B; }
+    .nav { margin-top: 14px; display: flex; flex-direction: column; gap: 2px; }
+    .nav-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; font-size: 13.5px; font-weight: 500; color: #475569; }
+    .nav-item:hover { background: #F1F5F9; color: #0F172A; }
+    .nav-item.on { background: #EFF6FF; color: #1D4ED8; font-weight: 600; }
+    .nav-item svg { width: 16px; height: 16px; }
+    .side-bottom { display: flex; flex-direction: column; gap: 10px; }
+    .mode-label { font-size: 11.5px; font-weight: 500; color: #94A3B8; margin-bottom: 5px; }
+    .reset-link { font-size: 12px; color: #64748B; }
+    .reset-link:hover { color: #0F172A; text-decoration: underline; }
+
+    /* ---------- Segmented controls ---------- */
+    .seg { display: inline-flex; gap: 2px; padding: 3px; background: #F1F5F9; border: 1px solid #E2E8F0; border-radius: 9px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+    .seg::-webkit-scrollbar { display: none; }
+    .seg-btn { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 600; color: #64748B; white-space: nowrap; font-variant-numeric: tabular-nums; transition: background-color .14s ease, color .14s ease; }
+    .seg-btn:hover:not(:disabled) { color: #0F172A; }
+    .seg-btn.on { background: #FFFFFF; color: #0F172A; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
+    .seg-btn:disabled { opacity: .45; }
+    .seg-btn .ok { color: #059669; }
+
+    /* ---------- Buttons ---------- */
+    .key { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 34px; padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; line-height: 1.2; white-space: nowrap; border: 1px solid transparent; user-select: none; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
+    .key:active { transform: translateY(1px); }
+    .key-primary { background: #2563EB; border-color: #1D4ED8; color: #FFFFFF; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), inset 0 -2px 0 rgba(0, 0, 0, .14); }
+    .key-primary:hover { background: #1D4ED8; }
+    .key-outline { background: #FFFFFF; border-color: #CBD5E1; color: #1E293B; box-shadow: 0 1px 2px rgba(15, 23, 42, .04); }
+    .key-outline:hover { background: #F1F5F9; border-color: #94A3B8; }
+    .key-ghost-dark { background: transparent; border-color: #3F3F46; color: #E4E4E7; }
+    .key-ghost-dark:hover { background: #27272A; }
+
+    /* ---------- Main ---------- */
+    .main { display: flex; flex-direction: column; min-width: 0; height: 100vh; overflow: hidden; }
+    .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 16px 28px 14px; background: #F8FAFC; border-bottom: 1px solid #E2E8F0; flex-shrink: 0; }
+    .crumb { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; color: #64748B; }
+    .crumb:hover { color: #0F172A; }
+    .crumb b { color: #2563EB; font-weight: 600; }
+    .crumb i { font-style: normal; color: #CBD5E1; }
+    h1 { margin: 4px 0 0; font-size: clamp(21px, 2vw, 26px); font-weight: 700; letter-spacing: -0.028em; line-height: 1.18; }
+    .head-meta { margin-top: 5px; font-size: 12.5px; color: #64748B; }
+    .head-meta i { font-style: normal; color: #CBD5E1; margin: 0 7px; }
+
+    .work { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(340px, 1fr); gap: 16px; padding: 16px 28px 12px; }
+    .col { display: flex; flex-direction: column; gap: 12px; min-height: 0; min-width: 0; }
+
+    /* ---------- 01 · Base lesson panel ---------- */
+    .lessons { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; box-shadow: 0 1px 3px rgba(15, 23, 42, .06); flex-shrink: 0; }
+    .cap { display: flex; align-items: center; gap: 9px; padding: 11px 14px 0; font-size: 12.5px; font-weight: 600; color: #475569; }
+    .cap-num { font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 600; color: #94A3B8; }
+    .cap-aside { margin-left: auto; font-size: 12px; font-weight: 500; color: #94A3B8; }
+    .lesson { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 18px; padding: 9px 14px 12px; }
+    .lesson + .lesson { border-top: 1px solid #F1F5F9; padding-top: 11px; }
+    .lesson-title { font-size: 14.5px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.3; }
+    .lesson-meta { margin-top: 2px; font-size: 12px; color: #64748B; }
+    .lesson.is-locked .lesson-title { color: #64748B; font-weight: 600; }
+    .tacts { display: flex; align-items: center; gap: 8px; }
+    .tact-bars { display: grid; grid-template-columns: repeat(6, 16px); gap: 3px; }
+    .tact-bars span { height: 5px; border-radius: 2px; background: #E2E8F0; }
+    .tact-bars span.done { background: #059669; }
+    .tact-bars span.cur { background: #2563EB; }
+    .tact-txt { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: #64748B; min-width: 26px; }
+    .lesson-state { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; color: #059669; white-space: nowrap; }
+    .lesson-state.off { color: #64748B; font-weight: 500; }
+
+    /* ---------- Graphite IDE ---------- */
+    .ide { flex: 1; min-height: 0; display: flex; flex-direction: column; background: #09090B; border: 1px solid #27272A; border-radius: 12px; overflow: hidden; position: relative; }
+    .ide-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 42px; padding: 0 8px 0 4px; background: #0C0C0E; border-bottom: 1px solid #27272A; }
+    .files { display: flex; align-self: stretch; }
+    .file { display: inline-flex; align-items: center; gap: 7px; padding: 0 12px; font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 600; color: #71717A; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .file:hover { color: #E4E4E7; }
+    .file.on { color: #F4F4F5; border-bottom-color: #3B82F6; }
+    .file.hint::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #60A5FA; }
+    .seg.dark { background: #18181B; border-color: #27272A; }
+    .seg.dark .seg-btn { color: #A1A1AA; font-size: 12px; padding: 4px 10px; }
+    .seg.dark .seg-btn:hover:not(:disabled) { color: #F4F4F5; }
+    .seg.dark .seg-btn.on { background: #27272A; color: #F4F4F5; box-shadow: none; }
+    .ide-sub { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; padding: 8px 14px; font-size: 12.5px; color: #A1A1AA; border-bottom: 1px solid #18181B; }
+    .ide-sub b { color: #E4E4E7; font-weight: 600; }
+    .ide-body { flex: 1; min-height: 0; overflow-y: auto; padding: 8px 0; position: relative; }
+    .lines { font-family: "JetBrains Mono", monospace; font-size: 13px; line-height: 1.65; color: #E4E4E7; font-variant-numeric: tabular-nums; }
+    .ln { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: start; padding-right: 14px; border-left: 2px solid transparent; }
+    .ln-n { text-align: right; padding-right: 14px; font-size: 12px; color: #52525B; user-select: none; line-height: 21.45px; }
+    .ln-c { white-space: pre-wrap; word-break: break-word; min-height: 21.45px; }
+    .ln-d { padding-left: 14px; font-size: 11px; color: #3F3F46; white-space: nowrap; line-height: 21.45px; }
+    .ln.has-d { cursor: pointer; }
+    .ln.has-d:hover .ln-d { color: #A1A1AA; }
+    .ln.is-sel { background: rgba(37, 99, 235, .1); border-left-color: #2563EB; }
+    .ln.is-hl { background: rgba(37, 99, 235, .17); border-left-color: #3B82F6; }
+    .ln.is-hl .ln-n, .ln.is-hl .ln-d, .ln.is-sel .ln-n { color: #93C5FD; }
+    .ln.is-del { background: rgba(225, 29, 72, .13); }
+    .ln.is-del .ln-n { color: #FB7185; }
+    .ln.is-add { background: rgba(16, 185, 129, .12); }
+    .ln.is-add .ln-n { color: #34D399; }
+    .ln.is-fold { background: #0C0C0E; border-top: 1px solid #27272A; border-bottom: 1px solid #27272A; margin: 2px 0; }
+    .ln.is-fold .ln-c { font-family: "Golos Text", sans-serif; font-size: 12.5px; color: #71717A; }
+    .fill-wrap { display: flex; align-items: center; padding: 1px 0; }
+    .fill-ind { white-space: pre; }
+    .fill-input { flex: 1; min-width: 0; background: #18181B; border: 1px solid #3F3F46; border-radius: 6px; padding: 0 8px; font-family: "JetBrains Mono", monospace; font-size: 13px; line-height: 19px; color: #F4F4F5; outline: none; transition: border-color .14s ease, box-shadow .14s ease; }
+    .fill-input::placeholder { color: #52525B; }
+    .fill-input:focus { border-color: #3B82F6; box-shadow: 0 0 0 3px rgba(59, 130, 246, .22); }
+    .fill-input.err { border-color: #E11D48; }
+    .ide-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 50px; padding: 8px 10px 8px 14px; background: #18181B; border-top: 1px solid #27272A; }
+    .foot-msg { font-size: 12.5px; color: #A1A1AA; line-height: 1.4; }
+    .foot-msg.ok { color: #6EE7B7; }
+    .foot-msg.err { color: #FDA4AF; }
+    .foot-msg.info { color: #93C5FD; }
+    .foot-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .ide.is-locked .lines { filter: blur(4px); opacity: .55; user-select: none; }
+    .lock-veil { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(9, 9, 11, .3); }
+    .lock-card { max-width: 340px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; padding: 18px; box-shadow: 0 10px 30px -10px rgba(15, 23, 42, .4); }
+    .lock-title { font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; }
+    .lock-text { margin: 6px 0 14px; font-size: 13px; line-height: 1.5; color: #475569; }
+
+    /* Python syntax */
+    .k { color: #C084FC; } .b { color: #60A5FA; } .s { color: #6EE7B7; } .nu { color: #FCD34D; } .c { color: #71717A; }
+
+    /* ---------- 02 · Notes (delta types) ---------- */
+    .notes { flex: 1; min-height: 0; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; box-shadow: 0 1px 3px rgba(15, 23, 42, .06); overflow: hidden; }
+    .notes-cap { display: flex; align-items: center; gap: 9px; padding: 12px 16px 10px; border-bottom: 1px solid #F1F5F9; }
+    .notes-cap .t { font-size: 13.5px; font-weight: 700; letter-spacing: -0.01em; }
+    .notes-count { margin-left: auto; font-size: 12px; font-weight: 600; color: #64748B; }
+    .gate { padding: 9px 16px; background: #F8FAFC; border-bottom: 1px solid #F1F5F9; font-size: 12.5px; line-height: 1.45; color: #64748B; }
+    .notes-list { flex: 1; min-height: 0; overflow-y: auto; }
+    .note { border-bottom: 1px solid #F1F5F9; }
+    .note:last-child { border-bottom: 0; }
+    .note-row { width: 100%; display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 11px 16px; }
+    .note-row:hover, .note.is-hl .note-row { background: #F8FAFC; }
+    .note-id { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; color: #94A3B8; padding-top: 1px; }
+    .note.is-next .note-id, .note.is-hl .note-id, .note.is-sel .note-id { color: #2563EB; }
+    .note.is-done .note-id { color: #059669; }
+    .note-title { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.32; }
+    .note-quote { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 3px; font-size: 12.5px; line-height: 1.42; color: #64748B; }
+    .note-side { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 11.5px; line-height: 1.55; color: #94A3B8; white-space: nowrap; }
+    .note.is-muted .note-title, .note.is-locked .note-title { color: #475569; font-weight: 500; }
+    .note.is-sel { background: #F8FAFC; box-shadow: inset 2px 0 0 #2563EB; }
+    .note.is-sel .note-row:hover { background: transparent; }
+    .note.is-sel .note-quote { -webkit-line-clamp: unset; color: #334155; }
+    .note-body { display: flex; flex-direction: column; gap: 11px; padding: 0 16px 14px 54px; }
+    .nb-label { margin-bottom: 3px; font-size: 12px; font-weight: 600; color: #475569; }
+    .nb-text { font-size: 13px; line-height: 1.52; color: #334155; }
+    .nb-trap { padding: 9px 11px; border-radius: 8px; background: #FFFBEB; border: 1px solid #FDE68A; font-size: 12.5px; line-height: 1.48; color: #78350F; }
+    .nb-tasks { list-style: none; margin: 0; padding: 0; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; overflow: hidden; }
+    .nb-task { width: 100%; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 7px 10px; font-size: 12.5px; border-bottom: 1px solid #F1F5F9; }
+    .nb-tasks li:last-child .nb-task { border-bottom: 0; }
+    .nb-task:hover { background: #F8FAFC; }
+    .nb-task .n { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: #94A3B8; }
+    .nb-task .go { color: #94A3B8; }
+    .nb-task:hover .go { color: #2563EB; }
+    .nb-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .notes-foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 8px 16px; border-top: 1px solid #F1F5F9; font-size: 11.5px; color: #94A3B8; }
+    .kbd { font-family: "JetBrains Mono", monospace; font-size: 10.5px; padding: 0 5px; border: 1px solid #E2E8F0; border-bottom-width: 2px; border-radius: 4px; color: #475569; background: #FFFFFF; }
+    .note code, .gate code { font-size: 12px; padding: 0 4px; border-radius: 4px; background: #F1F5F9; color: #0F172A; }
+    .nb-trap code { font-size: 12px; padding: 0 4px; border-radius: 4px; background: rgba(120, 53, 15, .08); color: #78350F; }
+    .foot-msg code { font-size: 12px; padding: 0 5px; border-radius: 4px; background: #27272A; color: #E4E4E7; }
+
+    /* ---------- 03 · PPE strip ---------- */
+    .ppe { flex-shrink: 0; margin: 0 28px 16px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto; align-items: center; gap: 18px; padding: 12px 14px 12px 18px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; box-shadow: 0 1px 3px rgba(15, 23, 42, .06); }
+    .ppe-title { font-size: 14.5px; font-weight: 700; letter-spacing: -0.015em; }
+    .ppe-desc { margin-top: 1px; font-size: 12.5px; color: #64748B; }
+    .ppe-types { display: flex; align-items: center; gap: 8px; font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: #64748B; white-space: nowrap; }
+    .ppe-types .sq { display: flex; gap: 3px; }
+    .ppe-types .sq span { width: 8px; height: 8px; border-radius: 2px; background: #E2E8F0; }
+    .ppe-types .sq span.on { background: #059669; }
+    .ppe.is-passed { background: #ECFDF5; border-color: #A7F3D0; }
+    .ppe.is-locked { background: #F8FAFC; box-shadow: none; }
+    .pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .pill.p1 { background: #ECFDF5; color: #059669; }
+    .pill.p2 { background: #F3EEFF; color: #6D28D9; }
+    .pill.p3 { background: #EDE9FE; color: #5B21B6; }
+    .pill.off { background: #EEF2F7; color: #64748B; }
+
+    /* ---------- Toast ---------- */
+    .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 8px); max-width: min(540px, 90vw); padding: 9px 14px; border-radius: 9px; background: #18181B; border: 1px solid #27272A; color: #F4F4F5; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .16s ease, transform .16s ease; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+    @media (max-width: 1100px) {
+      .app { grid-template-columns: 1fr; height: auto; overflow: visible; }
+      .side { display: none; }
+      .main { height: auto; overflow: visible; }
+      .head { flex-direction: column; align-items: flex-start; }
+      .work { grid-template-columns: 1fr; }
+      .ide { min-height: 440px; }
+      .notes-list { max-height: none; }
+      .ppe { grid-template-columns: auto minmax(0, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .head, .work { padding-left: 16px; padding-right: 16px; }
+      .ppe { margin: 0 16px 16px; grid-template-columns: 1fr; gap: 10px; }
+      .lesson { grid-template-columns: 1fr; gap: 10px; }
+      .ln-d { display: none; }
+      .note-body { padding-left: 16px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <aside class="side" id="side" aria-label="Навигация и прогресс"></aside>
+    <div class="main" id="main"></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    'use strict';
+
+    // ===================================================================
+    // DATA: 5 MODULES · 9 BASE LESSONS · 19 DELTA TYPES
+    // patch rows: " |" context · "-|" removed · "+|" added · "?|" fill-in (typed by student) · "~|" folded note
+    // ===================================================================
+    const TACTS = ['Продуктивный провал', 'Симулятор с прогнозами', 'Мини-челлендж', 'Поиск ловушки ФИПИ', 'Keyboard Fill-in', 'Конспект-шпаргалка'];
+
+    const MODULES = [
+      {
+        num: '01', task: '№12', title: 'Машина Тьюринга', pts: 1, ppeMins: 10,
+        lessons: [{ id: 'm1_1', t: 'Лента, таблица правил и цикл while', mins: 15, tpl: 0 }],
+        templates: [{
+          file: 'template_12.py', code: `s = '2027'
+tape = ['λ', *s, 'λ']
+pos, state = len(tape) - 1, 'q0'
+rules = {
+    ('q0', 'λ'): ('λ', 'L', 'q1'),
+    ('q1', '7'): ('8', 'L', 'q1'),
+    ('q1', '2'): ('3', 'L', 'q1'),
+    ('q1', '0'): ('1', 'L', 'q1'),
+    ('q1', 'λ'): ('1', 'S', 'STOP'),
+}
+while state != 'STOP':
+    sym, move, state = rules[(state, tape[pos])]
+    tape[pos] = sym
+    pos += {'L': -1, 'R': 1, 'S': 0}[move]
+print(sum(int(c) for c in tape if c.isdigit()))`
+        }],
+        deltas: [
+          {
+            id: 'd12_1', title: 'Неизвестный старт каретки', mins: 4, tpl: 0, lines: [2, 3, 15],
+            quote: '«головка находится над одной из ячеек, в которой записана цифра»',
+            breaks: 'Эталон стартует строго с правой <code>λ</code>. Здесь старт не задан — весь прогон уходит в цикл по <code>start</code>, а ответ собирается через <code>max</code>.',
+            trap: 'Перебирай только ячейки с цифрами: <code>range(1, len(s) + 1)</code>. Крайние <code>λ</code> в перебор не входят.',
+            tasks: ['Двойной проход с возвратом вправо', 'Ранняя остановка на первом нуле', 'Чередование состояний q1 ↔ q2'],
+            accept: ['for start in range(1, len(tape) - 1):'],
+            patch: `
+ |s = '2027'
+-|tape = ['λ', *s, 'λ']
+-|pos, state = len(tape) - 1, 'q0'
++|best = 0
+?|for start in range(1, len(s) + 1):
++|    tape = ['λ', *s, 'λ']
++|    pos, state = start, 'q0'
+~|строки 4–14 сдвигаются на 4 пробела внутрь цикла
+-|print(sum(int(c) for c in tape if c.isdigit()))
++|    best = max(best, sum(int(c) for c in tape if c.isdigit()))
++|print(best)`
+          },
+          {
+            id: 'd12_2', title: 'Произвольный порядок символов', mins: 4, tpl: 0, lines: [1, 2, 15],
+            quote: '«на ленте записаны 40 нулей и 60 единиц в произвольном порядке»',
+            breaks: 'Одна строка <code>s</code> превращается в несколько крайних расстановок. Прогон повторяется для каждой, итог — <code>max</code> или <code>min</code> по списку.',
+            trap: 'Сверь в вопросе, что нужно — наибольшее или наименьшее значение. На коротких лентах проверяй все расстановки через <code>itertools</code>.',
+            tasks: ['Инверсия двоичной строки', 'Замена только нечётных цифр', 'Стирание хвостовых нулей (0 → λ)'],
+            accept: [],
+            patch: `
+-|s = '2027'
++|variants = ['0' * 40 + '1' * 60, '1' * 60 + '0' * 40]
++|res = []
+?|for s in variants:
+-|tape = ['λ', *s, 'λ']
++|    tape = ['λ', *s, 'λ']
+~|строки 3–14 сдвигаются на 4 пробела внутрь цикла
+-|print(sum(int(c) for c in tape if c.isdigit()))
++|    res.append(tape.count('1'))
++|print(max(res))`
+          },
+          {
+            id: 'd12_3', title: 'Арифметика и перенос разряда', mins: 5, tpl: 0, lines: [1, 2, 15],
+            quote: '«машина прибавляет единицу к двоичному числу, записанному на ленте»',
+            breaks: 'При переносе через старший разряд число становится длиннее, и головка уходит левее индекса 0. Нужен запас пустых ячеек слева и сборка числа без <code>λ</code>.',
+            trap: '<code>1111 + 1 = 10000</code>: длина растёт на символ. Без запаса слева получишь <code>IndexError</code> или потеряешь старшую единицу.',
+            tasks: ['Инкремент всех цифр и запись 1 в λ', 'Двоичное +1 с переносом разряда', 'Перенос через все девятки (9999 + 1)'],
+            accept: ["num = ''.join(tape).replace('λ', '')", "num = ''.join(ch for ch in tape if ch != 'λ')"],
+            patch: `
+-|s = '2027'
++|s = '1011'
+-|tape = ['λ', *s, 'λ']
++|tape = ['λ'] * 3 + list(s) + ['λ']
+ |pos, state = len(tape) - 1, 'q0'
+~|строки 4–14: правила из условия, цикл без изменений
+-|print(sum(int(c) for c in tape if c.isdigit()))
+?|num = ''.join(c for c in tape if c != 'λ')
++|print(int(num, 2))`
+          },
+          {
+            id: 'd12_4', title: 'Обратная задача: подбор входа', mins: 5, tpl: 0, lines: [1, 2, 15],
+            quote: '«найдите наименьшую длину входной строки, при которой на ленте окажется 64 нуля»',
+            breaks: 'Вход больше не дан — его перебирают. Прогон уходит внутрь цикла по <code>n</code>, а вывод заменяется проверкой цели и <code>break</code>.',
+            trap: 'Для наименьшего <code>n</code> иди снизу вверх и останавливайся на первом совпадении. Для наибольшего <code>break</code> не нужен.',
+            tasks: ['Старт на λ и замена 7 → 8', 'Лента из 1000 цифр (250 × 2027)', 'Подбор длины входа под сумму цифр'],
+            accept: [],
+            patch: `
+-|s = '2027'
++|for n in range(1, 500):
++|    s = '1' * n
+-|tape = ['λ', *s, 'λ']
++|    tape = ['λ', *s, 'λ']
+~|строки 3–14 сдвигаются на 4 пробела внутрь цикла
+-|print(sum(int(c) for c in tape if c.isdigit()))
+?|    if tape.count('0') == 64:
++|        print(n)
++|        break`
+          },
+          {
+            id: 'd12_5', title: 'Архив ФИПИ: Исполнитель «Редактор»', mins: 3, tpl: 0, lines: [1, 11, 12, 13, 14, 15],
+            quote: '«пока в строке есть 111 или 222, заменить первое слева вхождение»',
+            breaks: 'Ленты и таблицы правил нет — остаётся только цикл <code>while</code>. Вместо словаря <code>rules</code> работает <code>replace</code> с третьим аргументом.',
+            trap: 'Без третьего аргумента <code>1</code> метод заменит все вхождения сразу, и порядок замен сломается.',
+            tasks: ['Редактор: замены 111 → 2 и 222 → 1', 'Редактор: строка из 80 единиц', 'Редактор: сумма цифр после замен'],
+            accept: [],
+            patch: `
+-|s = '2027'
++|s = '1' * 80
+~|строки 2–10: лента и таблица правил не нужны
+-|while state != 'STOP':
+-|    sym, move, state = rules[(state, tape[pos])]
+-|    tape[pos] = sym
+-|    pos += {'L': -1, 'R': 1, 'S': 0}[move]
++|while '111' in s or '222' in s:
++|    if '111' in s:
+?|        s = s.replace('111', '2', 1)
++|    else:
++|        s = s.replace('222', '1', 1)
+-|print(sum(int(c) for c in tape if c.isdigit()))
++|print(sum(int(c) for c in s))`
+          }
+        ]
+      },
+      {
+        num: '02', task: '№19–21', title: 'Теория игр: одна и две кучи', pts: 3, ppeMins: 20,
+        lessons: [
+          { id: 'm2_1', t: 'Одна куча: дерево W/L и f(s, m)', mins: 15, tpl: 0 },
+          { id: 'm2_2', t: 'Две кучи, чётность ходов, any / all', mins: 15, tpl: 0 }
+        ],
+        templates: [{
+          file: 'game_19_21.py', code: `from functools import lru_cache
+
+@lru_cache(None)
+def f(a, b, m):
+    if a + b >= 77: return m % 2 == 0
+    if m == 0: return 0
+    h = [f(a + 1, b, m - 1), f(a * 2, b, m - 1),
+         f(a, b + 1, m - 1), f(a, b * 2, m - 1)]
+    return any(h) if m % 2 != 0 else all(h)
+
+R = range(1, 70)
+print([s for s in R if f(7, s, 3) and not f(7, s, 1)])     # №20
+print(min(s for s in R if f(7, s, 4) and not f(7, s, 2)))  # №21`
+        }],
+        deltas: [
+          {
+            id: 'd19_1', title: 'Игра на уменьшение', mins: 4, tpl: 0, lines: [5, 7, 8, 11],
+            quote: '«игра завершается, когда в кучах становится не более 19 камней»',
+            breaks: 'Знак условия окончания меняется на <code>&lt;=</code>, ходы — на вычитание и деление. Диапазон перебора <code>S</code> уходит выше порога.',
+            trap: '«Уменьшить вдвое с округлением вверх» — это <code>(a + 1) // 2</code>, а не <code>a // 2</code>.',
+            tasks: ['№19 · Уменьшение (−2, //2), победа ≤ 19', '№20 · Уменьшение с округлением вверх', '№21 · Две кучи на уменьшение'],
+            accept: ['if a + b <= 19: return (m % 2 == 0)'],
+            patch: `
+ |def f(a, b, m):
+-|    if a + b >= 77: return m % 2 == 0
+?|    if a + b <= 19: return m % 2 == 0
+ |    if m == 0: return 0
+-|    h = [f(a + 1, b, m - 1), f(a * 2, b, m - 1),
+-|         f(a, b + 1, m - 1), f(a, b * 2, m - 1)]
++|    h = [f(a - 2, b, m - 1), f(a // 2, b, m - 1),
++|         f(a, b - 2, m - 1), f(a, b // 2, m - 1)]
+ |    return any(h) if m % 2 != 0 else all(h)
+-|R = range(1, 70)
++|R = range(20, 200)`
+          },
+          {
+            id: 'd19_2', title: 'Запрет повтора хода', mins: 5, tpl: 0, lines: [4, 7, 8],
+            quote: '«игрок не может повторить ход, который только что сделал соперник»',
+            breaks: 'Функции нужна память о прошлом ходе: появляется аргумент <code>last</code>, а список <code>h</code> собирается с фильтром.',
+            trap: 'Стартовое <code>last=0</code> разрешает все ходы. Не снимай <code>@lru_cache</code> — с новым аргументом без кэша рекурсия заметно медленнее.',
+            tasks: ['№19 · Три хода (+1, +4, ×3), победа ≥ 55', '№20 · Три хода (+1, +2, ×2), мин. S', '№21 · Три хода (+1, +3, ×2), мин. S'],
+            accept: [],
+            patch: `
+-|def f(a, b, m):
+?|def f(a, b, m, last=0):
+ |    if a + b >= 77: return m % 2 == 0
+ |    if m == 0: return 0
+-|    h = [f(a + 1, b, m - 1), f(a * 2, b, m - 1),
+-|         f(a, b + 1, m - 1), f(a, b * 2, m - 1)]
++|    moves = [(a + 1, b), (a * 2, b), (a, b + 1), (a, b * 2)]
++|    h = [f(x, y, m - 1, i) for i, (x, y) in enumerate(moves, 1)
++|         if i != last]
+ |    return any(h) if m % 2 != 0 else all(h)`
+          },
+          {
+            id: 'd19_3', title: 'Суперход: обе кучи сразу', mins: 3, tpl: 0, lines: [8],
+            quote: '«можно добавить по одному камню в каждую кучу»',
+            breaks: 'К четырём ходам добавляется пятый, который меняет обе кучи. Остальная функция не трогается.',
+            trap: 'Если суперход разрешён только при <code>a &lt; b</code>, добавляй его отдельным <code>if</code>, а не в общий список.',
+            tasks: ['№19 · Две кучи (17, S), неудачный ход Пети', '№19 · Две кучи (7, S), победа ≥ 77', '№19 · Две кучи (10, S), победа ≥ 82'],
+            accept: ['f(a + 1, b + 1, m - 1)'],
+            patch: `
+ |    h = [f(a + 1, b, m - 1), f(a * 2, b, m - 1),
+-|         f(a, b + 1, m - 1), f(a, b * 2, m - 1)]
++|         f(a, b + 1, m - 1), f(a, b * 2, m - 1),
+?|         f(a + 1, b + 1, m - 1)]
+ |    return any(h) if m % 2 != 0 else all(h)`
+          }
+        ]
+      },
+      {
+        num: '03', task: '№24', title: 'Строки и выражения', pts: 1, ppeMins: 15,
+        lessons: [
+          { id: 'm3_1', t: 'Метод двух указателей (left / right)', mins: 15, tpl: 0 },
+          { id: 'm3_2', t: 'Регулярные выражения re и split', mins: 15, tpl: 1 }
+        ],
+        templates: [
+          {
+            file: 'window_24.py', code: `s = open('24.txt').read().strip()
+l = cnt = ans = 0
+for r in range(len(s)):
+    if s[r] == 'T': cnt += 1
+    while cnt > 100:
+        if s[l] == 'T': cnt -= 1
+        l += 1
+    ans = max(ans, r - l + 1)
+print(ans)`
+          },
+          {
+            file: 'strings_24.py', code: `import re
+s = open('24.txt').read().strip()
+num = r'[6789][06789]*'
+pat = rf'{num}(?:[-*]{num})*'
+parts = re.findall(pat, s)
+print(max(len(p) for p in parts))`
+          }
+        ],
+        deltas: [
+          {
+            id: 'd24_1', title: 'Ровно K вхождений символа', mins: 4, tpl: 0, lines: [8],
+            quote: '«подстрока содержит ровно 100 букв T»',
+            breaks: 'Окно по-прежнему сжимается при <code>cnt &gt; 100</code>, но засчитывается только окно с точным числом букв.',
+            trap: 'Длина отрезка <code>[l, r]</code> — <code>r - l + 1</code>. Потеря единицы занижает ответ.',
+            tasks: ['Два указателя: ровно 100 символов T', 'Минимальное окно с 50 буквами Z', 'Не более 80 пар CD в подстроке'],
+            accept: [],
+            patch: `
+ |    while cnt > 100:
+ |        if s[l] == 'T': cnt -= 1
+ |        l += 1
+-|    ans = max(ans, r - l + 1)
+?|    if cnt == 100:
++|        ans = max(ans, r - l + 1)
+ |print(ans)`
+          },
+          {
+            id: 'd24_2', title: 'Запрещённая подстрока', mins: 4, tpl: 1, lines: [3, 4, 5],
+            quote: '«подстрока не содержит сочетания FSRQ»',
+            breaks: 'Регулярка не нужна: запрещённое слово разрезает строку. Края FSR и SRQ остаются в соседних кусках.',
+            trap: 'Разрез с перекрытием: <code>FSRQ → FSR SRQ</code>. Простой <code>split("FSRQ")</code> теряет до 6 символов на стыке.',
+            tasks: ['Запрещённая подстрока FSRQ (граница +3)', 'Запрет тройки XYZ с перекрытием', 'Чередование гласных и согласных'],
+            accept: ["parts = s.replace('FSRQ', 'FSR SRQ').split(' ')"],
+            patch: `
+ |s = open('24.txt').read().strip()
+-|num = r'[6789][06789]*'
+-|pat = rf'{num}(?:[-*]{num})*'
+-|parts = re.findall(pat, s)
+?|parts = s.replace('FSRQ', 'FSR SRQ').split()
+ |print(max(len(p) for p in parts))`
+          },
+          {
+            id: 'd24_3', title: 'Цепочки из пар символов', mins: 3, tpl: 1, lines: [3, 4, 6],
+            quote: '«наибольшее число идущих подряд пар AB или CB»',
+            breaks: 'Шаблон числа заменяется шаблоном пары, а длина совпадения пересчитывается в число пар.',
+            trap: 'Сверь, что спрашивают: число символов или число пар. Для пар дели длину на 2.',
+            tasks: ['Цепочка из пар AB и CB', 'Разбиение по символу-разделителю', 'Забытый .strip() на конце файла'],
+            accept: ["pat = '(?:AB|CB)+'"],
+            patch: `
+ |s = open('24.txt').read().strip()
+-|num = r'[6789][06789]*'
+-|pat = rf'{num}(?:[-*]{num})*'
+?|pat = r'(?:AB|CB)+'
+ |parts = re.findall(pat, s)
+-|print(max(len(p) for p in parts))
++|print(max(len(p) for p in parts) // 2)`
+          },
+          {
+            id: 'd24_4', title: 'Ноль как отдельное число', mins: 4, tpl: 1, lines: [3],
+            quote: '«числа записаны без ведущих нулей, ноль допускается как отдельное число»',
+            breaks: 'Шаблон числа получает альтернативу: одиночный <code>0</code> или число с ненулевой первой цифрой.',
+            trap: 'Если запрещены <code>-0</code> и <code>*0</code>, ноль нельзя ставить после знака — тогда одиночный <code>0</code> разрешён только в начале выражения.',
+            tasks: ['Выражения (- и *), запрет -0 и *0', 'Знаки + и * без двух знаков подряд', 'Запрет унарного минуса в начале'],
+            accept: [],
+            patch: `
+ |s = open('24.txt').read().strip()
+-|num = r'[6789][06789]*'
+?|num = r'(?:0|[6789][06789]*)'
+ |pat = rf'{num}(?:[-*]{num})*'
+ |parts = re.findall(pat, s)`
+          }
+        ]
+      },
+      {
+        num: '04', task: '№26', title: 'Буфер и очереди заявок', pts: 2, ppeMins: 25,
+        lessons: [
+          { id: 'm4_1', t: 'Сортировка событий и жадный выбор', mins: 20, tpl: 0 },
+          { id: 'm4_2', t: 'Второй вопрос: замена последнего слота', mins: 20, tpl: 0 }
+        ],
+        templates: [{
+          file: 'server_26.py', code: `data = [list(map(int, l.split())) for l in open('26.txt')]
+n, k = data[0]
+logs = sorted(data[1:])
+deadline = 11 * 3600 + 59 * 60 + 59
+total = last = 0
+for t, cid, size in logs:
+    if t <= deadline and total + size <= k:
+        total += size
+        last = cid
+print(last, total)`
+        }],
+        deltas: [
+          {
+            id: 'd26_1', title: 'Камера хранения и банкомат', mins: 5, tpl: 0, lines: [5, 7],
+            quote: '«пассажир занимает свободную ячейку с наименьшим номером»',
+            breaks: 'Вместо одного счётчика объёма — массив времени освобождения ячеек. Каждый клиент ищет первую свободную.',
+            trap: 'Освобождается ли ячейка в ту же минуту? От этого зависит <code>&lt;</code> или <code>&lt;=</code>. Номера ячеек в ответе считаются с 1.',
+            tasks: ['Камера хранения: минимальный свободный номер', 'Банкомат с лимитом ожидания 10 мин', 'Парковка двух типов мест'],
+            accept: [],
+            patch: `
+ |logs = sorted(data[1:])
+~|строка 4 (deadline) в этом типе не нужна
+-|total = last = 0
+-|for t, cid, size in logs:
+-|    if t <= deadline and total + size <= k:
+-|        total += size
+-|        last = cid
++|cells = [0] * k
++|cnt = last = 0
++|for start, end in logs:
++|    for i in range(k):
+?|        if cells[i] < start:
++|            cells[i] = end
++|            cnt, last = cnt + 1, i + 1
++|            break
+-|print(last, total)
++|print(cnt, last)`
+          },
+          {
+            id: 'd26_2', title: 'Сисадмин: замена последнего файла', mins: 4, tpl: 0, lines: [3, 7, 10],
+            quote: '«какой наибольший размер может иметь последний сохранённый файл»',
+            breaks: 'Сортировка идёт по размеру, а после жадного отбора последний файл заменяется на самый большой из тех, что влезают на его место.',
+            trap: 'Свободное место считай без последнего файла: <code>k - sum(taken[:-1])</code>.',
+            tasks: ['Загрузка диска: замена последнего файла', 'Упаковка коробок (разница сторон ≥ 5)', 'Контейнеры с максимальным остатком'],
+            accept: ['free = k - (sum(taken) - taken[-1])'],
+            patch: `
+-|logs = sorted(data[1:])
++|sizes = sorted(x[0] for x in data[1:])
+~|строки 4–9 удаляются целиком
++|taken = []
++|for x in sizes:
++|    if sum(taken) + x <= k:
++|        taken.append(x)
+?|free = k - sum(taken[:-1])
++|best = max(x for x in sizes if x <= free)
+-|print(last, total)
++|print(len(taken), best)`
+          },
+          {
+            id: 'd26_3', title: 'Каждый третий товар за полцены', mins: 4, tpl: 0, lines: [3, 10],
+            quote: '«на каждый третий товар в чеке действует скидка 50%»',
+            breaks: 'Отбор по времени не нужен — считаются два чека: выгода магазина и выгода покупателя через срезы отсортированного списка.',
+            trap: 'Проверь порядок двух чисел в ответе и правило округления половины цены.',
+            tasks: ['Скидка 50% на каждый третий товар', 'Два чека: выгода магазина и покупателя', 'Скидка на самый дешёвый товар в тройке'],
+            accept: [],
+            patch: `
+-|logs = sorted(data[1:])
++|prices = sorted((x[0] for x in data[1:]), reverse=True)
+~|строки 4–9 удаляются целиком
++|k3 = len(prices) // 3
++|shop = sum(prices) - sum(prices[-k3:]) // 2
+?|buyer = sum(prices) - sum(prices[2::3]) // 2
+-|print(last, total)
++|print(buyer, shop)`
+          },
+          {
+            id: 'd26_4', title: 'Конвейер: алгоритм Джонсона', mins: 5, tpl: 0, lines: [3, 10],
+            quote: '«каждая деталь сначала шлифуется, затем окрашивается»',
+            breaks: 'Детали сортируются по меньшему из двух времён и раскладываются с двух концов ленты.',
+            trap: 'Правый список заполняется от конца к центру — без <code>[::-1]</code> порядок перевернётся.',
+            tasks: ['Конвейер шлифовки и окраски', 'Две машины: сборка и проверка', 'Номер последней детали и число до неё'],
+            accept: [],
+            patch: `
+-|logs = sorted(data[1:])
++|items = sorted(data[1:], key=lambda x: min(x[1], x[2]))
+~|строки 4–9 удаляются целиком
++|left, right = [], []
++|for idx, grind, paint in items:
++|    (left if grind <= paint else right).append(idx)
+?|order = left + right[::-1]
+-|print(last, total)
++|print(order[-1], len(left))`
+          }
+        ]
+      },
+      {
+        num: '05', task: '№27', title: 'Кластеризация данных', pts: 2, ppeMins: 25,
+        lessons: [
+          { id: 'm5_1', t: 'Кластеры и центроиды на файле A', mins: 20, tpl: 0 },
+          { id: 'm5_2', t: 'Файл B: проход O(N) и энергия частиц', mins: 20, tpl: 0 }
+        ],
+        templates: [{
+          file: 'clusters_27.py', code: `from math import dist
+lines = open('27_A.txt').read().replace(',', '.').split('\\n')
+pts = [tuple(map(float, l.split())) for l in lines if l]
+clusters = [[p for p in pts if p[0] < 3], [p for p in pts if p[0] >= 3]]
+
+def center(cl):
+    return min(cl, key=lambda p: sum(dist(p, q) for q in cl))
+
+cs = [center(cl) for cl in clusters]
+px = sum(c[0] for c in cs) / len(cs)
+py = sum(c[1] for c in cs) / len(cs)
+print(int(px * 10000), int(py * 10000))`
+        }],
+        deltas: [
+          {
+            id: 'd27_1', title: 'Нелинейное разделение кластеров', mins: 5, tpl: 0, lines: [4],
+            quote: '«кластеры невозможно разделить одной прямой»',
+            breaks: 'Граница <code>x &lt; 3</code> не работает. Кластер собирается обходом соседей в радиусе <code>R</code>, пока они не закончатся.',
+            trap: 'Подбирай <code>R</code> по разрыву между кластерами и проверяй, что их получилось столько, сколько в условии.',
+            tasks: ['Автоматический обход по радиусу R = 1.0', 'Манхэттенская метрика', 'Отрицательные координаты и abs(int())'],
+            accept: ['near = [q for q in pts if dist(p, q) <= 1]'],
+            patch: `
+ |pts = [tuple(map(float, l.split())) for l in lines if l]
+-|clusters = [[p for p in pts if p[0] < 3], [p for p in pts if p[0] >= 3]]
++|clusters = []
++|while pts:
++|    cl = [pts.pop()]
++|    for p in cl:
+?|        near = [q for q in pts if dist(p, q) <= 1.0]
++|        cl += near
++|        pts = [q for q in pts if q not in near]
++|    clusters.append(cl)`
+          },
+          {
+            id: 'd27_2', title: 'Выбросы и аномалии', mins: 3, tpl: 0, lines: [9],
+            quote: '«в файле есть отдельные точки, не относящиеся ни к одному кластеру»',
+            breaks: 'Мелкие группы шума отсеиваются до расчёта центров, иначе они тянут среднее.',
+            trap: 'Порог подбирай по файлу: шум — единицы точек, кластер — сотни.',
+            tasks: ['Три кластера (файл B) и отсев аномалий', 'Только самый крупный и малый кластеры', 'Файл B: 100 000 точек без O(N²)'],
+            accept: ['valid = [c for c in clusters if len(c) >= 10]', 'valid = [cl for cl in clusters if len(cl) > 10]'],
+            patch: `
+-|cs = [center(cl) for cl in clusters]
+?|valid = [cl for cl in clusters if len(cl) >= 10]
++|cs = [center(cl) for cl in valid]
+ |px = sum(c[0] for c in cs) / len(cs)`
+          },
+          {
+            id: 'd27_3', title: 'Антицентроид и плотность соседей', mins: 3, tpl: 0, lines: [7],
+            quote: '«точка с наибольшей суммой расстояний до остальных точек кластера»',
+            breaks: 'Меняется одно слово: <code>min</code> на <code>max</code>. Вариант с плотностью — тот же ключ, но со счётом точек в радиусе.',
+            trap: 'При равенстве сумм уточни в условии правило выбора точки.',
+            tasks: ['Антицентроид (максимум суммы расстояний)', 'Взвешенный центр по массе частиц', 'Точка с максимальной плотностью (R = 0.5)'],
+            accept: [],
+            patch: `
+ |def center(cl):
+-|    return min(cl, key=lambda p: sum(dist(p, q) for q in cl))
+?|    return max(cl, key=lambda p: sum(dist(p, q) for q in cl))`
+          }
+        ]
+      }
+    ];
+
+    // ===================================================================
+    // HELPERS
+    // ===================================================================
+    const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+    const KW = new Set('from import def return if elif else for in while and or not is None True False lambda break continue pass with as'.split(' '));
+    const BI = new Set('print range len sum min max int float str list tuple map open sorted set enumerate any all dist abs zip lru_cache'.split(' '));
+
+    function hl(src) {
+      const re = /(#.*$)|((?:[rRfF]{1,2})?'(?:[^'\\]|\\.)*'|(?:[rRfF]{1,2})?"(?:[^"\\]|\\.)*")|(\b\d+(?:\.\d+)?\b)|([A-Za-z_][A-Za-z0-9_]*)|([\s\S])/g;
+      let out = '';
+      let mt;
+      while ((mt = re.exec(src))) {
+        const [tok, c, s, n, id] = mt;
+        if (c) out += `<span class="c">${esc(c)}</span>`;
+        else if (s) out += `<span class="s">${esc(s)}</span>`;
+        else if (n) out += `<span class="nu">${n}</span>`;
+        else if (id) out += KW.has(id) ? `<span class="k">${id}</span>` : (BI.has(id) ? `<span class="b">${id}</span>` : id);
+        else out += esc(tok);
+      }
+      return out;
+    }
+
+    function parsePatch(txt) {
+      return txt.split('\n').filter(l => l.trim().length).map(l => ({ t: l[0], s: l.slice(2) }));
+    }
+
+    function tplLines(tpl) { return tpl.code.split('\n'); }
+
+    function fmtLines(arr) {
+      const a = [...arr].sort((x, y) => x - y);
+      const parts = [];
+      let st = a[0];
+      let pr = a[0];
+      for (let i = 1; i <= a.length; i++) {
+        const v = a[i];
+        if (v === pr + 1) { pr = v; continue; }
+        parts.push(st === pr ? `${st}` : `${st}–${pr}`);
+        st = v;
+        pr = v;
+      }
+      return 'стр. ' + parts.join(', ');
+    }
+
+    const fmtPts = p => (p === 1 ? '+1 балл' : `+${p} балла`);
+    const fmtPrimary = p => (p === 1 ? '+1 первичный балл' : `+${p} первичных балла`);
+    const typesWord = n => (n === 1 ? 'тип' : (n >= 2 && n <= 4 ? 'типа' : 'типов'));
+    const norm = s => String(s).replace(/\s+/g, '').replace(/"/g, "'");
+
+    MODULES.forEach(m => m.deltas.forEach((d, i) => {
+      d.code = 'Δ' + (i + 1);
+      d.rows = parsePatch(d.patch);
+    }));
+
+    // ===================================================================
+    // STATE (demo progress is persisted locally)
+    // ===================================================================
+    const STORE = 'visualis_module_route_v1';
+    const DEFAULTS = () => ({ mode: 'pro', steps: { m1_1: 6, m2_1: 6, m4_1: 2 }, deltas: ['d12_1'], ppe: [] });
+
+    function load() {
+      try {
+        const raw = localStorage.getItem(STORE);
+        if (raw) return Object.assign(DEFAULTS(), JSON.parse(raw));
+      } catch (e) { }
+      return DEFAULTS();
+    }
+    function save() {
+      try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch (e) { }
+    }
+
+    let progress = load();
+    const ui = { mod: '01', tpl: 0, sel: null, view: 'base', fill: {}, fillState: {}, hint: {}, focusFill: false };
+    let lastRenderMod = null;
+    let lastIdeKey = null;
+
+    const curMod = () => MODULES.find(m => m.num === ui.mod) || MODULES[0];
+    const isOpen = m => progress.mode === 'pro' || m.num === '01';
+    const step = id => progress.steps[id] || 0;
+    const lessonDone = id => step(id) >= 6;
+    const baseDone = m => m.lessons.every(l => lessonDone(l.id));
+    const deltaDone = id => progress.deltas.includes(id);
+    const ppePassed = num => progress.ppe.includes(num);
+    const findDelta = (m, id) => m.deltas.find(d => d.id === id) || null;
+    const nextUndone = (m, afterId) => {
+      const idx = m.deltas.findIndex(d => d.id === afterId);
+      const ordered = m.deltas.slice(idx + 1).concat(m.deltas.slice(0, idx + 1));
+      return ordered.find(d => !deltaDone(d.id)) || null;
+    };
+    const earnedPts = () => progress.mode === 'pro'
+      ? MODULES.filter(m => ppePassed(m.num)).reduce((a, m) => a + m.pts, 0)
+      : 0;
+
+    // One primary action on screen at any moment
+    function focusOf(m) {
+      if (!isOpen(m)) return { k: 'locked' };
+      const sel = ui.sel && findDelta(m, ui.sel);
+      if (sel) return deltaDone(sel.id) ? { k: 'tasks', id: sel.id } : { k: 'fill', id: sel.id };
+      const l = m.lessons.find(x => !lessonDone(x.id));
+      if (l) return { k: 'lesson', id: l.id };
+      const nd = m.deltas.find(d => !deltaDone(d.id));
+      if (nd) return { k: 'next', id: nd.id };
+      if (!ppePassed(m.num)) return { k: 'ppe' };
+      return { k: 'none' };
+    }
+
+    // ===================================================================
+    // ICONS
+    // ===================================================================
+    const I = {
+      lock: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+      logo: '<svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M1.6 3.2 L6.25 3.2 L10.23 9.98 L8.03 13.94 L7.67 13.54 Z" fill="currentColor" fill-opacity="0.56"/><path d="M13.75 3.2 L18.4 3.2 L10 17.5 L7.67 13.54 Z" fill="currentColor"/></svg>',
+      map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+      target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+      file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+      zap: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>'
+    };
+
+    // ===================================================================
+    // RENDER: SIDEBAR
+    // ===================================================================
+    function renderSide() {
+      const earned = earnedPts();
+      const days = Math.max(0, Math.ceil((new Date('2027-05-28T09:00:00') - new Date()) / 864e5));
+      document.getElementById('side').innerHTML = `
+        <div>
+          <div class="brand"><span class="brand-mark">${I.logo}</span><span>Visualis</span><span class="brand-sub">· ЕГЭ 2027</span></div>
+          <div class="tracker">
+            <div class="tracker-head">
+              <span class="tracker-label">Забрано баллов ЕГЭ</span>
+              <span class="tracker-val">${earned}<span class="of"> / 9</span></span>
+            </div>
+            <div class="tracker-segs" aria-hidden="true">${Array.from({ length: 9 }, (_, i) => `<span class="${i < earned ? 'on' : ''}"></span>`).join('')}</div>
+            <div class="tracker-foot"><span>До ЕГЭ-2027</span><span class="mono">${days} дн.</span></div>
+          </div>
+          <nav class="nav" aria-label="Разделы">
+            <button class="nav-item on" data-act="nav" data-to="Карта обучения">${I.map}<span>Карта обучения</span></button>
+            <button class="nav-item" data-act="nav" data-to="Нарешивалка">${I.target}<span>Нарешивалка</span></button>
+            <button class="nav-item" data-act="nav" data-to="Шпаргалки">${I.file}<span>Шпаргалки</span></button>
+            <button class="nav-item" data-act="nav" data-to="Блиц-тир">${I.zap}<span>Блиц-тир</span></button>
+          </nav>
+        </div>
+        <div class="side-bottom">
+          <div>
+            <div class="mode-label">Тест доступа</div>
+            <div class="seg" role="group" aria-label="Режим доступа">
+              <button class="seg-btn ${progress.mode === 'free' ? 'on' : ''}" data-act="mode" data-v="free">Free</button>
+              <button class="seg-btn ${progress.mode === 'pro' ? 'on' : ''}" data-act="mode" data-v="pro">Pro</button>
+            </div>
+          </div>
+          <button class="reset-link" data-act="reset">Сбросить демо-прогресс</button>
+        </div>
+      `;
+    }
+
+    // ===================================================================
+    // RENDER: MAIN AREA
+    // ===================================================================
+    function headHtml(m) {
+      const tabs = MODULES.map(x => `
+        <button class="seg-btn ${x.num === m.num ? 'on' : ''}" data-act="mod" data-num="${x.num}" aria-pressed="${x.num === m.num}">
+          ${!isOpen(x) ? I.lock : ''}${ppePassed(x.num) && isOpen(x) ? '<span class="ok">✓</span>' : ''}<span>${x.task}</span>
+        </button>`).join('');
+      return `
+        <header class="head">
+          <div>
+            <button class="crumb" data-act="nav" data-to="Карта обучения">← Карта обучения <i>/</i> <b>Модуль ${m.num}</b></button>
+            <h1>${esc(m.title)}</h1>
+            <div class="head-meta">Задание ${m.task}<i>·</i>${m.lessons.length === 1 ? '1 базовый урок' : `${m.lessons.length} базовых урока`}<i>·</i>${m.deltas.length} ${typesWord(m.deltas.length)} ФИПИ<i>·</i>контроль ППЭ</div>
+          </div>
+          <nav class="seg" aria-label="Модули курса">${tabs}</nav>
+        </header>
+      `;
+    }
+
+    function lessonsHtml(m, f, open) {
+      const total = m.lessons.reduce((a, l) => a + l.mins, 0);
+      const rows = m.lessons.map((l, i) => {
+        const st = open ? step(l.id) : 0;
+        const done = st >= 6;
+        const bars = TACTS.map((t, ti) => {
+          const cls = done || ti < st ? 'done' : (st > 0 && ti === st ? 'cur' : '');
+          return `<span class="${cls}" title="Такт ${ti + 1}. ${t}"></span>`;
+        }).join('');
+        let right;
+        if (!open) right = `<span class="lesson-state off">${I.lock}<span>В модуле</span></span>`;
+        else if (done) right = '<span class="lesson-state">✓ Пройден</span>';
+        else right = `<button class="key ${f.k === 'lesson' && f.id === l.id ? 'key-primary' : 'key-outline'}" data-act="lesson" data-id="${l.id}">${st > 0 ? 'Продолжить' : 'Начать урок'} →</button>`;
+        return `
+          <div class="lesson ${!open ? 'is-locked' : ''}">
+            <div>
+              <div class="lesson-title">${m.lessons.length > 1 ? `Урок ${i + 1}. ` : ''}${esc(l.t)}</div>
+              <div class="lesson-meta"><span class="num">${l.mins}</span> мин · 6 тактов${m.templates.length > 1 ? ` · <span class="mono">${esc(m.templates[l.tpl].file)}</span>` : ''}</div>
+            </div>
+            <div class="tacts"><div class="tact-bars">${bars}</div><span class="tact-txt">${st}/6</span></div>
+            ${right}
+          </div>
+        `;
+      }).join('');
+      return `
+        <section class="lessons" aria-label="Базовые уроки">
+          <div class="cap"><span class="cap-num">01</span><span>${m.lessons.length > 1 ? 'Базовые уроки' : 'Базовый урок'} — эталонный шаблон для всех типов</span><span class="cap-aside"><span class="num">${total}</span> мин</span></div>
+          ${rows}
+        </section>
+      `;
+    }
+
+    function hotText(m, tplIdx) {
+      const ds = m.deltas.filter(d => d.tpl === tplIdx);
+      if (!ds.length) return 'Типы этого модуля правят другой файл';
+      const cnt = {};
+      ds.forEach(d => d.lines.forEach(n => { cnt[n] = (cnt[n] || 0) + 1; }));
+      const max = Math.max(...Object.values(cnt));
+      if (max < 2) return 'Наведи на тип справа — подсветятся строки, которые он меняет';
+      const hot = Object.keys(cnt).filter(n => cnt[n] === max).map(Number);
+      return `Горячая точка: <b>${fmtLines(hot)}</b> — её правят ${max} из ${ds.length} ${typesWord(ds.length)}. Наведи на тип справа, чтобы увидеть его строки`;
+    }
+
+    function baseLinesHtml(m, tplIdx, sel) {
+      const byLine = {};
+      m.deltas.forEach(d => {
+        if (d.tpl !== tplIdx) return;
+        d.lines.forEach(n => { (byLine[n] = byLine[n] || []).push(d.code); });
+      });
+      return tplLines(m.templates[tplIdx]).map((src, i) => {
+        const n = i + 1;
+        const ds = byLine[n] || [];
+        const isSel = sel && sel.tpl === tplIdx && sel.lines.includes(n);
+        return `<div class="ln ${ds.length ? 'has-d' : ''} ${isSel ? 'is-sel' : ''}" data-line="${n}"><span class="ln-n">${n}</span><span class="ln-c">${src ? hl(src) : ' '}</span><span class="ln-d">${ds.join(' ')}</span></div>`;
+      }).join('');
+    }
+
+    function patchLinesHtml(d) {
+      return d.rows.map(r => {
+        if (r.t === '~') return `<div class="ln is-fold"><span class="ln-n">⋯</span><span class="ln-c">${esc(r.s)}</span><span></span></div>`;
+        if (r.t === '?') {
+          if (deltaDone(d.id)) return `<div class="ln is-add"><span class="ln-n">+</span><span class="ln-c">${hl(r.s)}</span><span></span></div>`;
+          const ind = r.s.match(/^\s*/)[0];
+          const val = ui.fill[d.id] !== undefined ? ui.fill[d.id] : '';
+          const ph = ui.hint[d.id] ? r.s.trim() : 'впиши строку и нажми Enter';
+          return `<div class="ln is-add"><span class="ln-n">+</span><span class="ln-c fill-wrap"><span class="fill-ind">${ind}</span><input id="fill" class="fill-input ${ui.fillState[d.id] === 'err' ? 'err' : ''}" value="${esc(val)}" placeholder="${esc(ph)}" spellcheck="false" autocomplete="off" autocapitalize="off" data-fill="${d.id}" aria-label="Недостающая строка патча"></span><span></span></div>`;
+        }
+        const cls = r.t === '-' ? 'is-del' : (r.t === '+' ? 'is-add' : '');
+        const sign = r.t === '-' ? '−' : (r.t === '+' ? '+' : '');
+        return `<div class="ln ${cls}"><span class="ln-n">${sign}</span><span class="ln-c">${r.s ? hl(r.s) : ' '}</span><span></span></div>`;
+      }).join('');
+    }
+
+    function ideHtml(m, f, open) {
+      const tpl = m.templates[ui.tpl];
+      const sel = ui.sel ? findDelta(m, ui.sel) : null;
+      const isPatch = open && sel && ui.view === 'patch';
+      const files = m.templates.map((t, i) => `<button class="file ${i === ui.tpl && !isPatch ? 'on' : ''} ${isPatch && sel.tpl === i ? 'on' : ''}" data-act="tpl" data-tpl="${i}">${esc(t.file)}</button>`).join('');
+      const viewSeg = `
+        <div class="seg dark" role="group" aria-label="Режим просмотра">
+          <button class="seg-btn ${!isPatch ? 'on' : ''}" data-act="view" data-v="base" ${open ? '' : 'disabled'}>Эталон</button>
+          <button class="seg-btn ${isPatch ? 'on' : ''}" data-act="view" data-v="patch" ${sel && open ? '' : 'disabled'}>${sel ? `Патч ${sel.code}` : 'Патч'}</button>
+        </div>`;
+
+      let sub;
+      if (!open) sub = 'Эталонный шаблон модуля и патчи всех типов';
+      else if (isPatch) sub = `<b>${sel.code} · ${esc(sel.title)}</b><span>правит ${fmtLines(sel.lines)} эталона</span>`;
+      else if (sel) sub = sel.tpl === ui.tpl ? `Подсвечены строки, которые правит <b>${sel.code}</b>: ${fmtLines(sel.lines)}` : `<b>${sel.code}</b> правит файл ${esc(m.templates[sel.tpl].file)}`;
+      else sub = hotText(m, ui.tpl);
+
+      const body = isPatch ? patchLinesHtml(sel) : baseLinesHtml(m, ui.tpl, open ? sel : null);
+
+      let msg = '';
+      let msgCls = '';
+      let actions = '';
+      if (!open) {
+        msg = 'Код эталона и патчи типов открываются вместе с модулем';
+      } else if (isPatch) {
+        if (deltaDone(sel.id)) {
+          msg = '✓ Патч разобран — тип засчитан в маршрут модуля';
+          msgCls = 'ok';
+          const nd = nextUndone(m, sel.id);
+          if (nd) actions = `<button class="key key-ghost-dark" data-act="note" data-id="${nd.id}">Следующий: ${nd.code} →</button>`;
+        } else {
+          const st = ui.fillState[sel.id];
+          if (st === 'err') { msg = 'Пока не совпадает — проверь имена и скобки или включи подсказку'; msgCls = 'err'; }
+          else if (ui.hint[sel.id]) { msg = 'Подсказка показана серым прямо в строке — перепечатай её'; msgCls = 'info'; }
+          else msg = 'Впиши строку с плюсом — ту, что отличает этот тип от эталона';
+          actions = `
+            <button class="key key-ghost-dark" data-act="hint" data-id="${sel.id}">${ui.hint[sel.id] ? 'Скрыть подсказку' : 'Подсказка'}</button>
+            <button class="key key-primary" data-act="check" data-id="${sel.id}">Проверить</button>`;
+        }
+      } else if (sel) {
+        msg = `${esc(tpl.file)} · эталон`;
+        if (!deltaDone(sel.id)) actions = `<button class="key key-primary" data-act="view" data-v="patch">Открыть патч ${sel.code} →</button>`;
+      } else {
+        msg = `${esc(tpl.file)} · <span class="num">${tplLines(tpl).length}</span> строк · Python 3.12`;
+        if (f.k === 'next') {
+          const nd = findDelta(m, f.id);
+          actions = `<button class="key key-primary" data-act="note" data-id="${nd.id}">Разобрать ${nd.code} · ${nd.mins} мин →</button>`;
+        }
+      }
+
+      return `
+        <section class="ide ${!open ? 'is-locked' : ''}" aria-label="Эталонный код и патчи">
+          <div class="ide-head">
+            <div class="files">${files}</div>
+            ${viewSeg}
+          </div>
+          <div class="ide-sub">${sub}</div>
+          <div class="ide-body"><div class="lines">${body}</div></div>
+          <div class="ide-foot">
+            <span class="foot-msg ${msgCls}">${msg}</span>
+            <div class="foot-actions">${actions}</div>
+          </div>
+          ${!open ? `
+            <div class="lock-veil">
+              <div class="lock-card">
+                <div class="lock-title">Модуль ${m.task} открывается разово</div>
+                <p class="lock-text">${m.lessons.length} ${m.lessons.length === 1 ? 'базовый урок' : 'базовых урока'}, ${m.deltas.length} ${typesWord(m.deltas.length)} ФИПИ с патчами, шпаргалка и контроль ППЭ. Доступ до 31 мая 2027.</p>
+                <button class="key key-primary" data-act="unlock">Открыть доступ к модулю · 1 790 ₽</button>
+              </div>
+            </div>` : ''}
+        </section>
+      `;
+    }
+
+    function notesHtml(m, f, open) {
+      const doneCnt = open ? m.deltas.filter(d => deltaDone(d.id)).length : 0;
+      const muted = open && !baseDone(m);
+      const items = m.deltas.map(d => {
+        const isSel = open && ui.sel === d.id;
+        const isDone = open && deltaDone(d.id);
+        const isNext = open && f.k === 'next' && f.id === d.id;
+        const cls = ['note'];
+        if (!open) cls.push('is-locked');
+        else if (isSel) cls.push('is-sel');
+        if (isDone) cls.push('is-done');
+        if (isNext) cls.push('is-next');
+        if (muted && !isDone && !isSel) cls.push('is-muted');
+        const where = (m.templates.length > 1 ? `Ур. ${d.tpl + 1} · ` : '') + fmtLines(d.lines);
+        const body = isSel ? `
+          <div class="note-body">
+            <div><div class="nb-label">Что ломается в эталоне</div><div class="nb-text">${d.breaks}</div></div>
+            <div class="nb-trap"><strong>Ловушка ответа.</strong> ${d.trap}</div>
+            <div>
+              <div class="nb-label">3 задачи этого типа в Нарешивалке</div>
+              <ol class="nb-tasks">
+                ${d.tasks.map((t, i) => `<li><button class="nb-task" data-act="task" data-name="${esc(t)}"><span class="n">0${i + 1}</span><span>${esc(t)}</span><span class="go">→</span></button></li>`).join('')}
+              </ol>
+            </div>
+            <div class="nb-actions">
+              <button class="key ${f.k === 'tasks' && f.id === d.id ? 'key-primary' : 'key-outline'}" data-act="tasks" data-id="${d.id}">Решить 3 задачи →</button>
+            </div>
+          </div>` : '';
+        return `
+          <article class="${cls.join(' ')}" data-id="${d.id}">
+            <button class="note-row" data-act="note" data-id="${d.id}" aria-expanded="${isSel}">
+              <span class="note-id">${isDone ? '✓' : d.code}</span>
+              <span>
+                <span class="note-title">${esc(d.title)}</span>
+                <span class="note-quote">${esc(d.quote)}</span>
+              </span>
+              <span class="note-side">${where}<br>${d.mins} мин</span>
+            </button>
+            ${body}
+          </article>
+        `;
+      }).join('');
+
+      return `
+        <section class="notes" aria-label="Типы ФИПИ">
+          <div class="notes-cap">
+            <span class="cap-num">02</span>
+            <span class="t">Типы ФИПИ — правки к эталону</span>
+            <span class="notes-count mono">${doneCnt} / ${m.deltas.length}</span>
+          </div>
+          ${muted ? '<div class="gate">Типы удобнее разбирать после базового урока, но открыть любой можно уже сейчас.</div>' : ''}
+          ${!open ? '<div class="gate">Список типов виден целиком. Патчи и задачи открываются вместе с модулем.</div>' : ''}
+          <div class="notes-list">${items}</div>
+          <div class="notes-foot">
+            <span class="kbd">↑</span><span class="kbd">↓</span><span>типы</span><span>·</span>
+            <span class="kbd">Enter</span><span>к строке</span><span>·</span>
+            <span class="kbd">Esc</span><span>эталон</span>
+          </div>
+        </section>
+      `;
+    }
+
+    function ppeHtml(m, f, open) {
+      const passed = open && ppePassed(m.num);
+      const doneCnt = open ? m.deltas.filter(d => deltaDone(d.id)).length : 0;
+      const squares = m.deltas.map(d => `<span class="${open && deltaDone(d.id) ? 'on' : ''}"></span>`).join('');
+      let desc;
+      let btn = '';
+      if (!open) {
+        desc = 'Откроется вместе с модулем: 1 случайная задача из типов модуля без подсказок.';
+      } else if (passed) {
+        desc = progress.mode === 'pro'
+          ? `Сдан · ${fmtPrimary(m.pts)} в счётчике ЕГЭ`
+          : 'Пройден без зачёта баллов — зачёт в счётчик X / 9 идёт в тарифах «Модуль» и Pro';
+        btn = '<button class="key key-outline" data-act="ppe">Пройти ещё раз</button>';
+      } else {
+        desc = `1 случайная задача из ${m.deltas.length} ${typesWord(m.deltas.length)} модуля · без подсказок, шпаргалок и подсветки · <span class="num">${m.ppeMins}</span> мин`;
+        btn = `<button class="key ${f.k === 'ppe' ? 'key-primary' : 'key-outline'}" data-act="ppe">Начать контроль</button>`;
+      }
+      return `
+        <section class="ppe ${passed ? 'is-passed' : ''} ${!open ? 'is-locked' : ''}" aria-label="Контроль в Режиме ППЭ">
+          <span class="cap-num">03</span>
+          <div>
+            <div class="ppe-title">Контроль в Режиме ППЭ</div>
+            <div class="ppe-desc">${desc}</div>
+          </div>
+          <div class="ppe-types" title="Разобранные типы"><div class="sq">${squares}</div><span>типы ${doneCnt}/${m.deltas.length}</span></div>
+          <span class="pill ${open ? 'p' + Math.min(m.pts, 3) : 'off'}">${fmtPts(m.pts)}</span>
+          ${btn}
+        </section>
+      `;
+    }
+
+    function renderMain() {
+      const m = curMod();
+      const open = isOpen(m);
+      const f = focusOf(m);
+
+      const prevList = document.querySelector('.notes-list');
+      const listTop = prevList && lastRenderMod === m.num ? prevList.scrollTop : 0;
+      const ideKey = [m.num, ui.tpl, ui.sel, ui.view].join('|');
+      const prevBody = document.querySelector('.ide-body');
+      const bodyTop = prevBody && lastIdeKey === ideKey ? prevBody.scrollTop : 0;
+
+      document.getElementById('main').innerHTML =
+        headHtml(m) +
+        `<div class="work">
+          <div class="col">${lessonsHtml(m, f, open)}${ideHtml(m, f, open)}</div>
+          <div class="col">${notesHtml(m, f, open)}</div>
+        </div>` +
+        ppeHtml(m, f, open);
+
+      const list = document.querySelector('.notes-list');
+      if (list) list.scrollTop = listTop;
+      const body = document.querySelector('.ide-body');
+      if (body) body.scrollTop = bodyTop;
+      lastRenderMod = m.num;
+      lastIdeKey = ideKey;
+    }
+
+    function render() {
+      renderSide();
+      renderMain();
+      if (ui.focusFill) {
+        ui.focusFill = false;
+        const inp = document.getElementById('fill');
+        if (inp) {
+          inp.focus();
+          inp.setSelectionRange(inp.value.length, inp.value.length);
+        }
+      }
+    }
+
+    // ===================================================================
+    // ACTIONS
+    // ===================================================================
+    let toastTimer = null;
+    function toast(text) {
+      const el = document.getElementById('toast');
+      el.textContent = text;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function selectDelta(id, withFocus) {
+      const m = curMod();
+      const d = findDelta(m, id);
+      if (!d) return;
+      ui.sel = id;
+      ui.view = 'patch';
+      ui.tpl = d.tpl;
+      ui.focusFill = withFocus && !deltaDone(id);
+      render();
+      const note = document.querySelector(`.note[data-id="${id}"]`);
+      if (note) note.scrollIntoView({ block: 'nearest' });
+    }
+
+    function clearSelection() {
+      ui.sel = null;
+      ui.view = 'base';
+      render();
+    }
+
+    function checkFill(id) {
+      const m = curMod();
+      const d = findDelta(m, id);
+      if (!d) return;
+      const row = d.rows.find(r => r.t === '?');
+      const inp = document.getElementById('fill');
+      const val = inp ? inp.value : (ui.fill[id] || '');
+      ui.fill[id] = val;
+      const ok = val.trim() && [row.s, ...(d.accept || [])].some(a => norm(a) === norm(val));
+      if (ok) {
+        ui.fillState[id] = 'ok';
+        if (!progress.deltas.includes(id)) progress.deltas.push(id);
+        save();
+        toast(`${d.code} разобран — строка патча принята`);
+      } else {
+        ui.fillState[id] = 'err';
+        ui.focusFill = true;
+      }
+      render();
+    }
+
+    document.addEventListener('click', e => {
+      const el = e.target.closest('[data-act]');
+      const m = curMod();
+
+      if (!el) {
+        const ln = e.target.closest('.ln.has-d');
+        if (ln && isOpen(m)) {
+          const n = Number(ln.dataset.line);
+          const d = m.deltas.find(x => x.tpl === ui.tpl && x.lines.includes(n));
+          if (d) selectDelta(d.id, true);
+        }
+        return;
+      }
+
+      const act = el.dataset.act;
+      if (act === 'mod') {
+        if (el.dataset.num === ui.mod) return;
+        ui.mod = el.dataset.num;
+        ui.tpl = 0;
+        ui.sel = null;
+        ui.view = 'base';
+        render();
+      } else if (act === 'tpl') {
+        ui.tpl = Number(el.dataset.tpl);
+        ui.view = 'base';
+        render();
+      } else if (act === 'view') {
+        ui.view = el.dataset.v === 'patch' && ui.sel ? 'patch' : 'base';
+        if (ui.view === 'patch') {
+          ui.tpl = findDelta(m, ui.sel).tpl;
+          ui.focusFill = !deltaDone(ui.sel);
+        }
+        render();
+      } else if (act === 'note') {
+        if (!isOpen(m)) {
+          toast('Патчи и задачи этого типа открываются вместе с модулем');
+          return;
+        }
+        if (ui.sel === el.dataset.id && el.classList.contains('note-row')) clearSelection();
+        else selectDelta(el.dataset.id, true);
+      } else if (act === 'hint') {
+        ui.hint[el.dataset.id] = !ui.hint[el.dataset.id];
+        ui.focusFill = true;
+        render();
+      } else if (act === 'check') {
+        checkFill(el.dataset.id);
+      } else if (act === 'tasks') {
+        const d = findDelta(m, el.dataset.id);
+        toast(`Нарешивалка откроется с фильтром «${d.title}» — 3 задачи`);
+      } else if (act === 'task') {
+        toast(`Нарешивалка: «${el.dataset.name}»`);
+      } else if (act === 'lesson') {
+        const id = el.dataset.id;
+        const st = Math.min(6, step(id) + 1);
+        progress.steps[id] = st;
+        save();
+        toast(st >= 6 ? 'Демо: урок пройден — эталон собран, можно разбирать типы' : `Демо: такт ${st} «${TACTS[st - 1]}» отмечен пройденным`);
+        render();
+      } else if (act === 'ppe') {
+        if (!progress.ppe.includes(m.num)) progress.ppe.push(m.num);
+        save();
+        toast(progress.mode === 'pro'
+          ? `Демо: контроль ${m.task} сдан · ${fmtPrimary(m.pts)} в счётчике`
+          : 'Демо: контроль пройден без зачёта баллов (тариф Free)');
+        render();
+      } else if (act === 'unlock') {
+        toast('Оплата модуля · 1 790 ₽. В прототипе переключи «Тест доступа» на Pro');
+      } else if (act === 'mode') {
+        progress.mode = el.dataset.v === 'free' ? 'free' : 'pro';
+        save();
+        if (!isOpen(curMod())) { ui.sel = null; ui.view = 'base'; }
+        render();
+      } else if (act === 'reset') {
+        progress = DEFAULTS();
+        save();
+        ui.sel = null;
+        ui.view = 'base';
+        ui.fill = {};
+        ui.fillState = {};
+        ui.hint = {};
+        render();
+        toast('Демо-прогресс сброшен');
+      } else if (act === 'nav') {
+        toast(`В платформе ведёт в раздел «${el.dataset.to}»`);
+      }
+    });
+
+    document.addEventListener('input', e => {
+      if (e.target.id === 'fill') {
+        const id = e.target.dataset.fill;
+        ui.fill[id] = e.target.value;
+        if (ui.fillState[id] === 'err') {
+          ui.fillState[id] = null;
+          e.target.classList.remove('err');
+        }
+      }
+    });
+
+    document.addEventListener('keydown', e => {
+      const m = curMod();
+      const tag = e.target.tagName;
+      if (e.target.id === 'fill' && e.key === 'Enter') {
+        e.preventDefault();
+        checkFill(e.target.dataset.fill);
+        return;
+      }
+      if (e.key === 'Escape') {
+        if (ui.sel) clearSelection();
+        return;
+      }
+      if (tag === 'INPUT' || tag === 'BUTTON' && e.key === 'Enter') return;
+      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && isOpen(m)) {
+        e.preventDefault();
+        const ids = m.deltas.map(d => d.id);
+        let i = ids.indexOf(ui.sel);
+        i = e.key === 'ArrowDown' ? (i + 1) % ids.length : (i <= 0 ? ids.length - 1 : i - 1);
+        selectDelta(ids[i], false);
+      } else if (e.key === 'Enter' && ui.sel && !deltaDone(ui.sel)) {
+        if (ui.view !== 'patch') { ui.view = 'patch'; ui.tpl = findDelta(m, ui.sel).tpl; }
+        ui.focusFill = true;
+        e.preventDefault();
+        render();
+      }
+    });
+
+    // Bi-directional highlight: type ↔ code lines
+    function clearHl() {
+      document.querySelectorAll('.is-hl, .file.hint').forEach(el => el.classList.remove('is-hl', 'hint'));
+    }
+    function hlLinesForDelta(id) {
+      clearHl();
+      const m = curMod();
+      const d = findDelta(m, id);
+      if (!d || !isOpen(m) || ui.view === 'patch') return;
+      if (d.tpl !== ui.tpl) {
+        const file = document.querySelector(`.file[data-tpl="${d.tpl}"]`);
+        if (file) file.classList.add('hint');
+        return;
+      }
+      d.lines.forEach(n => {
+        const ln = document.querySelector(`.ln[data-line="${n}"]`);
+        if (ln) ln.classList.add('is-hl');
+      });
+    }
+    function hlNotesForLine(n) {
+      clearHl();
+      const m = curMod();
+      if (!isOpen(m)) return;
+      m.deltas.filter(d => d.tpl === ui.tpl && d.lines.includes(n)).forEach(d => {
+        const note = document.querySelector(`.note[data-id="${d.id}"]`);
+        if (note) note.classList.add('is-hl');
+      });
+    }
+
+    document.addEventListener('mouseover', e => {
+      const note = e.target.closest('.note[data-id]');
+      if (note) { hlLinesForDelta(note.dataset.id); return; }
+      const ln = e.target.closest('.ln.has-d');
+      if (ln) hlNotesForLine(Number(ln.dataset.line));
+    });
+    document.addEventListener('mouseout', e => {
+      const box = e.target.closest('.note[data-id], .ln.has-d');
+      if (box && !box.contains(e.relatedTarget)) clearHl();
+    });
+
+    render();
+  </script>
+</body>
+
+</html>

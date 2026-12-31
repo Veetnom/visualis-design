@@ -1,0 +1,206 @@
+:root {
+  /* High-Energy CS Daylight + Deep Midnight Ink + Vivid Electric Cobalt */
+  --bg-paper: #ECF2FA;
+  --bg-surface: #FFFFFF;
+  --bg-recess: #F3F7FD;
+  --bg-sand: #E1EBF7;
+  --line: #CBD7E8;
+  --line-strong: #9BB0CB;
+
+  --ink: #090F1E;
+  --ink-secondary: #334155;
+  --ink-muted: #56657D;
+
+  /* Vivid Electric Cobalt */
+  --accent: #0052FF;
+  --accent-hover: #003ECC;
+  --accent-soft: #EBF2FF;
+  --accent-border: #94B8FF;
+
+  /* Energetic Sky-Tech */
+  --tech: #0284C7;
+  --tech-hover: #0369A1;
+  --tech-soft: #E0F2FE;
+  --tech-border: #7DD3FC;
+
+  /* Crisp Neo-Emerald */
+  --ok: #00A36C;
+  --ok-hover: #008557;
+  --ok-soft: #E6F8F1;
+  --ok-border: #6EE0B4;
+
+  /* ФИПИ Trap Crimson */
+  --err: #E11D48;
+  --err-soft: #FFF1F2;
+  --err-border: #FDA4AF;
+
+  /* Crisp Deep Midnight IDE */
+  --ide-bg: #0A101F;
+  --ide-surface: #111A2E;
+  --ide-panel: #18243E;
+  --ide-line: #263759;
+
+  --font-display: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Golos Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --border-light-card: rgba(15, 23, 42, 0.085);
+  --border-light-card-hover: rgba(0, 82, 255, 0.22);
+  --border-dark-card: rgba(148, 163, 184, 0.15);
+
+  --shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    0 1px 2px rgba(9, 15, 30, 0.05),
+    0 12px 30px -10px rgba(15, 39, 92, 0.11);
+  --shadow-card-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 2px 6px rgba(9, 15, 30, 0.06),
+    0 20px 42px -12px rgba(15, 48, 128, 0.16);
+  --shadow-sim:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 2px 5px rgba(9, 15, 30, 0.055),
+    0 22px 50px -14px rgba(14, 48, 130, 0.16);
+  --shadow-lift:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 2px 6px rgba(9, 15, 30, 0.055),
+    0 24px 52px -14px rgba(14, 48, 130, 0.17);
+  --shadow-dark-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 1px 3px rgba(2, 6, 23, 0.45),
+    0 18px 40px -14px rgba(2, 6, 23, 0.65);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-paper);
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg-paper);
+  color: var(--ink);
+  font-size: 15.5px;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.16;
+  color: var(--ink);
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+code, pre, .mono,
+.tm-cell, .tm-head-pill, .rules-table td, .quiz-opt-btn,
+.code-line-num, .timeline-node, .hero-mod-num, .hero-mod-pts,
+.practice-bank-counter, .drawer-task-code, .ws-mod-chip, .ws-tracker-value,
+.ws-nav-badge, .ws-countdown-days, .ws-countdown-date, .ws-countdown-pct,
+.ws-bento-num, .ws-bento-pts, .ws-bento-status,
+.ws-lesson-meta, .header-score-pill, .brand-year,
+.ls-top-title, .ls-step-label, .ls-stage-tag, .ls-tape-cell,
+.ls-head-badge, .ls-rules-table td, .ls-ide-ln, .ls-quiz-btn {
+  font-variant-numeric: tabular-nums;
+}
+
+code, pre, .mono {
+  font-family: var(--font-mono);
+}
+
+svg.ico {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  vertical-align: -2px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes softReveal {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes subtleStepFade {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
+@keyframes sectionEnter {
+  from { opacity: 0.35; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.985); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.fade-in {
+  animation: softReveal 0.16s ease-out;
+}
+
+.step-fade {
+  animation: subtleStepFade 0.12s ease-out;
+}
+
+.section-enter {
+  animation: sectionEnter 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-enter {
+  animation: modalPop 0.15s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in,
+  .step-fade,
+  .section-enter,
+  .modal-enter {
+    animation: none;
+  }
+}
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+  .hide-xs {
+    display: none !important;
+  }
+}
+

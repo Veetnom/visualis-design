@@ -1,0 +1,3927 @@
+/* =====================================================================
+   VISUALIS ЕГЭ-2027 — GRAPHITE DARK THEME (WORKSPACE SCREENS ONLY)
+   Scoped strictly to html.theme-dark.app-workspace so Landing stays light.
+   Palette: Neutral Zinc Graphite (#09090B / #121215 / #18181B / #27272A)
+   ===================================================================== */
+
+html.theme-dark.app-workspace {
+  color-scheme: dark;
+  --bg-paper: #09090B;
+  --bg-surface: #121215;
+  --bg-recess: #18181B;
+  --bg-sand: #1F1F24;
+  --line: #27272A;
+  --line-strong: #3F3F46;
+
+  --ink: #F4F4F5;
+  --ink-secondary: #D4D4D8;
+  --ink-muted: #A1A1AA;
+
+  --accent: #3B82F6;
+  --accent-hover: #2563EB;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --accent-border: rgba(96, 165, 250, 0.35);
+
+  --tech: #38BDF8;
+  --tech-hover: #0EA5E9;
+  --tech-soft: rgba(56, 189, 248, 0.14);
+  --tech-border: rgba(56, 189, 248, 0.32);
+
+  --ok: #10B981;
+  --ok-hover: #059669;
+  --ok-soft: rgba(16, 185, 129, 0.13);
+  --ok-border: rgba(52, 211, 153, 0.32);
+
+  --err: #F43F5E;
+  --err-soft: rgba(244, 63, 94, 0.13);
+  --err-border: rgba(251, 113, 133, 0.32);
+
+  --border-light-card: #27272A;
+  --border-light-card-hover: rgba(96, 165, 250, 0.35);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.45), 0 12px 28px -12px rgba(0, 0, 0, 0.6);
+  --shadow-sim: 0 2px 6px rgba(0, 0, 0, 0.5), 0 20px 44px -14px rgba(0, 0, 0, 0.65);
+
+  background-color: #09090B;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace body {
+  background-color: #09090B;
+  color: #F4F4F5;
+}
+
+/* Mobile header & general utility buttons inside workspace */
+html.theme-dark.app-workspace .topbar {
+  background: rgba(18, 18, 21, 0.94);
+  border-bottom-color: #27272A;
+}
+
+html.theme-dark.app-workspace .brand-btn,
+html.theme-dark.app-workspace .nav-btn.active {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .nav-strip {
+  background: #18181B;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .nav-btn.active {
+  background: #27272A;
+}
+
+html.theme-dark.app-workspace .header-score-pill {
+  background: #18181B;
+  border: 1px solid #27272A;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .header-score-pill .score-num {
+  color: #60A5FA;
+}
+
+html.theme-dark.app-workspace .btn-outline {
+  background: #18181B;
+  color: #E4E4E7;
+  border-color: #3F3F46;
+}
+
+html.theme-dark.app-workspace .btn-outline:hover:not(:disabled) {
+  background: #27272A;
+  border-color: #52525B;
+  color: #FFFFFF;
+}
+
+html.theme-dark.app-workspace .btn-accent {
+  background: #2563EB;
+  border-color: #1D4ED8;
+  color: #FFFFFF;
+}
+
+html.theme-dark.app-workspace .btn-accent:hover:not(:disabled) {
+  background: #3B82F6;
+}
+
+html.theme-dark.app-workspace .callout-ok {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(52, 211, 153, 0.3);
+  color: #A7F3D0;
+}
+
+html.theme-dark.app-workspace .tag-accent {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: rgba(96, 165, 250, 0.32);
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .tag-ok {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.32);
+  color: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .tag-err {
+  background: rgba(244, 63, 94, 0.15);
+  border-color: rgba(251, 113, 133, 0.34);
+  color: #FDA4AF;
+}
+
+/* =====================================================================
+   SHARED BUTTONS, POINTS PILLS & LEFT APP SIDEBAR
+   ===================================================================== */
+
+html.theme-dark.app-workspace .ws-key-primary {
+  background: #2563EB;
+  border-color: #1D4ED8;
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.28),
+    0 2px 8px rgba(37, 99, 235, 0.25);
+}
+
+html.theme-dark.app-workspace .ws-key-primary:hover {
+  background: #3B82F6;
+  border-color: #2563EB;
+}
+
+html.theme-dark.app-workspace .ws-key-outline {
+  background: #18181B;
+  color: #E4E4E7;
+  border-color: #3F3F46;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+html.theme-dark.app-workspace .ws-key-outline:hover {
+  background: #27272A;
+  border-color: #52525B;
+  color: #FFFFFF;
+}
+
+html.theme-dark.app-workspace .ws-pts-pill {
+  color: #D4D4D8;
+  background: transparent;
+}
+
+html.theme-dark.app-workspace .ws-pts-pill.is-lvl-3 {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ws-pts-pill.is-passed {
+  color: #34D399;
+}
+
+html.theme-dark.app-workspace .ws-pts-pill.is-locked,
+html.theme-dark.app-workspace .ws-bento-card.is-locked .ws-pts-pill {
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .ws-pts-seg {
+  background: #3B82F6;
+}
+
+html.theme-dark.app-workspace .ws-pts-pill.is-locked .ws-pts-seg,
+html.theme-dark.app-workspace .ws-bento-card.is-locked .ws-pts-seg {
+  background: #52525B;
+}
+
+html.theme-dark.app-workspace .ws-detail-num {
+  background: #1C1C22;
+  border-color: #2E2E36;
+  color: #E4E4E7;
+}
+
+/* Left sidebar (Cabinet + Cheatsheets) */
+html.theme-dark.app-workspace .ws-left {
+  background: #121215;
+  border-right-color: #27272A;
+}
+
+html.theme-dark.app-workspace .ws-brand-mark,
+html.theme-dark.app-workspace .brand-mark {
+  background: #2563EB;
+  color: #FFFFFF;
+  border: 1px solid rgba(96, 165, 250, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 2px 8px rgba(37, 99, 235, 0.35);
+}
+
+html.theme-dark.app-workspace .ws-brand-title {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ws-brand-sep {
+  color: #3F3F46;
+}
+
+html.theme-dark.app-workspace .ws-brand-sub {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ws-theme-btn {
+  background: #18181B;
+  border-color: #27272A;
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ws-theme-btn:hover {
+  background: #27272A;
+  border-color: #3F3F46;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ws-tracker-card,
+html.theme-dark.app-workspace .ws-tariff-box,
+html.theme-dark.app-workspace .ws-countdown-card {
+  background: #18181B;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .ws-tracker-label,
+html.theme-dark.app-workspace .ws-tracker-total,
+html.theme-dark.app-workspace .ws-tracker-days,
+html.theme-dark.app-workspace .ws-tariff-sub,
+html.theme-dark.app-workspace .ws-mode-label {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ws-tracker-earned {
+  color: #34D399;
+}
+
+html.theme-dark.app-workspace .ws-tracker-earned.is-zero {
+  color: #60A5FA;
+}
+
+html.theme-dark.app-workspace .ws-tracker-slash {
+  color: #52525B;
+}
+
+html.theme-dark.app-workspace .ws-tracker-seg {
+  background: #27272A;
+}
+
+html.theme-dark.app-workspace .ws-tracker-seg.is-earned {
+  background: #10B981;
+}
+
+html.theme-dark.app-workspace .ws-nav-item {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ws-nav-item svg.ico {
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .ws-nav-item:hover {
+  background: #1C1C21;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ws-nav-item:hover svg.ico {
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .ws-nav-item.is-active {
+  background: rgba(59, 130, 246, 0.14);
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .ws-nav-item.is-active svg.ico {
+  color: #60A5FA;
+}
+
+html.theme-dark.app-workspace .ws-nav-badge {
+  background: #27272A;
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .ws-nav-item:hover .ws-nav-badge {
+  background: #3F3F46;
+  color: #FFFFFF;
+}
+
+html.theme-dark.app-workspace .ws-tariff-title {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ws-pro-active-box {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(52, 211, 153, 0.3);
+  color: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .ws-mode-group {
+  background: #09090B;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .ws-mode-btn {
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .ws-mode-btn:hover {
+  color: #E4E4E7;
+}
+
+html.theme-dark.app-workspace .ws-mode-btn.active {
+  background: #27272A;
+  color: #F4F4F5;
+  box-shadow: none;
+}
+
+html.theme-dark.app-workspace .ws-mode-btn.active.single-on {
+  background: #2563EB;
+  color: #FFFFFF;
+}
+
+html.theme-dark.app-workspace .ws-mode-btn.active.pro-on {
+  background: #059669;
+  color: #FFFFFF;
+}
+
+/* =====================================================================
+   SCREEN 1: КАРТА ОБУЧЕНИЯ (CABINET)
+   ===================================================================== */
+
+html.theme-dark.app-workspace .ws-shell,
+html.theme-dark.app-workspace .ws-center {
+  background-color: #09090B;
+}
+
+html.theme-dark.app-workspace .ws-breadcrumb {
+  color: #60A5FA;
+}
+
+html.theme-dark.app-workspace .ws-center-title {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ws-center-sub {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ws-bento-card.is-unlocked {
+  background: #141418;
+  border-color: #27272A;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+html.theme-dark.app-workspace .ws-bento-card.is-unlocked:hover {
+  background: #18181D;
+  border-color: #3F3F46;
+  box-shadow: 0 8px 22px -12px rgba(0, 0, 0, 0.7);
+}
+
+html.theme-dark.app-workspace .ws-bento-card.is-locked {
+  background: #0E0E11;
+  border-color: #1F1F24;
+  box-shadow: none;
+}
+
+html.theme-dark.app-workspace .ws-bento-card.is-locked:hover {
+  background: #141418;
+  border-color: #32323A;
+  box-shadow: none;
+}
+
+html.theme-dark.app-workspace .ws-bento-card.is-selected {
+  background: #17181E;
+  border: 2px solid #3B82F6;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.16);
+}
+
+html.theme-dark.app-workspace .ws-bento-card.is-locked.is-selected {
+  background: #14151B;
+  border-color: #3B82F6;
+}
+
+html.theme-dark.app-workspace .ws-bento-num {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ws-bento-card.is-selected .ws-bento-num {
+  color: #60A5FA;
+}
+
+html.theme-dark.app-workspace .ws-bento-title {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ws-bento-card.is-locked .ws-bento-title {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ws-bento-card.is-locked.is-selected .ws-bento-title {
+  color: #E4E4E7;
+}
+
+html.theme-dark.app-workspace .ws-bento-status.is-progress {
+  color: #60A5FA;
+}
+
+html.theme-dark.app-workspace .ws-bento-status.is-open {
+  color: #34D399;
+}
+
+html.theme-dark.app-workspace .ws-bento-status.is-locked {
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .ws-bento-lessons-cnt {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ws-bento-card.is-locked .ws-bento-lessons-cnt {
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .ws-card-lesson-seg {
+  background: #27272A;
+}
+
+html.theme-dark.app-workspace .ws-card-lesson-seg.is-done {
+  background: #10B981;
+}
+
+html.theme-dark.app-workspace .ws-card-lesson-seg.is-active {
+  background: #3B82F6;
+}
+
+html.theme-dark.app-workspace .ws-card-lesson-seg.is-ready {
+  background: #60A5FA;
+}
+
+/* Dark adaptation for the 5 inline SVG diagrams in Cabinet cards */
+html.theme-dark.app-workspace .ws-bento-svg-box svg rect[fill="#FFFFFF"],
+html.theme-dark.app-workspace .ws-bento-svg-box svg circle[fill="#FFFFFF"] {
+  fill: #1C1C22;
+}
+
+html.theme-dark.app-workspace .ws-bento-svg-box svg rect[stroke="#BFDBFE"] {
+  stroke: #334155;
+}
+
+html.theme-dark.app-workspace .ws-bento-svg-box svg rect[fill="#DBEAFE"] {
+  fill: rgba(59, 130, 246, 0.22);
+  stroke: #3B82F6;
+}
+
+html.theme-dark.app-workspace .ws-bento-svg-box svg text[fill="#334155"] {
+  fill: #E4E4E7;
+}
+
+html.theme-dark.app-workspace .ws-bento-svg-box svg text[fill="#1D4ED8"] {
+  fill: #93C5FD;
+}
+
+html.theme-dark.app-workspace .ws-bento-svg-box svg text[fill="#94A3B8"] {
+  fill: #71717A;
+}
+
+html.theme-dark.app-workspace .ws-bento-svg-box svg circle[fill="#D1FAE5"] {
+  fill: rgba(16, 185, 129, 0.24);
+}
+
+html.theme-dark.app-workspace .ws-bento-svg-box svg text[fill="#047857"] {
+  fill: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .ws-bento-svg-box svg rect[stroke="#FDE68A"] {
+  stroke: rgba(245, 158, 11, 0.35);
+}
+
+html.theme-dark.app-workspace .ws-bento-svg-box svg rect[fill="#FEF3C7"] {
+  fill: rgba(245, 158, 11, 0.18);
+  stroke: #F59E0B;
+}
+
+html.theme-dark.app-workspace .ws-bento-svg-box svg text[fill="#92400E"],
+html.theme-dark.app-workspace .ws-bento-svg-box svg text[fill="#B45309"] {
+  fill: #FCD34D;
+}
+
+html.theme-dark.app-workspace .ws-bento-svg-box svg rect[fill="#E0E7FF"] {
+  fill: rgba(99, 102, 241, 0.22);
+}
+
+html.theme-dark.app-workspace .ws-bento-svg-box svg line[stroke="#DDD6FE"] {
+  stroke: #3F3F46;
+}
+
+html.theme-dark.app-workspace .ws-bento-svg-box svg circle[fill="#F3E8FF"] {
+  fill: rgba(139, 92, 246, 0.16);
+  stroke: rgba(167, 139, 250, 0.45);
+}
+
+html.theme-dark.app-workspace .ws-bento-svg-box svg circle[stroke="#FFFFFF"] {
+  stroke: #141418;
+}
+
+html.theme-dark.app-workspace .ws-exam-bar {
+  background: #141418;
+  border-color: #27272A;
+  box-shadow: none;
+}
+
+html.theme-dark.app-workspace .ws-exam-bar-dot {
+  background: #3B82F6;
+}
+
+html.theme-dark.app-workspace .ws-exam-bar-text {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ws-exam-bar-text strong {
+  color: #F4F4F5;
+}
+
+/* Right Inspector */
+html.theme-dark.app-workspace .ws-right {
+  background: #121215;
+  border-left-color: #27272A;
+}
+
+html.theme-dark.app-workspace .ws-detail-tag {
+  background: rgba(59, 130, 246, 0.14);
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .ws-detail-tag.is-emerald {
+  background: rgba(16, 185, 129, 0.14);
+  color: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .ws-detail-tag.is-violet {
+  background: rgba(139, 92, 246, 0.18);
+  color: #C4B5FD;
+}
+
+html.theme-dark.app-workspace .ws-detail-tag.is-locked {
+  background: #1C1C22;
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ws-detail-title {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ws-detail-desc,
+html.theme-dark.app-workspace .ws-lessons-head {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ws-detail-divider {
+  background: #27272A;
+}
+
+html.theme-dark.app-workspace .ws-lesson-item {
+  background: #18181B;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .ws-lesson-item:hover {
+  background: #1F222C;
+  border-color: rgba(96, 165, 250, 0.45);
+}
+
+html.theme-dark.app-workspace .ws-lesson-item.is-active {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+html.theme-dark.app-workspace .ws-lesson-item.is-done {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+html.theme-dark.app-workspace .ws-lesson-item.is-locked {
+  background: #141418;
+  border-color: #2E2E36;
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .ws-lesson-item.is-locked:hover {
+  background: #1A1A20;
+  border-color: #3F3F46;
+}
+
+html.theme-dark.app-workspace .ws-lesson-name {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ws-lesson-item.is-locked .ws-lesson-name {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ws-lesson-item.is-done .ws-lesson-name {
+  color: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .ws-lesson-meta {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ws-lesson-item.is-active .ws-lesson-meta {
+  color: #60A5FA;
+}
+
+html.theme-dark.app-workspace .ws-lesson-item.is-done .ws-lesson-meta {
+  color: #34D399;
+}
+
+html.theme-dark.app-workspace .ws-mini-seg {
+  background: #27272A;
+}
+
+html.theme-dark.app-workspace .ws-trap-item {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.24);
+  color: #E4E4E7;
+}
+
+html.theme-dark.app-workspace .ws-trap-ico {
+  color: #FBBF24;
+}
+
+html.theme-dark.app-workspace .ws-trap-item code {
+  color: #FDE68A;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+html.theme-dark.app-workspace .ws-right-bottom {
+  border-top-color: #27272A;
+}
+
+/* =====================================================================
+   SCREEN 2: УРОК №12 (ZERO-SCROLL LESSON WORKSPACE)
+   ===================================================================== */
+
+html.theme-dark.app-workspace .ls-shell {
+  background: #09090B;
+}
+
+html.theme-dark.app-workspace .ls-topbar {
+  background: #121215;
+  border-bottom-color: #27272A;
+}
+
+html.theme-dark.app-workspace .ls-back-btn {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ls-back-btn:hover {
+  background: #18181B;
+  border-color: #27272A;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-top-sep {
+  background: #27272A;
+}
+
+html.theme-dark.app-workspace .ls-top-title {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-step-seg:hover {
+  background: #18181B;
+}
+
+html.theme-dark.app-workspace .ls-step-bar {
+  background: #27272A;
+}
+
+html.theme-dark.app-workspace .ls-step-seg.is-active .ls-step-bar {
+  background: #3B82F6;
+}
+
+html.theme-dark.app-workspace .ls-step-seg.is-done .ls-step-bar {
+  background: #10B981;
+}
+
+html.theme-dark.app-workspace .ls-step-label {
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .ls-step-seg:hover .ls-step-label {
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .ls-step-seg.is-active .ls-step-label {
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .ls-step-seg.is-done .ls-step-label {
+  color: #34D399;
+}
+
+html.theme-dark.app-workspace .ls-memo-btn,
+html.theme-dark.app-workspace .ls-theme-btn {
+  background: #18181B;
+  border-color: #3F3F46;
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .ls-memo-btn:hover,
+html.theme-dark.app-workspace .ls-theme-btn:hover {
+  background: #27272A;
+  border-color: #52525B;
+  color: #FFFFFF;
+}
+
+html.theme-dark.app-workspace .ls-memo-ico {
+  background: rgba(59, 130, 246, 0.18);
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .ls-stage {
+  background-color: #09090B;
+}
+
+html.theme-dark.app-workspace .ls-surface-card {
+  background: #141418;
+  border-color: #27272A;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+html.theme-dark.app-workspace .ls-card-title {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-card-meta,
+html.theme-dark.app-workspace .ls-rules-sub {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ls-card-dataset {
+  background: #1F1F24;
+  border-color: #32323A;
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .ls-tape-cell {
+  background: #18181B;
+  border-color: #3F3F46;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-tape-cell.is-lambda {
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .ls-tape-cell.is-written {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .ls-tape-cell.is-active {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: #3B82F6;
+  color: #93C5FD;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+}
+
+html.theme-dark.app-workspace .ls-tape-cell.is-stopped {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: #10B981;
+  color: #6EE7B7;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+}
+
+html.theme-dark.app-workspace .ls-rules-wrap {
+  background: #121215;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .ls-rules-table th {
+  background: #18181B;
+  color: #A1A1AA;
+  border-bottom-color: #27272A;
+}
+
+html.theme-dark.app-workspace .ls-rules-table td {
+  color: #D4D4D8;
+  border-bottom-color: #1F1F24;
+}
+
+html.theme-dark.app-workspace .ls-rules-table th.col-cond,
+html.theme-dark.app-workspace .ls-rules-table td.col-cond {
+  border-right-color: #27272A;
+}
+
+html.theme-dark.app-workspace .ls-rules-table tbody tr.is-active {
+  background: rgba(59, 130, 246, 0.14);
+}
+
+html.theme-dark.app-workspace .ls-rules-table tbody tr.is-active td {
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .ls-rules-table tbody tr.is-active td.col-cond {
+  border-right-color: rgba(96, 165, 250, 0.35);
+}
+
+html.theme-dark.app-workspace .ls-rules-table tbody tr.is-active td.col-arrow {
+  color: #60A5FA;
+}
+
+html.theme-dark.app-workspace .ls-rule-cond {
+  background: #1F1F24;
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .ls-cs-rule-box {
+  background: #18181B;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .ls-cs-rule-num {
+  color: #60A5FA;
+}
+
+html.theme-dark.app-workspace .ls-cs-rule-title {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-cs-rule-desc {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ls-panel {
+  background: #121215;
+  border-left-color: #27272A;
+}
+
+html.theme-dark.app-workspace .ls-stage-tag {
+  color: #60A5FA;
+}
+
+html.theme-dark.app-workspace .ls-panel-title,
+html.theme-dark.app-workspace .ls-task-q {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-panel-lead {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ls-panel-divider {
+  background: #27272A;
+}
+
+html.theme-dark.app-workspace .ls-quiz-btn {
+  background: #18181B;
+  border-color: #3F3F46;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-quiz-btn:hover {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: #3B82F6;
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .ls-quiz-btn.is-correct {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: #10B981;
+  color: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .ls-quiz-btn.is-wrong {
+  background: rgba(244, 63, 94, 0.16);
+  border-color: #F43F5E;
+  color: #FDA4AF;
+}
+
+html.theme-dark.app-workspace .ls-feedback-card.is-neutral {
+  background: #18181B;
+  border-color: #27272A;
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .ls-feedback-card.is-info {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(96, 165, 250, 0.32);
+  color: #BFDBFE;
+}
+
+html.theme-dark.app-workspace .ls-feedback-card.is-ok {
+  background: rgba(16, 185, 129, 0.13);
+  border-color: rgba(52, 211, 153, 0.32);
+  color: #A7F3D0;
+}
+
+html.theme-dark.app-workspace .ls-feedback-card.is-err {
+  background: rgba(244, 63, 94, 0.13);
+  border-color: rgba(251, 113, 133, 0.34);
+  color: #FECDD3;
+}
+
+html.theme-dark.app-workspace .ls-feedback-card code {
+  background: rgba(255, 255, 255, 0.08);
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-live-explain,
+html.theme-dark.app-workspace .ls-statement-box {
+  background: #18181B;
+  border-color: #27272A;
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .ls-live-explain-head,
+html.theme-dark.app-workspace .ls-mini-progress-row {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ls-live-explain-text {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-mini-track {
+  background: #27272A;
+}
+
+html.theme-dark.app-workspace #ls-step2-progress-num[style*="#0F172A"],
+html.theme-dark.app-workspace #ls-step2-progress-num[style*="rgb(15, 23, 42)"] {
+  color: #E4E4E7 !important;
+}
+
+html.theme-dark.app-workspace #ls-step2-progress-num[style*="#059669"],
+html.theme-dark.app-workspace #ls-step2-progress-num[style*="rgb(5, 150, 105)"] {
+  color: #34D399 !important;
+}
+
+html.theme-dark.app-workspace .ls-statement-box code {
+  background: #27272A;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-answer-input {
+  background: #09090B;
+  border-color: #3F3F46;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-answer-input:focus {
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+}
+
+html.theme-dark.app-workspace .ls-award-box {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+html.theme-dark.app-workspace .ls-award-box span[style*="color: #065F46"],
+html.theme-dark.app-workspace .ls-award-box div[style*="color: #047857"] {
+  color: #A7F3D0 !important;
+}
+
+html.theme-dark.app-workspace .ls-panel-foot {
+  border-top-color: #27272A;
+}
+
+/* =====================================================================
+   SCREEN 3: НАРЕШИВАЛКА (3-COLUMN PRACTICE WORKSPACE)
+   ===================================================================== */
+
+html.theme-dark.app-workspace .pr-shell {
+  background: #09090B;
+}
+
+html.theme-dark.app-workspace .pr-rail {
+  background: #121215;
+  border-right-color: #27272A;
+}
+
+html.theme-dark.app-workspace .pr-rail-btn {
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .pr-rail-btn:hover {
+  background: #1C1C22;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .pr-rail-btn.is-active {
+  background: rgba(59, 130, 246, 0.16);
+  color: #60A5FA;
+}
+
+html.theme-dark.app-workspace .pr-rail-score {
+  background: #18181B;
+  border-color: #27272A;
+  color: #60A5FA;
+}
+
+html.theme-dark.app-workspace .pr-rail-score:hover {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+html.theme-dark.app-workspace .pr-rail-score.has-pts {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.32);
+  color: #34D399;
+}
+
+html.theme-dark.app-workspace .pr-left {
+  background: #121215;
+  border-right-color: #27272A;
+}
+
+html.theme-dark.app-workspace .pr-left-top {
+  border-bottom-color: #27272A;
+}
+
+html.theme-dark.app-workspace .pr-left-title {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .pr-sidebar-icon-btn,
+html.theme-dark.app-workspace .pr-back-btn {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .pr-sidebar-icon-btn:hover,
+html.theme-dark.app-workspace .pr-back-btn:hover {
+  background: #1C1C22;
+  border-color: #27272A;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .pr-expand-btn {
+  background: #18181B;
+  border-color: #3F3F46;
+  color: #E4E4E7;
+  box-shadow: none;
+}
+
+html.theme-dark.app-workspace .pr-expand-btn:hover {
+  background: #27272A;
+  border-color: #52525B;
+  color: #FFFFFF;
+}
+
+html.theme-dark.app-workspace .pr-progress-meta,
+html.theme-dark.app-workspace .pr-progress-meta .mono {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .pr-progress-track {
+  background: #27272A;
+}
+
+html.theme-dark.app-workspace .pr-topic-chip {
+  background: #18181B;
+  border-color: #27272A;
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .pr-topic-chip:hover {
+  background: #222228;
+  border-color: #3F3F46;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .pr-topic-chip.active {
+  background: #F4F4F5;
+  border-color: #F4F4F5;
+  color: #09090B;
+}
+
+html.theme-dark.app-workspace .pr-trap-segment {
+  background: #09090B;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .pr-trap-btn {
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .pr-trap-btn:hover {
+  color: #E4E4E7;
+}
+
+html.theme-dark.app-workspace .pr-trap-btn.active {
+  background: #27272A;
+  color: #F4F4F5;
+  box-shadow: none;
+}
+
+html.theme-dark.app-workspace .pr-random-btn {
+  background: #18181B;
+  border-color: #3F3F46;
+  color: #E4E4E7;
+}
+
+html.theme-dark.app-workspace .pr-random-btn:hover {
+  background: #222228;
+  border-color: #52525B;
+  color: #FFFFFF;
+}
+
+html.theme-dark.app-workspace .pr-random-btn svg {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .pr-task-row:hover {
+  background: #18181D;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .pr-task-row.is-active {
+  background: rgba(59, 130, 246, 0.13);
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+html.theme-dark.app-workspace .pr-task-code {
+  color: #E4E4E7;
+}
+
+html.theme-dark.app-workspace .pr-task-row.is-active .pr-task-code {
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .pr-task-topic-tag {
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .pr-task-trap-dot {
+  background: rgba(245, 158, 11, 0.16);
+  color: #FCD34D;
+}
+
+html.theme-dark.app-workspace .pr-task-status.is-solved {
+  color: #34D399;
+}
+
+html.theme-dark.app-workspace .pr-task-status.is-wrong {
+  color: #FB7185;
+}
+
+html.theme-dark.app-workspace .pr-task-status.is-trial {
+  background: #1C1C22;
+  border-color: #27272A;
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .pr-task-row-title {
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .pr-task-row.is-trial .pr-task-row-title {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .pr-task-row.is-active .pr-task-row-title {
+  color: #FFFFFF;
+}
+
+html.theme-dark.app-workspace .pr-task-empty {
+  background: #18181B;
+  border-color: #27272A;
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .pr-left-bottom {
+  background: #121215;
+  border-top-color: #27272A;
+}
+
+/* Practice Center Column */
+html.theme-dark.app-workspace .pr-center {
+  background: #0F0F12;
+  border-right-color: #27272A;
+}
+
+html.theme-dark.app-workspace .pr-center-head {
+  border-bottom-color: #27272A;
+}
+
+html.theme-dark.app-workspace .pr-head-code,
+html.theme-dark.app-workspace .pr-task-title {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .pr-head-sep {
+  color: #3F3F46;
+}
+
+html.theme-dark.app-workspace .pr-head-source {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .pr-tool-btn {
+  background: #18181B;
+  border-color: #3F3F46;
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .pr-tool-btn:hover {
+  background: #222228;
+  border-color: #52525B;
+  color: #FFFFFF;
+}
+
+html.theme-dark.app-workspace .pr-tool-btn.active {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(96, 165, 250, 0.45);
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .pr-statement {
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .pr-statement code,
+html.theme-dark.app-workspace .pr-example-desc code,
+html.theme-dark.app-workspace .pr-error-text code {
+  background: #222228;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .pr-example-box,
+html.theme-dark.app-workspace .pr-file-card,
+html.theme-dark.app-workspace .pr-inline-panel,
+html.theme-dark.app-workspace .pr-exam-summary {
+  background: #141418;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .pr-example-label,
+html.theme-dark.app-workspace .pr-file-name,
+html.theme-dark.app-workspace .pr-inline-panel-title {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .pr-example-pre {
+  background: #09090B;
+  border-color: #27272A;
+  color: #E4E4E7;
+}
+
+html.theme-dark.app-workspace .pr-example-desc,
+html.theme-dark.app-workspace .pr-file-note {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .pr-file-card:hover {
+  background: #19191F;
+  border-color: #3F3F46;
+}
+
+html.theme-dark.app-workspace .pr-file-ico {
+  background: #1F1F24;
+  border-color: #2E2E36;
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .pr-file-dl {
+  color: #60A5FA;
+}
+
+html.theme-dark.app-workspace .pr-error-box {
+  background: rgba(244, 63, 94, 0.11);
+  border-color: rgba(251, 113, 133, 0.32);
+}
+
+html.theme-dark.app-workspace .pr-error-title,
+html.theme-dark.app-workspace .pr-error-trap-name {
+  color: #FDA4AF;
+}
+
+html.theme-dark.app-workspace .pr-error-text {
+  color: #FECDD3;
+}
+
+html.theme-dark.app-workspace .pr-error-ref-btn {
+  background: #27272A;
+  border: 1px solid #3F3F46;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .pr-error-ref-btn:hover {
+  background: #3F3F46;
+}
+
+html.theme-dark.app-workspace .pr-ok-box {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(52, 211, 153, 0.32);
+}
+
+html.theme-dark.app-workspace .pr-ok-text {
+  color: #A7F3D0;
+}
+
+html.theme-dark.app-workspace .pr-inline-close {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .pr-inline-close:hover {
+  background: #27272A;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .practice-frame-card {
+  background: #18181B;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .practice-frame-card.is-failure-focus {
+  background: rgba(244, 63, 94, 0.1);
+  border-color: rgba(251, 113, 133, 0.4);
+}
+
+html.theme-dark.app-workspace .practice-frame-step {
+  color: #60A5FA;
+}
+
+html.theme-dark.app-workspace .practice-frame-title {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .practice-frame-viz {
+  background: #09090B;
+  border-color: #27272A;
+  color: #E4E4E7;
+}
+
+html.theme-dark.app-workspace .practice-frame-desc {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .practice-exam-saved-box {
+  background: #18181B;
+  border-color: #27272A;
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .practice-exam-saved-box .practice-result-next-btn {
+  background: #27272A;
+  border-color: #3F3F46;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace #exam-summary-card div[style*="color: #0F172A"] {
+  color: #F4F4F5 !important;
+}
+
+html.theme-dark.app-workspace #exam-summary-card div[style*="color: #475569"] {
+  color: #A1A1AA !important;
+}
+
+html.theme-dark.app-workspace .pr-center-foot {
+  border-top-color: #27272A;
+}
+
+html.theme-dark.app-workspace .pr-step-group,
+html.theme-dark.app-workspace .pr-blitz-link {
+  background: #18181B;
+  border-color: #3F3F46;
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .pr-step-btn {
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .pr-step-btn+.pr-step-btn {
+  border-left-color: #27272A;
+}
+
+html.theme-dark.app-workspace .pr-step-btn:hover,
+html.theme-dark.app-workspace .pr-blitz-link:hover {
+  background: #27272A;
+  border-color: #52525B;
+  color: #FFFFFF;
+}
+
+/* =====================================================================
+   SCREEN 4: БЛИЦ-ТИР
+   ===================================================================== */
+
+html.theme-dark.app-workspace .pr-blitz-wrap {
+  background: #09090B;
+}
+
+html.theme-dark.app-workspace .pr-blitz-bar {
+  background: #121215;
+  border-bottom-color: #27272A;
+}
+
+html.theme-dark.app-workspace .pr-blitz-bar-title {
+  color: #E4E4E7;
+}
+
+html.theme-dark.app-workspace .blitz-card {
+  background: #141418;
+  border-color: #27272A;
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.72);
+}
+
+html.theme-dark.app-workspace .blitz-timer-track {
+  background: #27272A;
+}
+
+html.theme-dark.app-workspace .blitz-round-pill,
+html.theme-dark.app-workspace .blitz-streak-pill {
+  background: #1C1C22;
+  border-color: #2E2E36;
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .blitz-streak-pill.hot {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .blitz-clock-pill {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: rgba(96, 165, 250, 0.35);
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .blitz-clock-pill.is-warn {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.38);
+  color: #FCD34D;
+}
+
+html.theme-dark.app-workspace .blitz-clock-pill.is-danger {
+  background: rgba(244, 63, 94, 0.16);
+  border-color: rgba(251, 113, 133, 0.4);
+  color: #FDA4AF;
+}
+
+html.theme-dark.app-workspace .blitz-opt-btn {
+  background: #18181B;
+  border-color: #2E2E36;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .blitz-opt-btn:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: #3B82F6;
+}
+
+html.theme-dark.app-workspace .blitz-opt-btn.is-correct {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: #10B981;
+  color: #A7F3D0;
+}
+
+html.theme-dark.app-workspace .blitz-opt-btn.is-wrong {
+  background: rgba(244, 63, 94, 0.14);
+  border-color: #F43F5E;
+  color: #FECDD3;
+}
+
+html.theme-dark.app-workspace .blitz-opt-key {
+  background: #222228;
+  border-color: #3F3F46;
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .blitz-feedback.ok {
+  background: rgba(16, 185, 129, 0.13);
+  border-color: rgba(52, 211, 153, 0.32);
+  color: #A7F3D0;
+}
+
+html.theme-dark.app-workspace .blitz-feedback.err {
+  background: rgba(244, 63, 94, 0.13);
+  border-color: rgba(251, 113, 133, 0.34);
+  color: #FECDD3;
+}
+
+html.theme-dark.app-workspace .blitz-kbd-hint {
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .blitz-stat-box,
+html.theme-dark.app-workspace .blitz-missed-row {
+  background: #18181B;
+  border-color: #27272A;
+}
+
+/* =====================================================================
+   SCREEN 5: ШПАРГАЛКИ И РАЗБОР УСЛОЖНЕНИЙ
+   ===================================================================== */
+
+html.theme-dark.app-workspace #tab-cheatsheet,
+html.theme-dark.app-workspace .cs-app-shell {
+  background: #09090B;
+}
+
+html.theme-dark.app-workspace .cs-topbar {
+  background: rgba(18, 18, 21, 0.94);
+  border-bottom-color: #27272A;
+}
+
+html.theme-dark.app-workspace .cs-top-sep {
+  background: #27272A;
+}
+
+html.theme-dark.app-workspace .cs-top-brand,
+html.theme-dark.app-workspace .cs-catalog-title,
+html.theme-dark.app-workspace .cs-doc-title,
+html.theme-dark.app-workspace .cs-sec-title,
+html.theme-dark.app-workspace .cs-flow-title,
+html.theme-dark.app-workspace .cs-trap-title,
+html.theme-dark.app-workspace .cs-diff-box-title {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .cs-topic-tabs,
+html.theme-dark.app-workspace .cs-seg-group {
+  background: #18181B;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .cs-topic-tab,
+html.theme-dark.app-workspace .cs-seg-btn {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .cs-topic-tab:hover,
+html.theme-dark.app-workspace .cs-seg-btn:hover {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .cs-topic-tab.active,
+html.theme-dark.app-workspace .cs-seg-btn.active {
+  background: #27272A;
+  color: #F4F4F5;
+  box-shadow: none;
+}
+
+html.theme-dark.app-workspace .cs-seg-btn.active.is-grob {
+  color: #34D399;
+}
+
+html.theme-dark.app-workspace .cs-top-pdf-btn {
+  background: #18181B;
+  border-color: #3F3F46;
+  color: #E4E4E7;
+  box-shadow: none;
+}
+
+html.theme-dark.app-workspace .cs-top-pdf-btn:hover {
+  background: #27272A;
+  border-color: #52525B;
+  color: #FFFFFF;
+}
+
+html.theme-dark.app-workspace .cs-catalog-head,
+html.theme-dark.app-workspace .cs-doc-head {
+  border-bottom-color: #27272A;
+}
+
+html.theme-dark.app-workspace .cs-catalog-sub,
+html.theme-dark.app-workspace .cs-doc-sub,
+html.theme-dark.app-workspace .cs-doc-ege,
+html.theme-dark.app-workspace .cs-sec-sub,
+html.theme-dark.app-workspace .cs-flow-desc,
+html.theme-dark.app-workspace .cs-trap-desc,
+html.theme-dark.app-workspace .cs-diff-box-text,
+html.theme-dark.app-workspace .cs-doc-foot-text {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .cs-catalog-search-ico {
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .cs-catalog-search-input {
+  background: #141418;
+  border-color: #3F3F46;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .cs-catalog-search-input::placeholder {
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .cs-catalog-search-input:focus {
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+html.theme-dark.app-workspace .cs-cat-card {
+  background: #141418;
+  border-color: #27272A;
+  box-shadow: none;
+}
+
+html.theme-dark.app-workspace .cs-cat-card:hover {
+  background: #18181D;
+  border-color: #3F3F46;
+  box-shadow: 0 8px 22px -12px rgba(0, 0, 0, 0.7);
+}
+
+html.theme-dark.app-workspace .cs-cat-card.is-unlocked:hover {
+  border-color: rgba(96, 165, 250, 0.45);
+}
+
+html.theme-dark.app-workspace .cs-cat-card.is-locked {
+  background: #0E0E11;
+  border-color: #1F1F24;
+}
+
+html.theme-dark.app-workspace .cs-cat-card.is-locked:hover {
+  background: #141418;
+  border-color: #32323A;
+}
+
+html.theme-dark.app-workspace .cs-cat-num {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .cs-cat-title {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .cs-cat-card.is-locked .cs-cat-title {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .cs-cat-desc {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .cs-cat-tag {
+  background: #1C1C22;
+  border-color: #2E2E36;
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .cs-cat-match {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(96, 165, 250, 0.32);
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .cs-cat-foot {
+  border-top-color: #222228;
+}
+
+html.theme-dark.app-workspace .cs-cat-status.is-open {
+  color: #34D399;
+}
+
+html.theme-dark.app-workspace .cs-cat-status.is-locked,
+html.theme-dark.app-workspace .cs-cat-card.is-locked .cs-cat-open {
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .cs-cat-open {
+  color: #60A5FA;
+}
+
+html.theme-dark.app-workspace .cs-catalog-empty {
+  background: #141418;
+  border-color: #27272A;
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .cs-flow-vconnector {
+  color: #52525B;
+}
+
+html.theme-dark.app-workspace .cs-flow-vconnector::before {
+  background: #27272A;
+}
+
+html.theme-dark.app-workspace .cs-flow-vconnector svg {
+  background: #09090B;
+}
+
+html.theme-dark.app-workspace .cs-flow-card,
+html.theme-dark.app-workspace .cs-trap-card,
+html.theme-dark.app-workspace .cs-diff-box {
+  background: #141418;
+  border-color: #27272A;
+  box-shadow: none;
+}
+
+html.theme-dark.app-workspace .cs-flow-num.tone-init {
+  background: #222228;
+  border-color: #3F3F46;
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .cs-flow-num.tone-lookup {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(96, 165, 250, 0.35);
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .cs-flow-num.tone-mutate {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(251, 191, 36, 0.35);
+  color: #FCD34D;
+}
+
+html.theme-dark.app-workspace .cs-flow-num.tone-stop {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .cs-flow-stage-hint {
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .cs-var-tag {
+  background: #1C1C22;
+  border-color: #2E2E36;
+  color: #E4E4E7;
+}
+
+html.theme-dark.app-workspace .cs-compare-head.is-bad {
+  color: #FDA4AF;
+}
+
+html.theme-dark.app-workspace .cs-compare-head.is-good {
+  color: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .cs-compare-code.is-bad {
+  background: rgba(244, 63, 94, 0.1);
+  border-color: rgba(251, 113, 133, 0.3);
+  color: #FECDD3;
+}
+
+html.theme-dark.app-workspace .cs-compare-code.is-good {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(52, 211, 153, 0.3);
+  color: #A7F3D0;
+}
+
+html.theme-dark.app-workspace .cs-answer-trap-box {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(251, 191, 36, 0.3);
+}
+
+html.theme-dark.app-workspace .cs-answer-trap-head {
+  color: #FCD34D;
+}
+
+html.theme-dark.app-workspace .cs-answer-trap-text {
+  color: #FDE68A;
+}
+
+html.theme-dark.app-workspace .cs-center-lock-overlay {
+  background: rgba(9, 9, 11, 0.72);
+}
+
+html.theme-dark.app-workspace .cs-center-lock-card {
+  background: #141418;
+  border-color: #2E2E36;
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.75);
+}
+
+html.theme-dark.app-workspace .cs-center-lock-ico {
+  background: #1C1C22;
+  border-color: #2E2E36;
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .cs-center-lock-text {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .cs-doc-foot {
+  border-top-color: #27272A;
+}
+
+/* =====================================================================
+   OVERLAYS: ПАМЯТКА PYTHON DRAWER, MODALS & TOAST
+   ===================================================================== */
+
+html.theme-dark.app-workspace .py-memo-backdrop {
+  background: rgba(0, 0, 0, 0.62);
+}
+
+html.theme-dark.app-workspace .py-memo-panel,
+html.theme-dark.app-workspace .py-memo-head,
+html.theme-dark.app-workspace .py-memo-body {
+  background: #121215;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .py-memo-controls {
+  background: #18181B;
+  border-bottom-color: #27272A;
+}
+
+html.theme-dark.app-workspace .py-memo-search {
+  background: #09090B;
+  border-color: #3F3F46;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .py-memo-tabs {
+  background: #09090B;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .py-memo-tab-btn.active {
+  background: #27272A;
+  color: #93C5FD;
+  box-shadow: none;
+}
+
+html.theme-dark.app-workspace .py-memo-cat-head {
+  color: #A1A1AA;
+  border-bottom-color: #222228;
+}
+
+html.theme-dark.app-workspace .py-memo-card {
+  background: #18181B;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .py-memo-card:hover {
+  border-color: rgba(96, 165, 250, 0.4);
+  box-shadow: none;
+}
+
+html.theme-dark.app-workspace .py-memo-copy-btn {
+  background: #222228;
+  border-color: #3F3F46;
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .py-memo-copy-btn.copied {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.38);
+  color: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .py-memo-code {
+  background: #09090B;
+  border-color: #27272A;
+  color: #E4E4E7;
+}
+
+/* Syntax colors inside Py-Memo tuned for dark background */
+html.theme-dark.app-workspace .pm-kw {
+  color: #C084FC;
+}
+
+html.theme-dark.app-workspace .pm-fn {
+  color: #60A5FA;
+}
+
+html.theme-dark.app-workspace .pm-str {
+  color: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .pm-num {
+  color: #FCD34D;
+}
+
+html.theme-dark.app-workspace .pm-cmt {
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .pm-dec {
+  color: #F472B6;
+}
+
+/* Modals (Access + Legal) */
+html.theme-dark.app-workspace .modal-backdrop {
+  background: rgba(0, 0, 0, 0.68);
+}
+
+html.theme-dark.app-workspace .modal-card {
+  background: #141418;
+  border-color: #2E2E36;
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.8);
+}
+
+html.theme-dark.app-workspace .segment-group {
+  background: #09090B;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .segment-btn.active {
+  background: #27272A;
+  color: #F4F4F5;
+  box-shadow: none;
+}
+
+html.theme-dark.app-workspace .tariff-pick-btn {
+  background: #18181B;
+  border-color: #2E2E36;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .tariff-pick-btn.active {
+  background: rgba(59, 130, 246, 0.13);
+  border-color: #3B82F6;
+}
+
+html.theme-dark.app-workspace .input-field {
+  background: #09090B;
+  border-color: #3F3F46;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace select.input-field option {
+  background: #141418;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .parent-arg-chip {
+  background: #18181B;
+  border-color: #27272A;
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .toast {
+  background: #1C1C22;
+  border: 1px solid #3F3F46;
+  color: #F4F4F5;
+}
+
+/* Responsive border colors in dark mode */
+@media (max-width: 1120px) {
+
+  html.theme-dark.app-workspace .ws-left,
+  html.theme-dark.app-workspace .ws-right,
+  html.theme-dark.app-workspace .ls-panel,
+  html.theme-dark.app-workspace .pr-left,
+  html.theme-dark.app-workspace .pr-center,
+  html.theme-dark.app-workspace .cs-app-shell .ws-left {
+    border-color: #27272A;
+  }
+}
+
+/* =====================================================================
+   v6.0 LESSON 12 NEW COMPONENTS — DARK THEME OVERRIDES
+   ===================================================================== */
+
+html.theme-dark.app-workspace .ls-legend-card,
+html.theme-dark.app-workspace .ls-why-box,
+html.theme-dark.app-workspace .ls-clause-box,
+html.theme-dark.app-workspace .ls-fipi-card,
+html.theme-dark.app-workspace .ls-map-card {
+  background: #141418;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .ls-legend-code {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(96, 165, 250, 0.3);
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .ls-legend-title,
+html.theme-dark.app-workspace .ls-why-head,
+html.theme-dark.app-workspace .ls-why-title,
+html.theme-dark.app-workspace .ls-fipi-tag,
+html.theme-dark.app-workspace .ls-fipi-q,
+html.theme-dark.app-workspace .ls-map-phrase,
+html.theme-dark.app-workspace .ls-mini-num,
+html.theme-dark.app-workspace .ls-parsons-code {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-legend-desc,
+html.theme-dark.app-workspace .ls-why-desc,
+html.theme-dark.app-workspace .ls-clause-head,
+html.theme-dark.app-workspace .ls-clause-text,
+html.theme-dark.app-workspace .ls-fipi-meta,
+html.theme-dark.app-workspace .ls-fipi-text,
+html.theme-dark.app-workspace .ls-map-hint,
+html.theme-dark.app-workspace .ls-parsons-label,
+html.theme-dark.app-workspace .ls-predict-cnt {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ls-why-item {
+  background: #18181B;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .ls-why-item.is-active {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(96, 165, 250, 0.4);
+}
+
+html.theme-dark.app-workspace .ls-why-item.is-active .ls-why-title {
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .ls-why-desc code,
+html.theme-dark.app-workspace .ls-fipi-text code {
+  background: #27272A;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-build-tab {
+  background: #18181B;
+  border-color: #27272A;
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ls-build-tab:hover {
+  border-color: #3F3F46;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-build-tab.is-active {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: #3B82F6;
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .ls-build-tab.is-done {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .ls-clause-part.is-active {
+  background: rgba(59, 130, 246, 0.24);
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-clause-part.is-done {
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .ls-parsons-card {
+  background: #18181B;
+  border-color: #3F3F46;
+}
+
+html.theme-dark.app-workspace .ls-parsons-card:hover {
+  border-color: #3B82F6;
+  background: #1E2028;
+}
+
+html.theme-dark.app-workspace .ls-parsons-card.is-picked {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: #3B82F6;
+}
+
+html.theme-dark.app-workspace .ls-parsons-card.is-ok {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: #10B981;
+}
+
+html.theme-dark.app-workspace .ls-parsons-num {
+  background: #27272A;
+  border-color: #3F3F46;
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ls-fipi-table {
+  background: #0E0E11;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .ls-fipi-table th {
+  background: #18181B;
+  color: #A1A1AA;
+  border-bottom-color: #27272A;
+}
+
+html.theme-dark.app-workspace .ls-fipi-table td {
+  color: #E4E4E7;
+  border-bottom-color: #1F1F24;
+}
+
+html.theme-dark.app-workspace .ls-fill-chk {
+  background: #18181B;
+  border-color: #27272A;
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .ls-fill-chk.is-done {
+  background: rgba(16, 185, 129, 0.13);
+  border-color: rgba(52, 211, 153, 0.32);
+  color: #A7F3D0;
+}
+
+html.theme-dark.app-workspace .ls-fill-dot {
+  background: #27272A;
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ls-predict-box {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(96, 165, 250, 0.35);
+}
+
+html.theme-dark.app-workspace .ls-predict-box.is-solved {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(52, 211, 153, 0.34);
+}
+
+html.theme-dark.app-workspace .ls-predict-badge {
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .ls-predict-box.is-solved .ls-predict-badge {
+  color: #34D399;
+}
+
+html.theme-dark.app-workspace .ls-predict-q {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-predict-opt {
+  background: #18181B;
+  border-color: #3F3F46;
+  color: #E4E4E7;
+}
+
+html.theme-dark.app-workspace .ls-predict-opt:hover {
+  border-color: #3B82F6;
+  background: #1E2028;
+}
+
+html.theme-dark.app-workspace .ls-predict-opt.is-ok {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: #10B981;
+  color: #A7F3D0;
+}
+
+html.theme-dark.app-workspace .ls-predict-opt.is-err {
+  background: rgba(244, 63, 94, 0.18);
+  border-color: #F43F5E;
+  color: #FECDD3;
+}
+
+html.theme-dark.app-workspace .ls-predict-fb.is-ok {
+  color: #A7F3D0;
+}
+
+html.theme-dark.app-workspace .ls-predict-fb.is-err {
+  color: #FECDD3;
+}
+
+html.theme-dark.app-workspace .ls-bug-trace.is-fail {
+  background: rgba(244, 63, 94, 0.08);
+  border-color: rgba(251, 113, 133, 0.34);
+}
+
+html.theme-dark.app-workspace .ls-bug-trace.is-ok {
+  background: rgba(16, 185, 129, 0.08);
+  border-color: rgba(52, 211, 153, 0.34);
+}
+
+html.theme-dark.app-workspace .ls-bug-trace-title {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-bug-trace-code {
+  color: #FDA4AF;
+}
+
+html.theme-dark.app-workspace .ls-bug-trace.is-ok .ls-bug-trace-code {
+  color: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .ls-bug-cell {
+  background: #18181B;
+  border-color: #27272A;
+  color: #E4E4E7;
+}
+
+html.theme-dark.app-workspace .ls-bug-cell.is-start {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(96, 165, 250, 0.45);
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .ls-bug-cell.is-crash {
+  background: rgba(244, 63, 94, 0.18);
+  border-color: #F43F5E;
+  color: #FDA4AF;
+}
+
+html.theme-dark.app-workspace .ls-bug-cell.is-ok-step {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: #10B981;
+  color: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .ls-map-card:hover,
+html.theme-dark.app-workspace .ls-map-card.is-pinned {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: #3B82F6;
+}
+
+html.theme-dark.app-workspace .ls-map-num,
+html.theme-dark.app-workspace .ls-link-btn {
+  color: #60A5FA;
+}
+
+html.theme-dark.app-workspace .ls-award-title,
+html.theme-dark.app-workspace .ls-award-sub {
+  color: #A7F3D0;
+}
+
+/* =====================================================================
+   v7.0 HYBRID LESSON PLAYER (BRILLIANT FLOW + SPLIT IDE) — DARK THEME
+   ===================================================================== */
+
+html.theme-dark.app-workspace .ls-shell.is-flow-mode {
+  background: #09090B;
+}
+
+html.theme-dark.app-workspace .ls-br-bar {
+  background: #27272A;
+}
+
+html.theme-dark.app-workspace .ls-br-seg:hover .ls-br-bar {
+  background: #52525B;
+}
+
+html.theme-dark.app-workspace .ls-br-seg.is-done .ls-br-bar {
+  background: #10B981;
+}
+
+html.theme-dark.app-workspace .ls-br-seg.is-active .ls-br-bar {
+  background: #3B82F6;
+}
+
+html.theme-dark.app-workspace .ls-br-meta {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ls-br-meta .mono,
+html.theme-dark.app-workspace .ls-flow-title {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-flow-sub {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ls-inline-legend,
+html.theme-dark.app-workspace .ls-step-caption {
+  background: #18181B;
+  border-color: #27272A;
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .ls-inline-leg-item {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ls-inline-leg-key {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(96, 165, 250, 0.3);
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .ls-step-caption code {
+  background: #27272A;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-mini-cell {
+  background: #18181B;
+  border-color: #3F3F46;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-mini-cell.is-lambda {
+  background: #121215;
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .ls-mini-cell.is-start {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: #3B82F6;
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .ls-mini-cell.is-written {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.45);
+  color: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .ls-bottom-bar {
+  background: #121215;
+  border-top-color: #27272A;
+}
+
+html.theme-dark.app-workspace .ls-bar-status {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ls-bar-status.is-ok {
+  color: #34D399;
+}
+
+html.theme-dark.app-workspace .ls-bar-status.is-err {
+  color: #FB7185;
+}
+
+html.theme-dark.app-workspace .ls-ide-left,
+html.theme-dark.app-workspace .ls-ide-left .ls-panel-foot {
+  background: #121215;
+  border-color: #27272A;
+}
+
+/* Step 1 Game-Style Spotlight Walkthrough — Dark Theme */
+html.theme-dark.app-workspace .ls-tour-replay {
+  background: #18181B;
+  border-color: #3F3F46;
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .ls-tour-replay:hover {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: #3B82F6;
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .ls-tour-scrim {
+  background: rgba(0, 0, 0, 0.72);
+}
+
+html.theme-dark.app-workspace .ls-tour-zone.is-tour-lit,
+html.theme-dark.app-workspace .ls-tour-group.is-tour-lit,
+html.theme-dark.app-workspace .ls-step1-card.is-tour-lit {
+  background: #18181B;
+  box-shadow: 0 0 0 1px #3F3F46, 0 20px 44px -12px rgba(0, 0, 0, 0.85);
+}
+
+html.theme-dark.app-workspace .ls-tour-inline-bar {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(96, 165, 250, 0.42);
+}
+
+html.theme-dark.app-workspace .ls-tour-inline-text {
+  color: #BFDBFE;
+}
+
+html.theme-dark.app-workspace .ls-tour-inline-text strong {
+  color: #FFFFFF;
+}
+
+html.theme-dark.app-workspace .ls-tour-inline-text code {
+  background: rgba(96, 165, 250, 0.2);
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .ls-tour-tip {
+  background: #18181B;
+  border-color: #3F3F46;
+  color: #F4F4F5;
+  box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.85);
+}
+
+html.theme-dark.app-workspace .ls-tour-tip.is-arrow-top::before,
+html.theme-dark.app-workspace .ls-tour-tip.is-arrow-bottom::after {
+  background: #18181B;
+  border-color: #3F3F46;
+}
+
+html.theme-dark.app-workspace .ls-tour-dot {
+  background: #3F3F46;
+}
+
+html.theme-dark.app-workspace .ls-tour-dot.is-curr {
+  background: #60A5FA;
+}
+
+html.theme-dark.app-workspace .ls-tour-badge {
+  color: #60A5FA;
+}
+
+html.theme-dark.app-workspace .ls-tour-skip {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ls-tour-skip:hover {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-tour-tip-title,
+html.theme-dark.app-workspace .ls-tour-tip-text strong {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-tour-tip-text {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ls-tour-tip-text code {
+  background: #27272A;
+  color: #F4F4F5;
+}
+
+/* Comprehension upgrades (Steps 1, 3) — Dark Theme */
+html.theme-dark.app-workspace .ls-robot-btn {
+  background: #18181B;
+  border-color: rgba(96, 165, 250, 0.45);
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-robot-btn:hover {
+  background: #2563EB;
+  border-color: #2563EB;
+  color: #FFFFFF;
+}
+
+html.theme-dark.app-workspace .ls-robot-err {
+  color: #FDA4AF;
+}
+
+html.theme-dark.app-workspace .ls-idx-box {
+  background: #18181B;
+  border-color: #3F3F46;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-idx-box.is-lambda {
+  background: #121215;
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .ls-idx-col.is-start .ls-idx-box {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: #3B82F6;
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .ls-idx-label {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ls-idx-col.is-start .ls-idx-label,
+html.theme-dark.app-workspace .ls-idx-pin {
+  color: #60A5FA;
+}
+
+/* v8.0 Anatomy, 3-Phase Animation & q0/q1 Compare — Dark Theme */
+html.theme-dark.app-workspace .ls-anat-card,
+html.theme-dark.app-workspace .ls-mc-item {
+  background: #141418;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .ls-anat-tag {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(96, 165, 250, 0.3);
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .ls-anat-title {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-anat-desc,
+html.theme-dark.app-workspace .ls-mc-desc {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ls-phase-pill {
+  background: #18181B;
+  border-color: #27272A;
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ls-phase-num {
+  background: #27272A;
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ls-phase-pill.is-active.is-blue {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: #3B82F6;
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .ls-phase-pill.is-active.is-emerald {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: #10B981;
+  color: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .ls-rules-table td.is-col-hit-blue {
+  background: rgba(59, 130, 246, 0.26) !important;
+  color: #BFDBFE !important;
+  box-shadow: inset 0 0 0 1.5px #3B82F6;
+}
+
+html.theme-dark.app-workspace .ls-rules-table td.is-col-hit-emerald {
+  background: rgba(16, 185, 129, 0.24) !important;
+  color: #A7F3D0 !important;
+  box-shadow: inset 0 0 0 1.5px #10B981;
+}
+
+html.theme-dark.app-workspace .ls-mc-item.is-active {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(96, 165, 250, 0.42);
+}
+
+html.theme-dark.app-workspace .ls-mc-badge {
+  background: #27272A;
+  color: #E4E4E7;
+}
+
+html.theme-dark.app-workspace .ls-mc-desc code {
+  background: #27272A;
+  color: #F4F4F5;
+}
+
+/* FIPI 2D Matrix — Dark Theme */
+html.theme-dark.app-workspace .ls-matrix-wrap {
+  background: #0E0E11;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .ls-matrix-table thead th,
+html.theme-dark.app-workspace .ls-matrix-table tbody th,
+html.theme-dark.app-workspace .ls-fm-row-h {
+  background: #18181B;
+  color: #E4E4E7;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .ls-matrix-table td {
+  color: #D4D4D8;
+  border-color: #1F1F24;
+}
+
+html.theme-dark.app-workspace .ls-matrix-table th.is-target-axis {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .ls-matrix-table td.is-empty-cell,
+html.theme-dark.app-workspace .ls-fm-dash {
+  color: #52525B !important;
+}
+
+html.theme-dark.app-workspace .ls-matrix-table td.is-target-cell {
+  background: rgba(59, 130, 246, 0.22);
+  color: #BFDBFE;
+  box-shadow: inset 0 0 0 2px #3B82F6;
+}
+
+html.theme-dark.app-workspace .ls-mx-formula {
+  background: #18181B;
+  border-color: #27272A;
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ls-mx-pill-k {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(96, 165, 250, 0.35);
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .ls-mx-pill-v {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #6EE7B7;
+}
+
+
+/* v9.0 Two-Lesson Module 01 — Dark Theme */
+html.theme-dark.app-workspace .ls-lesson-switch {
+  background: #18181B;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .ls-lesson-tab {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ls-lesson-tab:hover {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-lesson-tab.is-active {
+  background: #27272A;
+  color: #F4F4F5;
+  box-shadow: none;
+}
+
+html.theme-dark.app-workspace .ls-matrix-table td.is-col-focus {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .ls-role-card {
+  background: #141418;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .ls-role-card:hover {
+  background: #18181D;
+  border-color: #3F3F46;
+}
+
+html.theme-dark.app-workspace .ls-role-card.is-active {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: #3B82F6;
+  box-shadow: none;
+}
+
+html.theme-dark.app-workspace .ls-role-title {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-role-card.is-active .ls-role-title {
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .ls-role-desc,
+html.theme-dark.app-workspace .ls-lab-label,
+html.theme-dark.app-workspace .ls-strat-list {
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .ls-lab-preset {
+  background: #18181B;
+  border-color: #3F3F46;
+  color: #E4E4E7;
+}
+
+html.theme-dark.app-workspace .ls-lab-preset.is-active {
+  background: #2563EB;
+  border-color: #3B82F6;
+  color: #FFFFFF;
+}
+
+html.theme-dark.app-workspace .ls-io-compare,
+html.theme-dark.app-workspace .ls-strat-case {
+  background: #141418;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .ls-strat-case-q {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-strat-list code {
+  background: #27272A;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-strat-tag.is-blue {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(96, 165, 250, 0.35);
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .ls-strat-tag.is-emerald {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .ls-strat-case-fb.is-ok {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #A7F3D0;
+}
+
+html.theme-dark.app-workspace .ls-strat-case-fb.is-err {
+  background: rgba(244, 63, 94, 0.12);
+  border-color: rgba(251, 113, 133, 0.35);
+  color: #FECDD3;
+}
+
+html.theme-dark.app-workspace .ls-grow-strip {
+  background: #141418;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .ls-grow-file {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .ls-grow-pill {
+  background: #1C1C22;
+  border-color: #2E2E36;
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .ls-grow-pill.is-active {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(96, 165, 250, 0.4);
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .ls-grow-pill.is-done {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.4);
+  color: #6EE7B7;
+}
+
+
+/* Light Visual Scene Cards — Dark Theme Adaptation */
+html.theme-dark.app-workspace .bp-vis-card {
+  background: #141418;
+  border-color: #27272A;
+  box-shadow: none;
+}
+
+html.theme-dark.app-workspace .bp-vis-card:hover {
+  border-color: #3F3F46;
+  box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.75);
+}
+
+html.theme-dark.app-workspace .bp-vis-card.is-selected {
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.22);
+}
+
+html.theme-dark.app-workspace .bp-vis-card.is-locked {
+  background: #0E0E11;
+  border-color: #1F1F24;
+}
+
+html.theme-dark.app-workspace .bp-vis-card.is-done:not(.is-selected) {
+  background: #111514;
+  border-color: rgba(16, 185, 129, 0.28);
+}
+
+html.theme-dark.app-workspace .bp-vis-stage {
+  background: #101014;
+  border-bottom-color: #222228;
+}
+
+html.theme-dark.app-workspace .bp-vis-card.is-selected .bp-vis-stage {
+  background: rgba(37, 99, 235, 0.08);
+  border-bottom-color: rgba(59, 130, 246, 0.28);
+}
+
+html.theme-dark.app-workspace .bp-vis-card.is-locked .bp-vis-stage {
+  background: #0B0B0E;
+}
+
+html.theme-dark.app-workspace .bp-vis-title {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .bp-vis-card.is-locked .bp-vis-title,
+html.theme-dark.app-workspace .bp-vis-card.is-done:not(.is-selected) .bp-vis-title {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .bp-vis-meta,
+html.theme-dark.app-workspace .bp-vis-step {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .bp-vis-card.is-selected .bp-vis-num,
+html.theme-dark.app-workspace .bp-vis-card.is-selected .bp-vis-step {
+  color: #60A5FA;
+}
+
+html.theme-dark.app-workspace .bp-scene-svg rect[fill="#FFFFFF"] {
+  fill: #18181D;
+  stroke: #32323A;
+}
+
+html.theme-dark.app-workspace .bp-scene-svg rect[fill="#F8FAFC"],
+html.theme-dark.app-workspace .bp-scene-svg rect[fill="#F1F5F9"] {
+  fill: #141418;
+  stroke: #2A2A32;
+}
+
+html.theme-dark.app-workspace .bp-scene-svg rect[fill="#EFF6FF"] {
+  fill: rgba(37, 99, 235, 0.22);
+}
+
+html.theme-dark.app-workspace .bp-scene-svg rect[fill="#ECFDF5"] {
+  fill: rgba(16, 185, 129, 0.16);
+}
+
+html.theme-dark.app-workspace .bp-scene-svg rect[fill="#FFF1F2"] {
+  fill: rgba(244, 63, 94, 0.16);
+}
+
+html.theme-dark.app-workspace .bp-scene-svg text[fill="#0F172A"],
+html.theme-dark.app-workspace .bp-scene-svg text[fill="#1E293B"],
+html.theme-dark.app-workspace .bp-scene-svg text[fill="#334155"] {
+  fill: #E4E4E7;
+}
+
+html.theme-dark.app-workspace .bp-scene-svg text[fill="#475569"],
+html.theme-dark.app-workspace .bp-scene-svg text[fill="#64748B"] {
+  fill: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .bp-scene-svg text[fill="#1D4ED8"] {
+  fill: #93C5FD;
+}
+
+html.theme-dark.app-workspace .bp-scene-svg text[fill="#047857"] {
+  fill: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .bp-scene-svg text[fill="#BE123C"] {
+  fill: #FDA4AF;
+}
+
+
+/* 3-Stage Route Spine — Dark Theme */
+html.theme-dark.app-workspace .bp-stage-node {
+  background: #141418;
+  border-color: #2E2E36;
+  color: #A1A1AA;
+  box-shadow: none;
+}
+
+html.theme-dark.app-workspace .bp-stage.is-active .bp-stage-node {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: #3B82F6;
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .bp-stage.is-done .bp-stage-node {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: #10B981;
+  color: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .bp-stage.is-locked .bp-stage-node {
+  background: #0E0E11;
+  border-color: #222228;
+  color: #52525B;
+}
+
+html.theme-dark.app-workspace .bp-stage-line {
+  background: #27272E;
+}
+
+html.theme-dark.app-workspace .bp-stage.is-done .bp-stage-line {
+  background: rgba(16, 185, 129, 0.35);
+}
+
+html.theme-dark.app-workspace .bp-stage.is-active .bp-stage-line {
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.55) 0%, #27272E 100%);
+}
+
+html.theme-dark.app-workspace .bp-stage-rule {
+  background: linear-gradient(90deg, #27272E 0%, rgba(39, 39, 46, 0.12) 100%);
+}
+
+html.theme-dark.app-workspace .bp-section-title {
+  color: #E4E4E7;
+}
+
+html.theme-dark.app-workspace .bp-stage.is-locked .bp-section-title {
+  color: #71717A;
+}
+
+
+/* 1-Column Task Types Registry List — Dark Theme */
+html.theme-dark.app-workspace .bp-type-list {
+  background: #141418;
+  border-color: #27272A;
+  box-shadow: none;
+}
+
+html.theme-dark.app-workspace .bp-type-list.is-locked {
+  background: #0E0E11;
+  border-color: #1F1F24;
+}
+
+html.theme-dark.app-workspace .bp-type-row+.bp-type-row {
+  border-top-color: #222228;
+}
+
+html.theme-dark.app-workspace .bp-type-row:hover {
+  background: #18181E;
+}
+
+html.theme-dark.app-workspace .bp-type-list.is-locked .bp-type-row:hover {
+  background: #141418;
+}
+
+html.theme-dark.app-workspace .bp-type-row.is-selected {
+  background: rgba(37, 99, 235, 0.14);
+  box-shadow: inset 3px 0 0 #3B82F6;
+}
+
+html.theme-dark.app-workspace .bp-type-row.is-done.is-selected {
+  background: rgba(16, 185, 129, 0.14);
+  box-shadow: inset 3px 0 0 #10B981;
+}
+
+html.theme-dark.app-workspace .bp-type-idx {
+  background: #1B1B20;
+  border-color: #2E2E36;
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .bp-type-row.is-selected .bp-type-idx {
+  background: #2563EB;
+  border-color: #3B82F6;
+  color: #FFFFFF;
+}
+
+html.theme-dark.app-workspace .bp-type-row.is-done .bp-type-idx {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.4);
+  color: #34D399;
+}
+
+html.theme-dark.app-workspace .bp-type-title {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .bp-type-row.is-locked .bp-type-title {
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .bp-type-tag {
+  background: #1C1C22;
+  border-color: #2E2E36;
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .bp-type-row.is-selected .bp-type-tag {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(96, 165, 250, 0.35);
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .bp-type-time {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .bp-type-arrow {
+  color: #52525B;
+}
+
+html.theme-dark.app-workspace .bp-type-row:hover .bp-type-arrow {
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .bp-type-row.is-selected .bp-type-arrow {
+  color: #60A5FA;
+}
+
+
+/* Practice №12 Live Turing Simulator — Dark Theme */
+html.theme-dark.app-workspace .pr-view-tabs {
+  background: #18181B;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .pr-view-tab {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .pr-view-tab:hover {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .pr-view-tab.is-active {
+  background: #27272A;
+  color: #F4F4F5;
+  box-shadow: none;
+}
+
+html.theme-dark.app-workspace .pr-tm-preset {
+  background: #18181B;
+  border-color: #3F3F46;
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .pr-tm-preset.is-active {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: #3B82F6;
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .pr-tm-state {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(96, 165, 250, 0.35);
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .pr-tm-state.is-stop {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .pr-tm-note,
+html.theme-dark.app-workspace .pr-tm-desc {
+  background: #18181B;
+  border-color: #27272A;
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .pr-tm-desc code {
+  background: #27272A;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .pr-tm-tape-box,
+html.theme-dark.app-workspace .pr-tm-rules-box {
+  background: #141418;
+  border-color: #27272A;
+  box-shadow: none;
+}
+
+html.theme-dark.app-workspace .pr-tm-cell {
+  background: #18181B;
+  border-color: #3F3F46;
+}
+
+html.theme-dark.app-workspace .pr-tm-sym {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .pr-tm-cell.is-lambda .pr-tm-sym {
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .pr-tm-cell.is-written {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.4);
+}
+
+html.theme-dark.app-workspace .pr-tm-cell.is-written .pr-tm-sym {
+  color: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .pr-tm-cell.is-active {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+}
+
+html.theme-dark.app-workspace .pr-tm-cell.is-active .pr-tm-sym,
+html.theme-dark.app-workspace .pr-tm-cell.is-active .pr-tm-idx {
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .pr-tm-cell.is-stopped {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: #10B981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+}
+
+html.theme-dark.app-workspace .pr-tm-cell.is-stopped .pr-tm-sym,
+html.theme-dark.app-workspace .pr-tm-cell.is-stopped .pr-tm-idx {
+  color: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .pr-tm-btn {
+  background: #18181B;
+  border-color: #3F3F46;
+  color: #E4E4E7;
+  box-shadow: none;
+}
+
+html.theme-dark.app-workspace .pr-tm-btn:hover:not(:disabled) {
+  background: #27272A;
+  border-color: #52525B;
+}
+
+html.theme-dark.app-workspace .pr-tm-btn.is-primary {
+  background: #2563EB;
+  border-color: #3B82F6;
+  color: #FFFFFF;
+}
+
+html.theme-dark.app-workspace .pr-tm-btn.is-playing {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: #3B82F6;
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .pr-tm-rules-head,
+html.theme-dark.app-workspace .pr-tm-table th {
+  background: #18181B;
+  border-bottom-color: #27272A;
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .pr-tm-table td {
+  color: #D4D4D8;
+  border-bottom-color: #1F1F24;
+}
+
+html.theme-dark.app-workspace .pr-tm-table tbody tr.is-active {
+  background: rgba(59, 130, 246, 0.16);
+}
+
+html.theme-dark.app-workspace .pr-tm-table tbody tr.is-active td {
+  color: #93C5FD;
+}
+
+
+/* LeetCode-Style 2-Column Practice Drawer & Nav — Dark Theme */
+html.theme-dark.app-workspace .pr-drawer-backdrop {
+  background: rgba(0, 0, 0, 0.56);
+}
+
+html.theme-dark.app-workspace .pr-left {
+  box-shadow: 16px 0 44px -10px rgba(0, 0, 0, 0.78);
+}
+
+html.theme-dark.app-workspace .pr-drawer-trigger,
+html.theme-dark.app-workspace .pr-nav-ico-btn {
+  background: #18181B;
+  border-color: #3F3F46;
+  color: #E4E4E7;
+  box-shadow: none;
+}
+
+html.theme-dark.app-workspace .pr-drawer-trigger:hover,
+html.theme-dark.app-workspace .pr-nav-ico-btn:hover {
+  background: #27272A;
+  border-color: #52525B;
+  color: #FFFFFF;
+}
+
+html.theme-dark.app-workspace .pr-drawer-cnt {
+  color: #A1A1AA;
+  border-left-color: #2E2E36;
+}
+
+/* Center-Column Pinned Answer Bar & Statement Rules Link — Dark Theme */
+html.theme-dark.app-workspace .pr-answer-bar {
+  background: #121215;
+  border-top-color: #27272A;
+}
+
+html.theme-dark.app-workspace .pr-answer-label {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .pr-answer-input {
+  background: #18181B;
+  border-color: #3F3F46;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .pr-answer-input::placeholder {
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .pr-answer-input:focus {
+  background: #09090B;
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.24);
+}
+
+html.theme-dark.app-workspace .pr-answer-locked-txt strong {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .pr-answer-locked-txt span {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .pr-rules-sim-link {
+  color: #60A5FA;
+}
+
+html.theme-dark.app-workspace .pr-rules-sim-link:hover {
+  color: #93C5FD;
+}
+
+/* =====================================================================
+   SCREEN 5: СТАНЦИЯ КЕГЭ (ИЗОЛИРОВАННЫЙ ЭКЗАМЕН ППЭ) — DARK THEME
+   ===================================================================== */
+html.theme-dark.kege-page,
+html.theme-dark body.kege-page,
+html.theme-dark.app-workspace .kg-shell {
+  background: #09090B;
+}
+
+html.theme-dark.app-workspace .kg-topbar {
+  background: #121215;
+  border-bottom-color: #27272A;
+}
+
+html.theme-dark.app-workspace .kg-rail {
+  background: #121215;
+  border-right-color: #27272A;
+}
+
+html.theme-dark.app-workspace .kg-num-btn {
+  background: #18181B;
+  border-color: #3F3F46;
+  color: #E4E4E7;
+}
+
+html.theme-dark.app-workspace .kg-num-btn:hover {
+  background: #27272A;
+  border-color: #52525B;
+}
+
+html.theme-dark.app-workspace .kg-num-btn.is-active {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: #3B82F6;
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .kg-num-btn.is-saved {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+html.theme-dark.app-workspace .kg-num-btn.is-saved.is-active {
+  background: rgba(59, 130, 246, 0.18);
+  border-color: #3B82F6;
+}
+
+html.theme-dark.app-workspace .kg-rail-foot {
+  border-top-color: #27272A;
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .kg-rail-foot .mono {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .kg-center {
+  background: #0F0F12;
+  border-right-color: #27272A;
+}
+
+html.theme-dark.app-workspace .kg-stmt-head {
+  border-bottom-color: #27272A;
+}
+
+html.theme-dark.app-workspace .kg-stmt-num {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .kg-stmt-meta {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .kg-nav-btn {
+  background: #18181B;
+  border-color: #3F3F46;
+  color: #E4E4E7;
+  box-shadow: none;
+}
+
+html.theme-dark.app-workspace .kg-nav-btn:hover:not(:disabled) {
+  background: #27272A;
+  border-color: #52525B;
+}
+
+html.theme-dark.app-workspace .kg-stmt-text {
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .kg-stmt-text code {
+  background: #18181B;
+  border-color: #27272A;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .kg-format-note {
+  background: #18181B;
+  border-color: #27272A;
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .kg-format-note strong {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .kg-answer-dock {
+  background: #121215;
+  border-top-color: #27272A;
+}
+
+html.theme-dark.app-workspace .kg-answer-title {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .kg-field-lbl {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .kg-input {
+  background: #18181B;
+  border-color: #3F3F46;
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .kg-input:focus {
+  background: #09090B;
+  border-color: #3B82F6;
+}
+
+html.theme-dark.app-workspace .kg-save-btn {
+  background: #2563EB;
+  border-color: #3B82F6;
+}
+
+html.theme-dark.app-workspace .kg-save-btn.is-saved {
+  background: #059669;
+  border-color: #10B981;
+}
+
+html.theme-dark.app-workspace .kg-protocol-card {
+  background: #141418;
+  border-color: #27272A;
+  box-shadow: none;
+}
+
+html.theme-dark.app-workspace .kg-proto-banner {
+  border-bottom-color: #27272A;
+}
+
+html.theme-dark.app-workspace .kg-proto-banner.is-mock {
+  background: #18181B;
+}
+
+html.theme-dark.app-workspace .kg-proto-banner.is-pass {
+  background: rgba(16, 185, 129, 0.14);
+  border-bottom-color: rgba(52, 211, 153, 0.32);
+}
+
+html.theme-dark.app-workspace .kg-proto-banner.is-fail {
+  background: rgba(244, 63, 94, 0.14);
+  border-bottom-color: rgba(251, 113, 133, 0.32);
+}
+
+html.theme-dark.app-workspace .kg-proto-title,
+html.theme-dark.app-workspace .kg-proto-score-num {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .kg-proto-banner.is-pass .kg-proto-title {
+  color: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .kg-proto-banner.is-fail .kg-proto-title {
+  color: #FDA4AF;
+}
+
+html.theme-dark.app-workspace .kg-proto-sub,
+html.theme-dark.app-workspace .kg-proto-score-lbl {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .kg-proto-table-wrap {
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .kg-proto-table th {
+  background: #18181B;
+  border-bottom-color: #27272A;
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .kg-proto-table td {
+  color: #E4E4E7;
+  border-bottom-color: #1F1F24;
+}
+
+html.theme-dark.app-workspace .kg-proto-res.is-ok {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6EE7B7;
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+html.theme-dark.app-workspace .kg-proto-res.is-bad {
+  background: rgba(244, 63, 94, 0.16);
+  color: #FDA4AF;
+  border-color: rgba(251, 113, 133, 0.35);
+}
+
+html.theme-dark.app-workspace .kg-proto-review-btn {
+  color: #60A5FA;
+}
+
+html.theme-dark.app-workspace .kg-proto-trap {
+  background: rgba(244, 63, 94, 0.12);
+  border-color: rgba(251, 113, 133, 0.3);
+}
+
+html.theme-dark.app-workspace .kg-proto-trap-title {
+  color: #FDA4AF;
+}
+
+html.theme-dark.app-workspace .kg-proto-trap-text {
+  color: #FECDD3;
+}
+
+/* Optional Grob Shelf & 3-Card Grid — Dark Theme */
+html.theme-dark.app-workspace .bp-bonus-sec {
+  border-top-color: #27272A;
+}
+
+html.theme-dark.app-workspace .bp-grob-toggle {
+  background: #141418;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .bp-grob-toggle:hover {
+  background: #18181B;
+  border-color: #3F3F46;
+}
+
+html.theme-dark.app-workspace .bp-grob-lvl {
+  background: rgba(244, 63, 94, 0.14);
+  border-color: rgba(251, 113, 133, 0.34);
+  color: #FDA4AF;
+}
+
+html.theme-dark.app-workspace .bp-grob-toggle-title {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .bp-grob-toggle-note,
+html.theme-dark.app-workspace .bp-grob-chev {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .bp-grob-card {
+  background: #141418;
+  border-color: #27272A;
+  box-shadow: none;
+}
+
+html.theme-dark.app-workspace .bp-grob-card:hover {
+  border-color: #52525B;
+}
+
+html.theme-dark.app-workspace .bp-grob-card.is-selected {
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.18);
+}
+
+html.theme-dark.app-workspace .bp-grob-card.is-done {
+  border-color: rgba(52, 211, 153, 0.35);
+  background: rgba(16, 185, 129, 0.06);
+}
+
+html.theme-dark.app-workspace .bp-grob-card.is-locked {
+  background: #101013;
+}
+
+html.theme-dark.app-workspace .bp-grob-case {
+  background: #18181B;
+  border-color: #27272A;
+  color: #E4E4E7;
+}
+
+html.theme-dark.app-workspace .bp-grob-card.is-selected .bp-grob-case {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(96, 165, 250, 0.35);
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .bp-grob-card-title {
+  color: #E4E4E7;
+}
+
+html.theme-dark.app-workspace .bp-grob-card.is-locked .bp-grob-card-title {
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .bp-grob-src,
+html.theme-dark.app-workspace .bp-insp-meta-txt {
+  color: #A1A1AA;
+}
+
+/* Module 02 (№19–21) Interactive Lesson Widgets — Dark Theme */
+html.theme-dark.app-workspace .l19-pile-big { color: #F4F4F5; }
+html.theme-dark.app-workspace .l19-pile-big.is-win { color: #34D399; }
+html.theme-dark.app-workspace .l19-pile-big.is-lose { color: #FB7185; }
+html.theme-dark.app-workspace .l19-pile-bar { background: #27272A; }
+
+html.theme-dark.app-workspace .l19-log,
+html.theme-dark.app-workspace .l19-node,
+html.theme-dark.app-workspace .l19-chain-step,
+html.theme-dark.app-workspace .l19-parity-cell,
+html.theme-dark.app-workspace .l19-match-row {
+  background: #18181B;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .l19-log-row,
+html.theme-dark.app-workspace .l19-match-desc,
+html.theme-dark.app-workspace .l19-p-actor,
+html.theme-dark.app-workspace .l19-fipi-qs {
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .l19-num-tile,
+html.theme-dark.app-workspace .l19-flt-chip {
+  background: #141418;
+  border-color: #3F3F46;
+  color: #E4E4E7;
+}
+
+html.theme-dark.app-workspace .l19-tile-n,
+html.theme-dark.app-workspace .l19-node.is-root,
+html.theme-dark.app-workspace .l19-chain-step strong,
+html.theme-dark.app-workspace .l19-p-m {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .l19-num-tile.is-win,
+html.theme-dark.app-workspace .l19-node.is-win,
+html.theme-dark.app-workspace .l19-chain-step.is-win,
+html.theme-dark.app-workspace .l19-parity-cell.is-winner,
+html.theme-dark.app-workspace .l19-flt-chip.is-ok {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.4);
+  color: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .l19-num-tile.is-win .l19-tile-n,
+html.theme-dark.app-workspace .l19-chain-step.is-win strong,
+html.theme-dark.app-workspace .l19-parity-cell.is-winner .l19-p-m {
+  color: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .l19-num-tile.is-lose,
+html.theme-dark.app-workspace .l19-num-tile.is-wrong,
+html.theme-dark.app-workspace .l19-node.is-lose,
+html.theme-dark.app-workspace .l19-chain-step.is-lose,
+html.theme-dark.app-workspace .l19-flt-chip.is-err {
+  background: rgba(244, 63, 94, 0.14);
+  border-color: rgba(251, 113, 133, 0.4);
+  color: #FDA4AF;
+}
+
+html.theme-dark.app-workspace .l19-edge,
+html.theme-dark.app-workspace .l19-match-num,
+html.theme-dark.app-workspace .l19-flt-chip.is-active {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(96, 165, 250, 0.35);
+  color: #93C5FD;
+}
+
+/* Module 02 SVG Visuals — Dark Theme */
+html.theme-dark.app-workspace .l19-svg-board {
+  fill: #121215;
+  stroke: #27272A;
+}
+
+html.theme-dark.app-workspace .l19-svg-slot {
+  fill: #18181B;
+  stroke: #3F3F46;
+}
+
+html.theme-dark.app-workspace .l19-svg-slot.is-goal {
+  fill: rgba(16, 185, 129, 0.14);
+  stroke: #34D399;
+}
+
+html.theme-dark.app-workspace .l19-svg-goal-num { fill: #34D399; }
+html.theme-dark.app-workspace .l19-rem-note { color: #A1A1AA; }
+html.theme-dark.app-workspace .l19-rem-note strong { color: #F4F4F5; }
+
+html.theme-dark.app-workspace .l19-svg-edge-path { stroke: #3F3F46; }
+html.theme-dark.app-workspace .l19-svg-edge-path.is-active { stroke: #60A5FA; }
+html.theme-dark.app-workspace .l19-svg-edge-path.is-win { stroke: #34D399; }
+html.theme-dark.app-workspace .l19-svg-edge-path.is-lose { stroke: #FB7185; }
+
+html.theme-dark.app-workspace .l19-svg-edge-bg {
+  fill: #18181B;
+  stroke: #3F3F46;
+}
+
+html.theme-dark.app-workspace .l19-svg-edge-bg.is-active {
+  fill: #2563EB;
+  stroke: #3B82F6;
+}
+
+html.theme-dark.app-workspace .l19-svg-edge-txt { fill: #93C5FD; }
+html.theme-dark.app-workspace .l19-svg-edge-txt.is-active { fill: #FFFFFF; }
+
+html.theme-dark.app-workspace .l19-svg-node {
+  fill: #18181B;
+  stroke: #3F3F46;
+}
+
+html.theme-dark.app-workspace .l19-svg-node.is-root {
+  fill: #141418;
+  stroke: #52525B;
+}
+
+html.theme-dark.app-workspace .l19-svg-node.is-focus {
+  fill: rgba(59, 130, 246, 0.16);
+  stroke: #3B82F6;
+}
+
+html.theme-dark.app-workspace .l19-svg-node.is-win {
+  fill: rgba(16, 185, 129, 0.14);
+  stroke: #10B981;
+}
+
+html.theme-dark.app-workspace .l19-svg-node.is-lose {
+  fill: rgba(244, 63, 94, 0.14);
+  stroke: #F43F5E;
+}
+
+html.theme-dark.app-workspace .l19-svg-node-val { fill: #F4F4F5; }
+html.theme-dark.app-workspace .l19-svg-node-val.is-win { fill: #6EE7B7; }
+html.theme-dark.app-workspace .l19-svg-node-val.is-lose { fill: #FDA4AF; }
+html.theme-dark.app-workspace .l19-svg-node-sub { fill: #A1A1AA; }
+html.theme-dark.app-workspace .l19-svg-node-sub.is-win { fill: #34D399; }
+html.theme-dark.app-workspace .l19-svg-node-sub.is-lose { fill: #FB7185; }
+
+html.theme-dark.app-workspace .l19-svg-verdict {
+  fill: #18181B;
+  stroke: #27272A;
+}
+
+html.theme-dark.app-workspace .l19-svg-verdict.is-win {
+  fill: rgba(16, 185, 129, 0.14);
+  stroke: rgba(52, 211, 153, 0.35);
+}
+
+html.theme-dark.app-workspace .l19-svg-verdict.is-lose {
+  fill: rgba(244, 63, 94, 0.14);
+  stroke: rgba(251, 113, 133, 0.35);
+}
+
+html.theme-dark.app-workspace .l19-svg-verdict-txt { fill: #A1A1AA; }
+html.theme-dark.app-workspace .l19-svg-verdict-txt.is-win { fill: #6EE7B7; }
+html.theme-dark.app-workspace .l19-svg-verdict-txt.is-lose { fill: #FDA4AF; }
+
+/* Module 02 Split Telemetry & Pillar Heaps — Dark Theme */
+html.theme-dark.app-workspace .l19-sim-right {
+  border-left-color: #27272A;
+}
+
+html.theme-dark.app-workspace .l19-telemetry,
+html.theme-dark.app-workspace .l19-heap-card {
+  background: #18181B;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .l19-stat-box,
+html.theme-dark.app-workspace .l19-heap-well,
+html.theme-dark.app-workspace .l19-h-row {
+  background: #121215;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .l19-tel-title,
+html.theme-dark.app-workspace .l19-heap-lbl,
+html.theme-dark.app-workspace .l19-sum-meta,
+html.theme-dark.app-workspace .l19-h-trace-lbl {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .l19-stat-box strong,
+html.theme-dark.app-workspace .l19-tel-tip,
+html.theme-dark.app-workspace .l19-h-row {
+  color: #E4E4E7;
+}
+
+html.theme-dark.app-workspace .l19-stat-box strong.is-ok,
+html.theme-dark.app-workspace .l19-sum-meta .is-ok {
+  color: #34D399;
+}
+
+html.theme-dark.app-workspace .l19-tel-badge,
+html.theme-dark.app-workspace .l19-mv-btn.is-a,
+html.theme-dark.app-workspace .l19-h-row.is-hit {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(96, 165, 250, 0.35);
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .l19-tel-badge.is-win,
+html.theme-dark.app-workspace .l19-mv-btn.is-b {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #6EE7B7;
+}
+
+html.theme-dark.app-workspace .l19-tel-badge.is-lose {
+  background: rgba(244, 63, 94, 0.16);
+  border-color: rgba(251, 113, 133, 0.35);
+  color: #FDA4AF;
+}
+
+html.theme-dark.app-workspace .l19-h-row.is-hit .l19-h-desc {
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .l19-tel-badge.is-thinking {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.35);
+  color: #FCD34D;
+}
+
+html.theme-dark.app-workspace .l19-history-head { color: #A1A1AA; }
+
+html.theme-dark.app-workspace .l19-hist-empty {
+  border-color: #27272A;
+  color: #71717A;
+}
+
+html.theme-dark.app-workspace .l19-hist-row {
+  background: #141418;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .l19-hist-row.is-win {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(52, 211, 153, 0.32);
+}
+
+html.theme-dark.app-workspace .l19-hist-row.is-lose {
+  background: rgba(244, 63, 94, 0.12);
+  border-color: rgba(251, 113, 133, 0.32);
+}
+
+html.theme-dark.app-workspace .l19-who-tag.is-me,
+html.theme-dark.app-workspace .l19-op-chip {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .l19-who-tag.is-bot {
+  background: #27272A;
+  color: #D4D4D8;
+}
+
+html.theme-dark.app-workspace .l19-hist-vals { color: #A1A1AA; }
+html.theme-dark.app-workspace .l19-hist-vals strong { color: #F4F4F5; }
+
+/* Brilliant-Style L1 Visual Polish — Dark Theme */
+html.theme-dark.app-workspace .l19-stage-well { background: #141418; }
+html.theme-dark.app-workspace .l19-goal-line-lbl { background: #141418; color: #34D399; }
+html.theme-dark.app-workspace .l19-tel-flat { border-bottom-color: #27272A; }
+html.theme-dark.app-workspace .l19-metric-item strong { color: #F4F4F5; }
+html.theme-dark.app-workspace .l19-metric-item strong.is-ok { color: #34D399; }
+html.theme-dark.app-workspace .l19-metric-sep { background: #27272A; }
+
+html.theme-dark.app-workspace .l19-axis-base { stroke: #3F3F46; }
+html.theme-dark.app-workspace .l19-axis-tick { stroke: #52525B; }
+html.theme-dark.app-workspace .l19-axis-tick-txt { fill: #A1A1AA; }
+html.theme-dark.app-workspace .l19-axis-tick-txt.is-goal,
+html.theme-dark.app-workspace .l19-axis-goal-txt { fill: #34D399; }
+
+html.theme-dark.app-workspace .l19-svg-edge-bg.is-win-chip {
+  fill: rgba(16, 185, 129, 0.16);
+  stroke: rgba(52, 211, 153, 0.35);
+}
+html.theme-dark.app-workspace .l19-svg-edge-txt.is-win-chip { fill: #6EE7B7; }
+html.theme-dark.app-workspace .l19-svg-edge-bg.is-lose-chip {
+  fill: rgba(244, 63, 94, 0.16);
+  stroke: rgba(251, 113, 133, 0.35);
+}
+html.theme-dark.app-workspace .l19-svg-edge-txt.is-lose-chip { fill: #FDA4AF; }
+
+html.theme-dark.app-workspace .l19-axis-btn {
+  background: #141418;
+  border-color: #3F3F46;
+  color: #E4E4E7;
+}
+html.theme-dark.app-workspace .l19-axis-btn:hover,
+html.theme-dark.app-workspace .l19-axis-btn.is-active {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: #3B82F6;
+  color: #93C5FD;
+}
+html.theme-dark.app-workspace .l19-axis-btn.is-win {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: #10B981;
+  color: #6EE7B7;
+}
+html.theme-dark.app-workspace .l19-axis-btn.is-lose,
+html.theme-dark.app-workspace .l19-axis-btn.is-wrong {
+  background: rgba(244, 63, 94, 0.14);
+  border-color: #F43F5E;
+  color: #FDA4AF;
+}
+
+html.theme-dark.app-workspace .l19-svg-circle {
+  fill: #18181B;
+  stroke: #52525B;
+}
+html.theme-dark.app-workspace .l19-svg-circle.is-root {
+  fill: #141418;
+  stroke: #A1A1AA;
+}
+html.theme-dark.app-workspace .l19-svg-circle.is-focus {
+  fill: rgba(59, 130, 246, 0.18);
+  stroke: #3B82F6;
+}
+html.theme-dark.app-workspace .l19-svg-circle.is-win {
+  fill: rgba(16, 185, 129, 0.16);
+  stroke: #10B981;
+}
+html.theme-dark.app-workspace .l19-svg-circle.is-lose {
+  fill: rgba(244, 63, 94, 0.16);
+  stroke: #F43F5E;
+}
+html.theme-dark.app-workspace .l19-svg-circle.is-dim {
+  fill: #121215;
+  stroke: #27272A;
+}
+html.theme-dark.app-workspace .l19-svg-circle-val { fill: #F4F4F5; }
+html.theme-dark.app-workspace .l19-svg-circle-val.is-win,
+html.theme-dark.app-workspace .l19-svg-mini-val.is-win { fill: #6EE7B7; }
+html.theme-dark.app-workspace .l19-svg-circle-val.is-lose { fill: #FDA4AF; }
+html.theme-dark.app-workspace .l19-quant-desc { color: #D4D4D8; }
+html.theme-dark.app-workspace .l19-quant-sub { color: #A1A1AA; }
+
+/* Bundle Strip & Comparison Table — Dark Theme */
+html.theme-dark.app-workspace .l19-b-step {
+  background: #141418;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .l19-b-step.is-active {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: #3B82F6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
+}
+
+html.theme-dark.app-workspace .l19-b-step.is-done {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+html.theme-dark.app-workspace .l19-b-who { color: #E4E4E7; }
+html.theme-dark.app-workspace .l19-b-meta { color: #A1A1AA; }
+html.theme-dark.app-workspace .l19-b-step.is-active .l19-b-num,
+html.theme-dark.app-workspace .l19-b-step.is-active .l19-b-meta { color: #93C5FD; }
+html.theme-dark.app-workspace .l19-b-step.is-done .l19-b-num,
+html.theme-dark.app-workspace .l19-b-step.is-done .l19-b-meta { color: #6EE7B7; }
+
+html.theme-dark.app-workspace .l19-diff-note {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(96, 165, 250, 0.28);
+  color: #DBEAFE;
+}
+
+html.theme-dark.app-workspace .l19-diff-note code {
+  background: rgba(59, 130, 246, 0.22);
+  color: #93C5FD;
+}
+
+html.theme-dark.app-workspace .l19-cmp-wrap { border-color: #27272A; }
+html.theme-dark.app-workspace .l19-cmp-table th {
+  background: #18181B;
+  border-bottom-color: #27272A;
+  color: #A1A1AA;
+}
+html.theme-dark.app-workspace .l19-cmp-table td {
+  color: #D4D4D8;
+  border-bottom-color: #1F1F24;
+}
+
+html.theme-dark.app-workspace .bp-node-chip.is-grob {
+  background: rgba(244, 63, 94, 0.14);
+  border-color: rgba(251, 113, 133, 0.34);
+  color: #FDA4AF;
+}
+
+html.theme-dark.app-workspace .bp-grob-trap-box {
+  background: #18181B;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .bp-grob-trap-box strong {
+  color: #F4F4F5;
+}
+
+html.theme-dark.app-workspace .bp-grob-trap-box p {
+  color: #A1A1AA;
+}
+
+html.theme-dark.app-workspace .bp-grob-idea {
+  background: #141418;
+  border-color: #27272A;
+}
+
+html.theme-dark.app-workspace .bp-grob-idea summary {
+  color: #60A5FA;
+}
+
+html.theme-dark.app-workspace .bp-grob-idea-body {
+  color: #D4D4D8;
+  border-top-color: #27272A;
+}
+
+html.theme-dark.app-workspace .bp-grob-idea-body code {
+  background: #27272A;
+  color: #F4F4F5;
+}

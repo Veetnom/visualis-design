@@ -1,0 +1,590 @@
+/* ==================== PYTHON MEMO RIGHT DRAWER (~380px) ==================== */
+.py-memo-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 57;
+  background: rgba(9, 15, 30, 0.36);
+  backdrop-filter: blur(2.5px);
+  -webkit-backdrop-filter: blur(2.5px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease-out;
+}
+
+.py-memo-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.py-memo-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(388px, 94vw);
+  background: #FFFFFF;
+  border-left: 1px solid var(--line);
+  box-shadow: -12px 0 44px -12px rgba(9, 15, 30, 0.22);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 58;
+}
+
+.py-memo-backdrop.is-open .py-memo-panel {
+  transform: translateX(0);
+}
+
+.py-memo-head {
+  padding: 16px 18px 14px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  background: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.py-memo-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.py-memo-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 3px;
+}
+
+.py-memo-controls {
+  padding: 12px 18px;
+  background: #F8FAFC;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.py-memo-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.py-memo-search-ico {
+  position: absolute;
+  left: 11px;
+  color: var(--ink-muted);
+  pointer-events: none;
+  display: inline-flex;
+}
+
+.py-memo-search-ico svg.ico {
+  width: 14px;
+  height: 14px;
+}
+
+.py-memo-search {
+  width: 100%;
+  padding: 8px 12px 8px 32px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+  font-size: 13px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.py-memo-search:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(0, 82, 255, 0.11);
+}
+
+.py-memo-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: #E8EFFA;
+  padding: 3px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+}
+
+.py-memo-tab-btn {
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.py-memo-tab-btn:hover {
+  color: var(--ink);
+}
+
+.py-memo-tab-btn.active {
+  background: #FFFFFF;
+  color: var(--accent);
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgba(9, 15, 30, 0.08);
+}
+
+.py-memo-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 18px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #FFFFFF;
+}
+
+.py-memo-cat-block {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.py-memo-cat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #334155;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #EEF2F7;
+}
+
+.py-memo-card {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.py-memo-card:hover {
+  border-color: var(--accent-border);
+  box-shadow: 0 4px 14px -8px rgba(0, 82, 255, 0.16);
+}
+
+.py-memo-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.py-memo-name {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.py-memo-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3.5px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg-recess);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.14s ease;
+}
+
+.py-memo-copy-btn:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.py-memo-copy-btn.copied {
+  border-color: var(--ok-border);
+  background: var(--ok-soft);
+  color: #065F46;
+}
+
+.py-memo-desc {
+  font-size: 12.5px;
+  line-height: 1.42;
+  color: var(--ink-secondary);
+}
+
+.py-memo-code {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #F8FAFC;
+  border: 1px solid #DCE6F3;
+  font-family: var(--font-mono);
+  font-size: 11.8px;
+  line-height: 1.5;
+  color: #0F172A;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* Light-theme syntax tokens for Python Memo */
+.pm-kw { color: #7C3AED; font-weight: 600; }
+.pm-fn { color: #0052FF; }
+.pm-str { color: #047857; }
+.pm-num { color: #B45309; }
+.pm-cmt { color: #64748B; font-style: italic; }
+.pm-dec { color: #BE185D; font-weight: 600; }
+
+/* Practice Help Buttons, Visual Walkthrough, Reference Code & Paywall Curtain */
+.practice-file-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--bg-recess);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  transition: all 0.14s ease;
+}
+
+.practice-file-download:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.practice-help-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.practice-help-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg-recess);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  transition: all 0.14s ease;
+}
+
+.practice-help-btn:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.practice-help-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.practice-help-btn svg.ico {
+  width: 14.5px;
+  height: 14.5px;
+}
+
+.practice-tier-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.practice-tier-pill.base {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.practice-tier-pill.grob {
+  background: #eef2ff;
+  color: #3730a3;
+  border: 1px solid #c7d2fe;
+}
+
+.practice-task-meta.is-grob {
+  color: #3730a3;
+}
+
+/* Free Module 01 Bridge Banner */
+.practice-bridge-card {
+  border-radius: 8px;
+  padding: 15px 16px;
+  background: linear-gradient(180deg, #eff6ff 0%, #f8fbff 100%);
+  border: 1.5px solid #93c5fd;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Pro Visual Walkthrough & Reference Code Panel */
+.practice-pro-panel {
+  border-radius: 8px;
+  padding: 16px;
+  background: #f8fafc;
+  border: 1px solid #cbd7e8;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.practice-frames-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 680px) {
+  .practice-frames-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.practice-frame-card {
+  background: #ffffff;
+  border: 1px solid #dbe4f0;
+  border-radius: 7px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.practice-frame-step {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: #2563EB;
+}
+
+.practice-frame-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.practice-frame-viz {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #1e293b;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  padding: 7px 9px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+.practice-frame-desc {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+}
+
+.practice-ref-pre {
+  margin: 0;
+  padding: 13px 14px;
+  border-radius: 7px;
+  background: #0d1526;
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-x: auto;
+  border: 1px solid var(--ide-line);
+}
+
+
+/* ==================== MOBILE HELPERS, FLOATING DOCK, MODALS & TOAST ==================== */
+.mobile-sticky-cta { display: none; }
+
+@media (max-width: 768px) {
+  .mobile-hide-desc { display: none; }
+  .mobile-sticky-cta {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 38;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line-strong);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 8px;
+  }
+  .mobile-sticky-cta .btn { min-height: 40px; padding: 8px 10px; font-size: 13px; }
+}
+
+.demo-dock {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 42;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px 5px 12px;
+  border-radius: 7px;
+  background: rgba(20, 22, 25, 0.92);
+  backdrop-filter: blur(10px);
+  border: 1px solid #2E3340;
+  color: #CBD1DC;
+  font-size: 11.5px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(20, 22, 25, 0.24);
+}
+
+.access-switch-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #232732;
+  padding: 2px;
+  border-radius: 7px;
+  border: 1px solid #323847;
+}
+
+.access-mode-btn {
+  padding: 3px 9px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #9DA4B3;
+  transition: all 0.14s ease;
+}
+
+.access-mode-btn.active {
+  background: #FFFFFF;
+  color: var(--ink);
+}
+
+.access-mode-btn.active.single-on {
+  background: #2563EB;
+  color: #FFFFFF;
+}
+
+.access-mode-btn.active.pro-on {
+  background: var(--ok);
+  color: #FFFFFF;
+}
+
+@media (max-width: 768px) {
+  .demo-dock { bottom: 68px; left: 12px; }
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(20, 22, 25, 0.56);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-card {
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  max-width: 500px;
+  width: 100%;
+  padding: 26px;
+  box-shadow: 0 24px 56px -12px rgba(20, 22, 25, 0.28);
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.segment-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: var(--bg-sand);
+  padding: 4px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+}
+
+.segment-btn {
+  padding: 7px 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  transition: all 0.14s ease;
+  min-height: 36px;
+}
+
+.segment-btn:hover { color: var(--ink); }
+
+.segment-btn.active {
+  background: #FFFFFF;
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(20, 22, 25, 0.08);
+}
+
+.toast {
+  position: fixed;
+  bottom: 72px;
+  right: 20px;
+  z-index: 60;
+  background: var(--ink);
+  color: #FFFFFF;
+  padding: 12px 16px;
+  border-radius: 7px;
+  font-size: 13.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 12px 28px rgba(20, 22, 25, 0.28);
+  animation: softReveal 0.16s ease-out forwards;
+}
+
+@media (min-width: 769px) {
+  .toast { bottom: 20px; }
+}

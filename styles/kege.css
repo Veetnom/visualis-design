@@ -1,0 +1,1026 @@
+/* ==================== TAB 5: СТАНЦИЯ КЕГЭ (ИЗОЛИРОВАННЫЙ ЭКЗАМЕН ППЭ) ==================== */
+html.kege-page,
+body.kege-page {
+  background-color: #F1F5F9;
+}
+
+@media (min-width: 1121px) {
+  html.kege-page,
+  body.kege-page {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body.kege-page .topbar,
+  body.kege-page .site-footer,
+  body.kege-page .demo-dock,
+  body.kege-page .mobile-sticky-cta {
+    display: none !important;
+  }
+
+  body.kege-page .main-area {
+    padding-bottom: 0;
+    height: 100vh;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 1120px) {
+  body.kege-page .topbar,
+  body.kege-page .demo-dock,
+  body.kege-page .site-footer {
+    display: none !important;
+  }
+}
+
+#tab-kege {
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-sans);
+}
+
+/* Main 100vh KEGE Station Shell */
+.kg-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: #F1F5F9;
+}
+
+/* ---------- 1. OFFICIAL KEGE STATION HEADER (52px) ---------- */
+.kg-topbar {
+  height: 52px;
+  flex-shrink: 0;
+  background: #1E293B;
+  border-bottom: 1px solid #0F172A;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: #F8FAFC;
+}
+
+.kg-top-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.kg-station-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+
+.kg-station-badge svg {
+  color: #60A5FA;
+  flex-shrink: 0;
+}
+
+.kg-kim-code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #94A3B8;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  white-space: nowrap;
+}
+
+.kg-top-sep {
+  width: 1px;
+  height: 18px;
+  background: rgba(148, 163, 184, 0.28);
+  flex-shrink: 0;
+}
+
+.kg-session-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: #CBD5E1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kg-top-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.kg-saved-pill {
+  font-size: 12px;
+  font-weight: 500;
+  color: #CBD5E1;
+  padding-right: 4px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.kg-saved-pill strong {
+  font-family: var(--font-mono);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.kg-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 6px;
+  background: #0F172A;
+  border: 1px solid #334155;
+  color: #F8FAFC;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.kg-timer svg {
+  color: #94A3B8;
+}
+
+.kg-timer.is-urgent {
+  background: rgba(127, 29, 29, 0.55);
+  border-color: #EF4444;
+  color: #FECACA;
+}
+
+.kg-timer.is-urgent svg {
+  color: #FCA5A5;
+}
+
+.kg-finish-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 6px;
+  background: #2563EB;
+  border: 1px solid #1D4ED8;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -2px 0 rgba(0, 0, 0, 0.16);
+  transition: background-color 0.14s ease, transform 0.08s ease;
+}
+
+.kg-finish-btn:hover {
+  background: #1D4ED8;
+}
+
+.kg-finish-btn:active {
+  transform: translateY(1px);
+}
+
+.kg-exit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid rgba(148, 163, 184, 0.34);
+  color: #CBD5E1;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.kg-exit-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(203, 213, 225, 0.55);
+  color: #FFFFFF;
+}
+
+/* ---------- 2. WORKSPACE BODY: KEGE RAIL (82px) | KIM SHEET (46fr) | PPE IDE (54fr) ---------- */
+.kg-workspace {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 82px minmax(0, 46fr) minmax(0, 54fr);
+  overflow: hidden;
+}
+
+/* Left Vertical Task Number Strip (Authentic KEGE layout) */
+.kg-rail {
+  background: #F8FAFC;
+  border-right: 1px solid #CBD5E1;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.kg-rail-top {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.kg-rail-cap {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748B;
+  text-align: center;
+}
+
+.kg-num-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.kg-num-btn {
+  position: relative;
+  width: 62px;
+  min-height: 46px;
+  padding: 5px 4px;
+  border-radius: 6px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #1E293B;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.kg-num-btn:hover {
+  border-color: #94A3B8;
+  background: #F1F5F9;
+}
+
+.kg-num-btn.is-active {
+  border: 2px solid #2563EB;
+  background: #EFF6FF;
+  color: #1D4ED8;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.kg-num-btn.is-saved {
+  border-color: #6EE7B7;
+  background: #ECFDF5;
+}
+
+.kg-num-btn.is-saved.is-active {
+  border: 2px solid #2563EB;
+  background: #EFF6FF;
+}
+
+.kg-num-main {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.kg-num-pts {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: #64748B;
+}
+
+.kg-num-btn.is-active .kg-num-pts {
+  color: #2563EB;
+}
+
+.kg-num-check {
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #059669;
+  line-height: 1;
+}
+
+.kg-rail-foot {
+  width: 100%;
+  padding-top: 8px;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #64748B;
+  text-align: center;
+}
+
+.kg-rail-foot .mono {
+  font-size: 12px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+/* Center KIM Sheet Column */
+.kg-center {
+  background: #FFFFFF;
+  border-right: 1px solid #CBD5E1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.kg-stmt-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 22px 26px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
+}
+
+.kg-stmt-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.kg-stmt-head-left {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.kg-stmt-kicker {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.kg-stmt-num {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #0F172A;
+  line-height: 1.2;
+}
+
+.kg-stmt-meta {
+  font-size: 12.5px;
+  color: #64748B;
+}
+
+.kg-stmt-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.kg-nav-btn {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #1E293B;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.kg-nav-btn:hover:not(:disabled) {
+  background: #F1F5F9;
+  border-color: #94A3B8;
+}
+
+.kg-nav-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.kg-stmt-text {
+  font-size: 14.5px;
+  line-height: 1.66;
+  color: #1E293B;
+}
+
+.kg-stmt-text code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  color: #0F172A;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.kg-format-note {
+  padding: 10px 13px;
+  border-radius: 7px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.kg-format-note strong {
+  color: #0F172A;
+}
+
+/* Bottom Pinned KEGE Answer Blank Dock */
+.kg-answer-dock {
+  flex-shrink: 0;
+  background: #F8FAFC;
+  border-top: 1px solid #CBD5E1;
+  padding: 14px 26px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.kg-answer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kg-answer-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.kg-blank-status {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748B;
+}
+
+.kg-blank-status.is-saved {
+  color: #059669;
+}
+
+.kg-answer-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.kg-answer-fields {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  min-width: 0;
+}
+
+.kg-answer-fields.is-dual {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.kg-field-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.kg-field-lbl {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.kg-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.kg-input::placeholder {
+  color: #94A3B8;
+  font-weight: 500;
+}
+
+.kg-input:focus {
+  border-color: #2563EB;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.kg-save-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 6px;
+  background: #0F172A;
+  border: 1px solid #0F172A;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, transform 0.08s ease;
+}
+
+.kg-save-btn:hover {
+  background: #1E293B;
+}
+
+.kg-save-btn:active {
+  transform: translateY(1px);
+}
+
+.kg-save-btn.is-saved {
+  background: #059669;
+  border-color: #047857;
+}
+
+.kg-save-btn.is-saved:hover {
+  background: #047857;
+}
+
+/* Right PPE Python IDE Column (Strictly NO Syntax Highlighting) */
+.kg-ide {
+  background: #09090B;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.kg-ide-top {
+  height: 46px;
+  flex-shrink: 0;
+  background: #0C0C0E;
+  border-bottom: 1px solid #27272A;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kg-ide-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: #E4E4E7;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.kg-ide-tag {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: #FCA5A5;
+  background: rgba(220, 38, 38, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.28);
+  padding: 2px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.kg-ide-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kg-ide-editor {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  background: #09090B;
+  overflow: hidden;
+}
+
+.kg-ide-gutter {
+  width: 44px;
+  flex-shrink: 0;
+  padding: 14px 10px 14px 0;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.65;
+  color: #52525B;
+  background: #09090B;
+  border-right: 1px solid #18181B;
+  user-select: none;
+  overflow: hidden;
+  white-space: pre;
+}
+
+.kg-ide-textarea {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  padding: 14px 18px 14px 14px;
+  border: none;
+  outline: none;
+  resize: none;
+  background: #09090B;
+  color: #E4E4E7;
+  caret-color: #60A5FA;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.65;
+  tab-size: 4;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #27272A transparent;
+}
+
+.kg-ide-console {
+  flex-shrink: 0;
+  background: #0C0C0E;
+  border-top: 1px solid #27272A;
+  padding: 10px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kg-console-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.kg-console-lbl {
+  font-size: 12px;
+  font-weight: 600;
+  color: #A1A1AA;
+}
+
+.kg-console-body {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  color: #71717A;
+  min-height: 52px;
+  max-height: 112px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ---------- 3. KEGE VERIFICATION PROTOCOL (RESULTS SCREEN) ---------- */
+.kg-protocol-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 28px 20px 44px;
+}
+
+.kg-protocol-card {
+  max-width: 840px;
+  margin: 0 auto;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  overflow: hidden;
+}
+
+.kg-proto-banner {
+  padding: 22px 26px;
+  border-bottom: 1px solid #E2E8F0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.kg-proto-banner.is-pass {
+  background: #ECFDF5;
+  border-bottom-color: #A7F3D0;
+}
+
+.kg-proto-banner.is-fail {
+  background: #FFF1F2;
+  border-bottom-color: #FECDD3;
+}
+
+.kg-proto-banner.is-mock {
+  background: #F8FAFC;
+}
+
+.kg-proto-kicker {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748B;
+  margin-bottom: 5px;
+}
+
+.kg-proto-title {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #0F172A;
+  line-height: 1.2;
+}
+
+.kg-proto-banner.is-pass .kg-proto-title {
+  color: #065F46;
+}
+
+.kg-proto-banner.is-fail .kg-proto-title {
+  color: #9F1239;
+}
+
+.kg-proto-sub {
+  margin-top: 6px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #475569;
+}
+
+.kg-proto-score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.kg-proto-score-num {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 700;
+  color: #0F172A;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.kg-proto-score-lbl {
+  font-size: 12px;
+  color: #64748B;
+}
+
+.kg-proto-body {
+  padding: 20px 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.kg-proto-table-wrap {
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.kg-proto-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.kg-proto-table th {
+  text-align: left;
+  padding: 9px 13px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748B;
+  background: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.kg-proto-table td {
+  padding: 11px 13px;
+  color: #1E293B;
+  border-bottom: 1px solid #F1F5F9;
+  vertical-align: middle;
+}
+
+.kg-proto-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.kg-proto-res {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.kg-proto-res.is-ok {
+  background: #ECFDF5;
+  color: #065F46;
+  border: 1px solid #A7F3D0;
+}
+
+.kg-proto-res.is-bad {
+  background: #FFF1F2;
+  color: #9F1239;
+  border: 1px solid #FECDD3;
+}
+
+.kg-proto-review-btn {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2563EB;
+  white-space: nowrap;
+}
+
+.kg-proto-review-btn:hover {
+  color: #1D4ED8;
+  text-decoration: underline;
+}
+
+.kg-proto-trap {
+  background: #FFF1F2;
+  border: 1px solid #FECDD3;
+  border-radius: 8px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.kg-proto-trap-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #9F1239;
+}
+
+.kg-proto-trap-text {
+  font-size: 13px;
+  line-height: 1.52;
+  color: #881337;
+}
+
+.kg-proto-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 6px;
+}
+
+.kg-proto-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Responsive Stack (<= 1120px) */
+@media (max-width: 1120px) {
+  .kg-shell {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .kg-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    height: auto;
+    min-height: 52px;
+    padding: 8px 12px;
+    flex-wrap: wrap;
+  }
+
+  .kg-session-title,
+  .kg-top-sep,
+  .kg-saved-pill {
+    display: none;
+  }
+
+  .kg-workspace {
+    grid-template-columns: 1fr;
+    overflow: visible;
+  }
+
+  .kg-rail {
+    flex-direction: row;
+    border-right: none;
+    border-bottom: 1px solid #CBD5E1;
+    padding: 8px 12px;
+  }
+
+  .kg-rail-top {
+    flex-direction: row;
+    width: auto;
+  }
+
+  .kg-rail-cap,
+  .kg-rail-foot {
+    display: none;
+  }
+
+  .kg-num-list {
+    flex-direction: row;
+    width: auto;
+  }
+
+  .kg-num-btn {
+    width: auto;
+    min-width: 54px;
+    min-height: 38px;
+    padding: 4px 10px;
+  }
+
+  .kg-center {
+    height: auto;
+    overflow: visible;
+    border-right: none;
+    border-bottom: 1px solid #CBD5E1;
+  }
+
+  .kg-stmt-scroll {
+    overflow: visible;
+    padding: 16px;
+  }
+
+  .kg-answer-dock {
+    padding: 12px 16px 14px;
+  }
+
+  .kg-answer-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .kg-ide {
+    height: auto;
+    min-height: 460px;
+  }
+
+  .kg-ide-editor {
+    min-height: 280px;
+  }
+}
